@@ -1,0 +1,188 @@
+/*
+ * ITAMS design tokens — single source for colour, type, spacing, radius, motion and layers.
+ * Loaded AFTER Bootstrap: the --bs-* block at the bottom themes Bootstrap through its own variables.
+ */
+:root {
+    /* Surfaces */
+    --app-bg: #f6f8fa;
+    --sidebar-bg: #ffffff;
+    --topbar-bg: #ffffff;
+    --surface-primary: #ffffff;
+    --surface-secondary: #f8fafc;
+    --surface-hover: #f3f6f9;
+    --surface-selected: #edf4ff;
+
+    /* Text */
+    --text-primary: #171a21;
+    --text-secondary: #515866;
+    --text-muted: #677181;
+    --text-disabled: #929caa;
+    --text-inverse: #ffffff;
+
+    /* Primary */
+    --primary: #2563d9;
+    --primary-hover: #1d50bb;
+    --primary-active: #1947a4;
+    --primary-light: #eaf2ff;
+    --primary-subtle: #f2f7ff;
+
+    /* Borders */
+    --border-subtle: #eef0f3;
+    --border-default: #e4e8ed;
+    --border-strong: #d4dae2;
+
+    /* Status */
+    --success: #087a52;  --success-soft: #e8f8ef;
+    --warning: #946009;  --warning-soft: #fff6df;
+    --danger: #b83232;   --danger-soft: #fdecec;
+    --info: #2459b8;     --info-soft: #eaf2ff;
+    --repair: #a14a10;   --repair-soft: #ffeadb;     /* orange: derived, distinct from amber */
+    --neutral: #515866;  --neutral-soft: #eef0f3;
+
+    /* Notification semantic palette (light) */
+    --notif-success-fg: #15803d;    --notif-success-bg: #dcfce7;    --notif-success-border: #bbf7d0;
+    --notif-info-fg: #1d4ed8;       --notif-info-bg: #dbeafe;       --notif-info-border: #bfdbfe;
+    --notif-warning-fg: #b45309;    --notif-warning-bg: #fef3c7;    --notif-warning-border: #fde68a;
+    --notif-danger-fg: #b91c1c;     --notif-danger-bg: #fee2e2;     --notif-danger-border: #fecaca;
+    --notif-approval-fg: #7e22ce;   --notif-approval-bg: #f3e8ff;   --notif-approval-border: #e9d5ff;
+    --notif-maintenance-fg: #0f766e; --notif-maintenance-bg: #ccfbf1; --notif-maintenance-border: #99f6e4;
+    --notif-reminder-fg: #854d0e;   --notif-reminder-bg: #fef9c3;   --notif-reminder-border: #fef08a;
+    --notif-neutral-fg: #475569;    --notif-neutral-bg: #f1f5f9;    --notif-neutral-border: #e2e8f0;
+    --notif-unread-bg: var(--primary-subtle);
+
+    /* Semantic additions (themeable; dark values are in the [data-bs-theme="dark"] block below) */
+    --on-primary: #ffffff; --on-danger: #ffffff;
+    --danger-hover: #9a2a2a; --danger-active: #8a2525;
+    --primary-border: #c9dcfb; --surface-selected-hover: #e3eeff;
+    --input-bg: #ffffff; --input-border: var(--border-default); --dropdown-bg: #ffffff;
+    --overlay: rgba(23, 26, 33, 0.45);
+    --shadow-modal: 0 24px 64px rgba(23, 26, 33, 0.22); --shadow-tip: 0 6px 18px rgba(15, 23, 42, 0.22);
+    --tip-bg: #1e293b; --tip-fg: #f8fafc; --tip-sub: #cbd5e1;
+    --skeleton-base: #e9edf2; --skeleton-highlight: #f5f7fa;
+
+    /* Sidebar */
+    --nav-text: #414957;
+    --nav-icon: #606a79;
+    --nav-hover: #f4f6f8;
+    --nav-active: #edf3fc;
+    --nav-active-text: #2056b8;
+
+    /* Charts */
+    --chart-primary: #477fe7;
+    --chart-secondary: #acd3f9;
+    --chart-green: #58b78b;
+    --chart-yellow: #e8be68;
+    --chart-neutral: #e8edf3;
+    --chart-red: #e08a8a;
+
+    /* Typography */
+    --font: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+    /* Spacing scale */
+    --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px;
+
+    /* Radius */
+    --r-input: 8px; --r-panel: 12px; --r-pill: 999px;
+
+    /* Shadows (almost none) */
+    --shadow-menu: 0 8px 24px rgba(23, 26, 33, 0.1), 0 1px 3px rgba(23, 26, 33, 0.06);
+    --focus-ring: 0 0 0 3px rgba(37, 99, 217, 0.22);
+
+    /* Motion */
+    --ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --t-hover: 120ms; --t-menu: 150ms; --t-sub: 180ms; --t-sidebar: 220ms;
+
+    /* Layout */
+    --sidebar-w: 228px;
+    --sidebar-w-collapsed: 68px;
+    --topbar-h: 64px;
+    --content-pad: 24px;
+    --grid-gap: 16px;
+
+    /* Layers (Bootstrap dropdown = 1000, tooltip = 1080) */
+    --z-topbar: 30;
+    --z-backdrop: 40;
+    --z-sidebar: 50;
+    --z-search: 1010;
+    --z-flyout: 1060;
+}
+
+@media (max-width: 1199px) { :root { --content-pad: 20px; } }
+@media (max-width: 767px)  { :root { --content-pad: 14px; --grid-gap: 12px; } }
+@media (prefers-reduced-motion: reduce) {
+    :root { --t-hover: 0ms; --t-menu: 0ms; --t-sub: 0ms; --t-sidebar: 0ms; }
+}
+
+/* ---------- Bootstrap theme mapping (variables only; no class overrides) ---------- */
+:root {
+    --bs-font-sans-serif: var(--font);
+    --bs-body-font-family: var(--font);
+    --bs-body-font-size: 0.875rem;
+    --bs-body-font-weight: 400;
+    --bs-body-line-height: 1.5;
+    --bs-body-color: var(--text-primary);
+    --bs-body-color-rgb: 23, 26, 33;
+    --bs-body-bg: var(--app-bg);
+    --bs-body-bg-rgb: 246, 248, 250;
+    --bs-secondary-color: var(--text-secondary);
+    --bs-tertiary-color: var(--text-muted);
+    --bs-border-color: var(--border-default);
+    --bs-border-radius: var(--r-input);
+    --bs-emphasis-color: var(--text-primary);
+    --bs-heading-color: var(--text-primary);
+    --bs-link-color: var(--primary);
+    --bs-link-hover-color: var(--primary-hover);
+    --bs-primary: var(--primary);
+    --bs-focus-ring-color: rgba(37, 99, 217, 0.22);
+}
+
+/* ---------- Dark theme ----------
+ * Applied by <html data-bs-theme="dark"> (set before first paint by theme_boot() in app/Core/helpers.php, managed by js/core/theme.js).
+ * Only token values change here; components never branch on the theme. Text pairs were checked against WCAG AA (4.5:1). */
+[data-bs-theme="dark"] {
+    color-scheme: dark;
+    --app-bg: #0f141b; --sidebar-bg: #141a23; --topbar-bg: #171d26;
+    --surface-primary: #171d26; --surface-secondary: #1e2632; --surface-hover: #212a37; --surface-selected: #1e3555;
+
+    --text-primary: #f1f5f9; --text-secondary: #a5b1c2; --text-muted: #8b98ab; --text-disabled: #667286; --text-inverse: #0b1220;
+
+    --primary: #60a5fa; --primary-hover: #7db8fb; --primary-active: #93c5fd; --primary-light: #1e3555; --primary-subtle: #182a44;
+    --on-primary: #0b1220; --on-danger: #1a0b0b;
+    --primary-border: #2c4a78; --surface-selected-hover: #234068;
+
+    --border-subtle: #252f3d; --border-default: #303b4b; --border-strong: #3d4a5d;
+
+    --success: #4ade80; --success-soft: #11301f;
+    --warning: #fbbf24; --warning-soft: #33270d;
+    --danger: #f87171;  --danger-soft: #3a1a1d; --danger-hover: #fca5a5; --danger-active: #fecaca;
+    --info: #60a5fa;    --info-soft: #1e3555;
+    --repair: #fb923c;  --repair-soft: #35200f;
+    --neutral: #a5b1c2; --neutral-soft: #252f3d;
+
+    /* Notification semantic palette (dark: translucent semantic surfaces + readable light foregrounds) */
+    --notif-success-fg: #4ade80;    --notif-success-bg: rgba(74, 222, 128, 0.14);   --notif-success-border: rgba(74, 222, 128, 0.32);
+    --notif-info-fg: #60a5fa;       --notif-info-bg: rgba(96, 165, 250, 0.14);      --notif-info-border: rgba(96, 165, 250, 0.32);
+    --notif-warning-fg: #fbbf24;    --notif-warning-bg: rgba(251, 191, 36, 0.14);   --notif-warning-border: rgba(251, 191, 36, 0.32);
+    --notif-danger-fg: #f87171;     --notif-danger-bg: rgba(248, 113, 113, 0.14);   --notif-danger-border: rgba(248, 113, 113, 0.32);
+    --notif-approval-fg: #c084fc;   --notif-approval-bg: rgba(192, 132, 252, 0.14); --notif-approval-border: rgba(192, 132, 252, 0.32);
+    --notif-maintenance-fg: #2dd4bf; --notif-maintenance-bg: rgba(45, 212, 191, 0.14); --notif-maintenance-border: rgba(45, 212, 191, 0.32);
+    --notif-reminder-fg: #fde047;   --notif-reminder-bg: rgba(253, 224, 71, 0.14);  --notif-reminder-border: rgba(253, 224, 71, 0.32);
+    --notif-neutral-fg: #94a3b8;    --notif-neutral-bg: rgba(148, 163, 184, 0.14);  --notif-neutral-border: rgba(148, 163, 184, 0.32);
+    --notif-unread-bg: var(--primary-subtle);
+
+    --nav-text: #b6c2d2; --nav-icon: #8b98ab; --nav-hover: #1c2430; --nav-active: #1e3555; --nav-active-text: #93c5fd;
+
+    --chart-primary: #60a5fa; --chart-secondary: #35639c; --chart-green: #3fb184; --chart-yellow: #d8a94a; --chart-neutral: #2a3544; --chart-red: #d77777;
+
+    --input-bg: #121821; --input-border: #3d4a5d; --dropdown-bg: #1e2632;
+    --overlay: rgba(4, 8, 14, 0.65);
+    --shadow-menu: 0 8px 24px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.55); --shadow-tip: 0 6px 18px rgba(0, 0, 0, 0.5);
+    --focus-ring: 0 0 0 3px rgba(96, 165, 250, 0.35);
+    --tip-bg: #2b3748; --tip-fg: #f1f5f9; --tip-sub: #b6c2d2;
+    --skeleton-base: #25303d; --skeleton-highlight: #344153;
+
+    --bs-focus-ring-color: rgba(96, 165, 250, 0.35);
+    --bs-body-color-rgb: 241, 245, 249; --bs-body-bg-rgb: 15, 20, 27;
+}

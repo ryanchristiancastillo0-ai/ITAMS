@@ -1,0 +1,45 @@
+# ITAMS public web root rules.
+# Existing static files are served directly; every other request goes through index.php.
+
+Options -Indexes
+DirectorySlash Off
+
+# Hide dotfiles and the PHP built-in server router script.
+<FilesMatch "(?i)^(\..*|router\.php)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Reject direct external /public URLs (internal rewrites keep THE_REQUEST).
+    RewriteCond %{THE_REQUEST} \s/+public(?:[/?\s]) [NC]
+    RewriteRule ^ - [R=404,L]
+
+    # Serve existing static files (assets, uploads, sw.js, manifest), but never other PHP scripts.
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteCond %{REQUEST_URI} !\.php$ [NC]
+    RewriteRule ^ - [L]
+
+    # Allow the front controller itself when addressed directly.
+    RewriteRule ^index\.php$ - [L,NC]
+
+    # Route all other requests to the front controller, preserving method and query string.
+    RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+<IfModule !mod_rewrite.c>
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</IfModule>

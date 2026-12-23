@@ -1,0 +1,166 @@
+/* Notification visuals: semantic icon tiles/status labels, bell panel rows and the Notifications page feed.
+ * All semantic colours come from the --notif-* design tokens in tokens.css (light + dark). */
+
+/* ---------- Shared semantic icon tile ---------- */
+.notif-icon--success     { --notif-bg: var(--notif-success-bg);     --notif-fg: var(--notif-success-fg);     --notif-border: var(--notif-success-border); }
+.notif-icon--info        { --notif-bg: var(--notif-info-bg);        --notif-fg: var(--notif-info-fg);        --notif-border: var(--notif-info-border); }
+.notif-icon--warning     { --notif-bg: var(--notif-warning-bg);     --notif-fg: var(--notif-warning-fg);     --notif-border: var(--notif-warning-border); }
+.notif-icon--danger      { --notif-bg: var(--notif-danger-bg);      --notif-fg: var(--notif-danger-fg);      --notif-border: var(--notif-danger-border); }
+.notif-icon--approval    { --notif-bg: var(--notif-approval-bg);    --notif-fg: var(--notif-approval-fg);    --notif-border: var(--notif-approval-border); }
+.notif-icon--maintenance { --notif-bg: var(--notif-maintenance-bg); --notif-fg: var(--notif-maintenance-fg); --notif-border: var(--notif-maintenance-border); }
+.notif-icon--reminder    { --notif-bg: var(--notif-reminder-bg);    --notif-fg: var(--notif-reminder-fg);    --notif-border: var(--notif-reminder-border); }
+.notif-icon--neutral     { --notif-bg: var(--notif-neutral-bg);     --notif-fg: var(--notif-neutral-fg);     --notif-border: var(--notif-neutral-border); }
+/* Backward-compatible aliases for older class names. */
+.notif-icon--primary     { --notif-bg: var(--notif-info-bg);        --notif-fg: var(--notif-info-fg);        --notif-border: var(--notif-info-border); }
+.notif-icon--repair      { --notif-bg: var(--notif-maintenance-bg); --notif-fg: var(--notif-maintenance-fg); --notif-border: var(--notif-maintenance-border); }
+
+.notif-icon {
+    position: relative;
+    flex: none;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    border: 1px solid var(--notif-border, var(--notif-neutral-border));
+    background: var(--notif-bg, var(--notif-neutral-bg));
+    color: var(--notif-fg, var(--notif-neutral-fg));
+    font-size: 0.875rem;
+    line-height: 1;
+    transition: background var(--t-hover), color var(--t-hover), border-color var(--t-hover);
+}
+.notif-icon .bi { line-height: 1; }
+
+/* Unread marker sits on the icon tile so it never shifts text or layout and never changes meaning. */
+.is-unread .notif-icon::after {
+    content: "";
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 0 2px var(--surface-primary);
+}
+
+/* ---------- Semantic status pill ---------- */
+.notif-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 6px;
+    border-radius: 6px;
+    border: 1px solid var(--notif-border, var(--notif-neutral-border));
+    background: var(--notif-bg, var(--notif-neutral-bg));
+    color: var(--notif-fg, var(--notif-neutral-fg));
+    font-size: 0.625rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.notif-label--success     { --notif-bg: var(--notif-success-bg);     --notif-fg: var(--notif-success-fg);     --notif-border: var(--notif-success-border); }
+.notif-label--info        { --notif-bg: var(--notif-info-bg);        --notif-fg: var(--notif-info-fg);        --notif-border: var(--notif-info-border); }
+.notif-label--warning     { --notif-bg: var(--notif-warning-bg);     --notif-fg: var(--notif-warning-fg);     --notif-border: var(--notif-warning-border); }
+.notif-label--danger      { --notif-bg: var(--notif-danger-bg);      --notif-fg: var(--notif-danger-fg);      --notif-border: var(--notif-danger-border); }
+.notif-label--approval    { --notif-bg: var(--notif-approval-bg);    --notif-fg: var(--notif-approval-fg);    --notif-border: var(--notif-approval-border); }
+.notif-label--maintenance { --notif-bg: var(--notif-maintenance-bg); --notif-fg: var(--notif-maintenance-fg); --notif-border: var(--notif-maintenance-border); }
+.notif-label--reminder    { --notif-bg: var(--notif-reminder-bg);    --notif-fg: var(--notif-reminder-fg);    --notif-border: var(--notif-reminder-border); }
+.notif-label--neutral     { --notif-bg: var(--notif-neutral-bg);     --notif-fg: var(--notif-neutral-fg);     --notif-border: var(--notif-neutral-border); }
+
+/* ---------- Bell panel (topbar popup) ---------- */
+.notif-list { scrollbar-width: thin; }
+.notif__body {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    padding: 12px 14px;
+    position: relative;
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid var(--border-subtle);
+    transition: background var(--t-hover);
+}
+.notif__body:hover { background: var(--surface-hover); }
+.notif.is-unread .notif__body { background: linear-gradient(90deg, var(--notif-unread-bg), transparent 72%); }
+.notif.is-unread .notif__body:hover { background: linear-gradient(90deg, var(--notif-unread-bg), var(--surface-hover) 72%); }
+.notif.is-unread .notif__body::before { content: none; } /* replaced by the dot on the icon tile */
+.notif__body:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; border-radius: 8px; }
+.notif__icon { flex: none; }
+.notif__content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.notif__text { font-size: 0.875rem; font-weight: 500; line-height: 1.4; color: var(--text-primary); overflow-wrap: anywhere; }
+.notif.is-unread .notif__text { font-weight: 600; }
+.notif__message { display: block; font-size: 0.8125rem; line-height: 1.4; color: var(--text-secondary); overflow-wrap: anywhere; }
+.notif__meta { display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; font-size: 0.6875rem; color: var(--text-muted); }
+.notif__kind { font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; font-size: 0.625rem; }
+.notif__time { margin-left: auto; white-space: nowrap; font-size: 0.6875rem; color: var(--text-muted); }
+.notif--empty .notif__text { display: block; font-weight: 400; }
+
+.panel-head__title { display: inline-flex; align-items: center; gap: 8px; }
+.panel-head__title .icon { color: var(--primary); }
+.panel-foot__link { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+
+/* ---------- Notifications page feed ---------- */
+.notif-list-page { list-style: none; margin: 0; padding: 0; }
+.notif-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px 12px;
+    padding: 14px 16px;
+    border-top: 1px solid var(--border-subtle);
+    transition: background var(--t-hover);
+}
+.notif-row:first-child { border-top: 0; }
+.notif-row:hover { background: var(--surface-hover); }
+.notif-row.is-unread { background: var(--notif-unread-bg); }
+.notif-row.is-unread:hover { background: var(--surface-hover); }
+.notif-row.is-selected { background: var(--surface-selected); }
+.notif-row.is-selected:hover { background: var(--surface-selected-hover); }
+.panel .notif-row { padding-left: 0; padding-right: 0; }
+.notif-row > .dt-check-hit { flex: none; width: 26px; height: 38px; margin: 0; }
+.notif-row__icon { flex: none; width: 40px; height: 40px; font-size: 1.125rem; }
+.notif-row__main { flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.notif-row__meta { display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; }
+.notif-row__kind { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
+.notif-row__time { margin-left: auto; font-size: 0.75rem; color: var(--text-muted); white-space: nowrap; }
+.notif-row__text { font-size: 0.875rem; font-weight: 500; line-height: 1.45; color: var(--text-primary); text-decoration: none; overflow-wrap: anywhere; }
+.notif-row__text:hover { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
+.notif-row__text.strong { font-weight: 600; }
+.notif-row__message { margin: 2px 0 0; font-size: 0.8125rem; line-height: 1.4; color: var(--text-secondary); overflow-wrap: anywhere; }
+.notif-row__actions { flex: none; margin-left: auto; }
+.notif-row__action {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 8px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background var(--t-hover), color var(--t-hover);
+}
+.notif-row__action:hover { background: var(--primary-light); text-decoration: none; }
+.notif-row__action:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* Filter chips: a small icon leads the label without changing the existing button behaviour. */
+.notif-chip { height: 34px; padding: 0 12px; gap: 6px; }
+.notif-chip__icon { font-size: 0.875rem; line-height: 1; }
+.notif-chip__count { min-width: 18px; padding: 0 5px; border-radius: 999px; background: var(--surface-secondary); color: var(--text-secondary); font-size: 0.6875rem; font-weight: 600; line-height: 18px; text-align: center; }
+.btn-primary.notif-chip .notif-chip__count { background: rgba(255, 255, 255, 0.22); color: inherit; }
+
+@media (max-width: 640px) {
+    .notif-row { flex-wrap: wrap; padding: 12px; }
+    .notif-row__main { flex: 1 1 calc(100% - 92px); }
+    .notif-row__actions { flex: 1 1 100%; margin-left: 0; display: flex; justify-content: flex-end; }
+    .notif__body { padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .notif-icon, .notif-row, .notif__body, .notif-row__action { transition: none; }
+}

@@ -1,0 +1,2982 @@
+[
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000032",
+  "seq": 1,
+  "event_date": "2026-03-22",
+  "status": "Requested",
+  "actor": "Adrian Mendoza",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000032",
+  "seq": 2,
+  "event_date": "2026-03-22",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000015",
+  "seq": 1,
+  "event_date": "2026-04-12",
+  "status": "Requested",
+  "actor": "Christian Rivera",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000015",
+  "seq": 2,
+  "event_date": "2026-04-12",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000016",
+  "seq": 1,
+  "event_date": "2026-04-15",
+  "status": "Requested",
+  "actor": "Nicole Ramos",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000016",
+  "seq": 2,
+  "event_date": "2026-04-15",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000033",
+  "seq": 1,
+  "event_date": "2026-04-23",
+  "status": "Requested",
+  "actor": "Angela Bautista",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000033",
+  "seq": 2,
+  "event_date": "2026-04-23",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000034",
+  "seq": 1,
+  "event_date": "2026-04-27",
+  "status": "Requested",
+  "actor": "Camille Reyes",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000034",
+  "seq": 2,
+  "event_date": "2026-04-27",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000035",
+  "seq": 1,
+  "event_date": "2026-05-06",
+  "status": "Requested",
+  "actor": "Patrick Santos",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000035",
+  "seq": 2,
+  "event_date": "2026-05-06",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000009",
+  "seq": 1,
+  "event_date": "2026-05-10",
+  "status": "Requested",
+  "actor": "Nicole Ramos",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000009",
+  "seq": 2,
+  "event_date": "2026-05-10",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000010",
+  "seq": 1,
+  "event_date": "2026-05-10",
+  "status": "Requested",
+  "actor": "Adrian Mendoza",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000010",
+  "seq": 2,
+  "event_date": "2026-05-10",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000054",
+  "seq": 1,
+  "event_date": "2026-05-22",
+  "status": "Requested",
+  "actor": "Hannah Villanueva",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000054",
+  "seq": 2,
+  "event_date": "2026-05-22",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000046",
+  "seq": 1,
+  "event_date": "2026-05-23",
+  "status": "Requested",
+  "actor": "Angela Bautista",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000046",
+  "seq": 2,
+  "event_date": "2026-05-23",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000011",
+  "seq": 1,
+  "event_date": "2026-05-27",
+  "status": "Requested",
+  "actor": "Hannah Villanueva",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000011",
+  "seq": 2,
+  "event_date": "2026-05-27",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000017",
+  "seq": 1,
+  "event_date": "2026-05-29",
+  "status": "Requested",
+  "actor": "Miguel Navarro",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000017",
+  "seq": 2,
+  "event_date": "2026-05-29",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000001",
+  "seq": 1,
+  "event_date": "2026-05-31",
+  "status": "Requested",
+  "actor": "Miguel Navarro",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000001",
+  "seq": 2,
+  "event_date": "2026-05-31",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000002",
+  "seq": 1,
+  "event_date": "2026-06-05",
+  "status": "Requested",
+  "actor": "Miguel Navarro",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000002",
+  "seq": 2,
+  "event_date": "2026-06-05",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000018",
+  "seq": 1,
+  "event_date": "2026-06-05",
+  "status": "Requested",
+  "actor": "Nicole Ramos",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000018",
+  "seq": 2,
+  "event_date": "2026-06-05",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000019",
+  "seq": 1,
+  "event_date": "2026-06-10",
+  "status": "Requested",
+  "actor": "Angela Bautista",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000019",
+  "seq": 2,
+  "event_date": "2026-06-10",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000060",
+  "seq": 1,
+  "event_date": "2026-06-16",
+  "status": "Requested",
+  "actor": "Miguel Navarro",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000060",
+  "seq": 2,
+  "event_date": "2026-06-16",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000005",
+  "seq": 1,
+  "event_date": "2026-06-21",
+  "status": "Requested",
+  "actor": "Nicole Ramos",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000005",
+  "seq": 2,
+  "event_date": "2026-06-21",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000006",
+  "seq": 1,
+  "event_date": "2026-06-21",
+  "status": "Requested",
+  "actor": "Adrian Mendoza",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000006",
+  "seq": 2,
+  "event_date": "2026-06-21",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000013",
+  "seq": 1,
+  "event_date": "2026-06-30",
+  "status": "Requested",
+  "actor": "Hannah Villanueva",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000013",
+  "seq": 2,
+  "event_date": "2026-06-30",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000056",
+  "seq": 1,
+  "event_date": "2026-06-30",
+  "status": "Requested",
+  "actor": "Adrian Mendoza",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000056",
+  "seq": 2,
+  "event_date": "2026-06-30",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000003",
+  "seq": 1,
+  "event_date": "2026-07-02",
+  "status": "Requested",
+  "actor": "Camille Reyes",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000003",
+  "seq": 2,
+  "event_date": "2026-07-02",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000047",
+  "seq": 1,
+  "event_date": "2026-07-02",
+  "status": "Requested",
+  "actor": "Camille Reyes",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000047",
+  "seq": 2,
+  "event_date": "2026-07-02",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000036",
+  "seq": 1,
+  "event_date": "2026-07-05",
+  "status": "Requested",
+  "actor": "Camille Reyes",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000036",
+  "seq": 2,
+  "event_date": "2026-07-05",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000057",
+  "seq": 1,
+  "event_date": "2026-07-09",
+  "status": "Requested",
+  "actor": "Angela Bautista",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000057",
+  "seq": 2,
+  "event_date": "2026-07-09",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000021",
+  "seq": 1,
+  "event_date": "2026-07-10",
+  "status": "Requested",
+  "actor": "Angela Bautista",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000021",
+  "seq": 2,
+  "event_date": "2026-07-10",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000058",
+  "seq": 1,
+  "event_date": "2026-07-11",
+  "status": "Requested",
+  "actor": "Nicole Ramos",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000058",
+  "seq": 2,
+  "event_date": "2026-07-11",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000007",
+  "seq": 1,
+  "event_date": "2026-07-14",
+  "status": "Requested",
+  "actor": "Angela Bautista",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000007",
+  "seq": 2,
+  "event_date": "2026-07-14",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000022",
+  "seq": 1,
+  "event_date": "2026-07-16",
+  "status": "Requested",
+  "actor": "Christian Rivera",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000022",
+  "seq": 2,
+  "event_date": "2026-07-16",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000059",
+  "seq": 1,
+  "event_date": "2026-07-21",
+  "status": "Requested",
+  "actor": "Patrick Santos",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000059",
+  "seq": 2,
+  "event_date": "2026-07-21",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000023",
+  "seq": 1,
+  "event_date": "2026-07-22",
+  "status": "Requested",
+  "actor": "Hannah Villanueva",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000023",
+  "seq": 2,
+  "event_date": "2026-07-22",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000050",
+  "seq": 1,
+  "event_date": "2026-07-25",
+  "status": "Requested",
+  "actor": "Christian Rivera",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000050",
+  "seq": 2,
+  "event_date": "2026-07-25",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000051",
+  "seq": 1,
+  "event_date": "2026-07-25",
+  "status": "Requested",
+  "actor": "Hannah Villanueva",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000051",
+  "seq": 2,
+  "event_date": "2026-07-25",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000055",
+  "seq": 1,
+  "event_date": "2026-07-25",
+  "status": "Requested",
+  "actor": "Camille Reyes",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000055",
+  "seq": 2,
+  "event_date": "2026-07-25",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000061",
+  "seq": 1,
+  "event_date": "2026-07-27",
+  "status": "Requested",
+  "actor": "Patrick Santos",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000061",
+  "seq": 2,
+  "event_date": "2026-07-27",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000048",
+  "seq": 1,
+  "event_date": "2026-08-06",
+  "status": "Requested",
+  "actor": "Hannah Villanueva",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000048",
+  "seq": 2,
+  "event_date": "2026-08-06",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000062",
+  "seq": 1,
+  "event_date": "2026-08-08",
+  "status": "Requested",
+  "actor": "Hannah Villanueva",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000062",
+  "seq": 2,
+  "event_date": "2026-08-08",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000004",
+  "seq": 1,
+  "event_date": "2026-08-09",
+  "status": "Requested",
+  "actor": "Patrick Santos",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000004",
+  "seq": 2,
+  "event_date": "2026-08-09",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000028",
+  "seq": 1,
+  "event_date": "2026-08-10",
+  "status": "Requested",
+  "actor": "Angela Bautista",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000028",
+  "seq": 2,
+  "event_date": "2026-08-10",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000029",
+  "seq": 1,
+  "event_date": "2026-08-12",
+  "status": "Requested",
+  "actor": "Camille Reyes",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000029",
+  "seq": 2,
+  "event_date": "2026-08-12",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000038",
+  "seq": 1,
+  "event_date": "2026-08-14",
+  "status": "Requested",
+  "actor": "Nicole Ramos",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000038",
+  "seq": 2,
+  "event_date": "2026-08-14",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000039",
+  "seq": 1,
+  "event_date": "2026-08-16",
+  "status": "Requested",
+  "actor": "Camille Reyes",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000039",
+  "seq": 2,
+  "event_date": "2026-08-16",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000052",
+  "seq": 1,
+  "event_date": "2026-08-22",
+  "status": "Requested",
+  "actor": "Patrick Santos",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000052",
+  "seq": 2,
+  "event_date": "2026-08-22",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000025",
+  "seq": 1,
+  "event_date": "2026-08-23",
+  "status": "Requested",
+  "actor": "Camille Reyes",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000025",
+  "seq": 2,
+  "event_date": "2026-08-23",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000008",
+  "seq": 1,
+  "event_date": "2026-08-25",
+  "status": "Requested",
+  "actor": "Adrian Mendoza",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000008",
+  "seq": 2,
+  "event_date": "2026-08-25",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000042",
+  "seq": 1,
+  "event_date": "2026-08-27",
+  "status": "Requested",
+  "actor": "Christian Rivera",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000042",
+  "seq": 2,
+  "event_date": "2026-08-27",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000024",
+  "seq": 1,
+  "event_date": "2026-08-28",
+  "status": "Requested",
+  "actor": "Miguel Navarro",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000024",
+  "seq": 2,
+  "event_date": "2026-08-28",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000037",
+  "seq": 1,
+  "event_date": "2026-08-29",
+  "status": "Requested",
+  "actor": "Angela Bautista",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000037",
+  "seq": 2,
+  "event_date": "2026-08-29",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000049",
+  "seq": 1,
+  "event_date": "2026-08-31",
+  "status": "Requested",
+  "actor": "Miguel Navarro",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000049",
+  "seq": 2,
+  "event_date": "2026-08-31",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000040",
+  "seq": 1,
+  "event_date": "2026-09-09",
+  "status": "Requested",
+  "actor": "Christian Rivera",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000040",
+  "seq": 2,
+  "event_date": "2026-09-09",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000012",
+  "seq": 1,
+  "event_date": "2026-09-12",
+  "status": "Requested",
+  "actor": "Hannah Villanueva",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000012",
+  "seq": 2,
+  "event_date": "2026-09-12",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000041",
+  "seq": 1,
+  "event_date": "2026-09-13",
+  "status": "Requested",
+  "actor": "Nicole Ramos",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000041",
+  "seq": 2,
+  "event_date": "2026-09-13",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000014",
+  "seq": 1,
+  "event_date": "2026-09-20",
+  "status": "Requested",
+  "actor": "Angela Bautista",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000014",
+  "seq": 2,
+  "event_date": "2026-09-20",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000026",
+  "seq": 1,
+  "event_date": "2026-09-22",
+  "status": "Requested",
+  "actor": "Hannah Villanueva",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000026",
+  "seq": 2,
+  "event_date": "2026-09-22",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000030",
+  "seq": 1,
+  "event_date": "2026-09-23",
+  "status": "Requested",
+  "actor": "Patrick Santos",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000030",
+  "seq": 2,
+  "event_date": "2026-09-23",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000020",
+  "seq": 1,
+  "event_date": "2026-10-05",
+  "status": "Requested",
+  "actor": "Miguel Navarro",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000020",
+  "seq": 2,
+  "event_date": "2026-10-05",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000043",
+  "seq": 1,
+  "event_date": "2026-10-06",
+  "status": "Requested",
+  "actor": "Camille Reyes",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000043",
+  "seq": 2,
+  "event_date": "2026-10-06",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000044",
+  "seq": 1,
+  "event_date": "2026-10-07",
+  "status": "Requested",
+  "actor": "Adrian Mendoza",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000044",
+  "seq": 2,
+  "event_date": "2026-10-07",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000027",
+  "seq": 1,
+  "event_date": "2026-10-25",
+  "status": "Requested",
+  "actor": "Adrian Mendoza",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000027",
+  "seq": 2,
+  "event_date": "2026-10-25",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000045",
+  "seq": 1,
+  "event_date": "2026-10-31",
+  "status": "Requested",
+  "actor": "Christian Rivera",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000045",
+  "seq": 2,
+  "event_date": "2026-10-31",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000053",
+  "seq": 1,
+  "event_date": "2026-11-06",
+  "status": "Requested",
+  "actor": "Nicole Ramos",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000053",
+  "seq": 2,
+  "event_date": "2026-11-06",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000031",
+  "seq": 1,
+  "event_date": "2026-11-13",
+  "status": "Requested",
+  "actor": "Hannah Villanueva",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000031",
+  "seq": 2,
+  "event_date": "2026-11-13",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Issued from stock",
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000063",
+  "seq": 1,
+  "event_date": "2026-12-18",
+  "status": "Requested",
+  "actor": "Adrian Mendoza",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000064",
+  "seq": 1,
+  "event_date": "2026-12-17",
+  "status": "Requested",
+  "actor": "Camille Reyes",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000065",
+  "seq": 1,
+  "event_date": "2026-12-16",
+  "status": "Requested",
+  "actor": "Angela Bautista",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000066",
+  "seq": 1,
+  "event_date": "2026-12-15",
+  "status": "Requested",
+  "actor": "Miguel Navarro",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000067",
+  "seq": 1,
+  "event_date": "2026-12-07",
+  "status": "Requested",
+  "actor": "Hannah Villanueva",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "issuance",
+  "record_id": "ISS-000067",
+  "seq": 2,
+  "event_date": "2026-12-08",
+  "status": "Cancelled",
+  "actor": "Hannah Villanueva",
+  "note": "No longer needed",
+  "reference": null
+ },
+ {
+  "record_type": "transfer",
+  "record_id": "TRF-000001",
+  "seq": 1,
+  "event_date": "2026-11-09",
+  "status": "Requested",
+  "actor": "Joshua Garcia",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "transfer",
+  "record_id": "TRF-000001",
+  "seq": 2,
+  "event_date": "2026-11-10",
+  "status": "Approved",
+  "actor": "Adrian Mendoza",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "transfer",
+  "record_id": "TRF-000001",
+  "seq": 3,
+  "event_date": "2026-11-12",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Received at destination",
+  "reference": null
+ },
+ {
+  "record_type": "transfer",
+  "record_id": "TRF-000002",
+  "seq": 1,
+  "event_date": "2026-10-23",
+  "status": "Requested",
+  "actor": "Joshua Garcia",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "transfer",
+  "record_id": "TRF-000002",
+  "seq": 2,
+  "event_date": "2026-10-24",
+  "status": "Approved",
+  "actor": "Adrian Mendoza",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "transfer",
+  "record_id": "TRF-000002",
+  "seq": 3,
+  "event_date": "2026-10-26",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Received at destination",
+  "reference": null
+ },
+ {
+  "record_type": "transfer",
+  "record_id": "TRF-000003",
+  "seq": 1,
+  "event_date": "2026-10-06",
+  "status": "Requested",
+  "actor": "Joshua Garcia",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "transfer",
+  "record_id": "TRF-000003",
+  "seq": 2,
+  "event_date": "2026-10-07",
+  "status": "Approved",
+  "actor": "Adrian Mendoza",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "transfer",
+  "record_id": "TRF-000003",
+  "seq": 3,
+  "event_date": "2026-10-09",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Received at destination",
+  "reference": null
+ },
+ {
+  "record_type": "transfer",
+  "record_id": "TRF-000004",
+  "seq": 1,
+  "event_date": "2026-12-18",
+  "status": "Requested",
+  "actor": "Joshua Garcia",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "transfer",
+  "record_id": "TRF-000005",
+  "seq": 1,
+  "event_date": "2026-12-16",
+  "status": "Requested",
+  "actor": "Joshua Garcia",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "transfer",
+  "record_id": "TRF-000006",
+  "seq": 1,
+  "event_date": "2026-12-14",
+  "status": "Requested",
+  "actor": "Joshua Garcia",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "transfer",
+  "record_id": "TRF-000006",
+  "seq": 2,
+  "event_date": "2026-12-15",
+  "status": "Approved",
+  "actor": "Adrian Mendoza",
+  "note": "Dispatched to destination",
+  "reference": null
+ },
+ {
+  "record_type": "transfer",
+  "record_id": "TRF-000007",
+  "seq": 1,
+  "event_date": "2026-12-18",
+  "status": "Requested",
+  "actor": "Joshua Garcia",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "transfer",
+  "record_id": "TRF-000008",
+  "seq": 1,
+  "event_date": "2026-12-14",
+  "status": "Requested",
+  "actor": "Joshua Garcia",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "transfer",
+  "record_id": "TRF-000008",
+  "seq": 2,
+  "event_date": "2026-12-15",
+  "status": "Rejected",
+  "actor": "Adrian Mendoza",
+  "note": "The current holder still needs the equipment.",
+  "reference": null
+ },
+ {
+  "record_type": "transfer",
+  "record_id": "TRF-000009",
+  "seq": 1,
+  "event_date": "2026-12-11",
+  "status": "Requested",
+  "actor": "Joshua Garcia",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "transfer",
+  "record_id": "TRF-000009",
+  "seq": 2,
+  "event_date": "2026-12-12",
+  "status": "Cancelled",
+  "actor": "Joshua Garcia",
+  "note": "Plan postponed",
+  "reference": null
+ },
+ {
+  "record_type": "return",
+  "record_id": "RET-000001",
+  "seq": 1,
+  "event_date": "2025-04-16",
+  "status": "Requested",
+  "actor": "Hannah Villanueva",
+  "note": "End of loan period",
+  "reference": null
+ },
+ {
+  "record_type": "return",
+  "record_id": "RET-000001",
+  "seq": 2,
+  "event_date": "2025-04-18",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Received and returned to stock",
+  "reference": null
+ },
+ {
+  "record_type": "return",
+  "record_id": "RET-000002",
+  "seq": 1,
+  "event_date": "2025-06-04",
+  "status": "Requested",
+  "actor": "Joshua Garcia",
+  "note": "Equipment upgrade",
+  "reference": null
+ },
+ {
+  "record_type": "return",
+  "record_id": "RET-000002",
+  "seq": 2,
+  "event_date": "2025-06-06",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Received and returned to stock",
+  "reference": null
+ },
+ {
+  "record_type": "return",
+  "record_id": "RET-000003",
+  "seq": 1,
+  "event_date": "2023-05-05",
+  "status": "Requested",
+  "actor": "Joshua Garcia",
+  "note": "No longer needed",
+  "reference": null
+ },
+ {
+  "record_type": "return",
+  "record_id": "RET-000003",
+  "seq": 2,
+  "event_date": "2023-05-07",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Received and returned to stock",
+  "reference": null
+ },
+ {
+  "record_type": "return",
+  "record_id": "RET-000004",
+  "seq": 1,
+  "event_date": "2023-10-17",
+  "status": "Requested",
+  "actor": "Carlo Lim",
+  "note": "Employee left the company",
+  "reference": null
+ },
+ {
+  "record_type": "return",
+  "record_id": "RET-000004",
+  "seq": 2,
+  "event_date": "2023-10-19",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Received and returned to stock",
+  "reference": null
+ },
+ {
+  "record_type": "return",
+  "record_id": "RET-000005",
+  "seq": 1,
+  "event_date": "2024-11-08",
+  "status": "Requested",
+  "actor": "Joshua Garcia",
+  "note": "Replaced after repair",
+  "reference": null
+ },
+ {
+  "record_type": "return",
+  "record_id": "RET-000005",
+  "seq": 2,
+  "event_date": "2024-11-10",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Received and returned to stock",
+  "reference": null
+ },
+ {
+  "record_type": "return",
+  "record_id": "RET-000006",
+  "seq": 1,
+  "event_date": "2022-11-02",
+  "status": "Requested",
+  "actor": "Joshua Garcia",
+  "note": "Project ended",
+  "reference": null
+ },
+ {
+  "record_type": "return",
+  "record_id": "RET-000006",
+  "seq": 2,
+  "event_date": "2022-11-04",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Received and returned to stock",
+  "reference": null
+ },
+ {
+  "record_type": "return",
+  "record_id": "RET-000007",
+  "seq": 1,
+  "event_date": "2024-07-29",
+  "status": "Requested",
+  "actor": "Cherry Padilla",
+  "note": "End of loan period",
+  "reference": null
+ },
+ {
+  "record_type": "return",
+  "record_id": "RET-000007",
+  "seq": 2,
+  "event_date": "2024-07-31",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Received and returned to stock",
+  "reference": null
+ },
+ {
+  "record_type": "return",
+  "record_id": "RET-000008",
+  "seq": 1,
+  "event_date": "2024-02-10",
+  "status": "Requested",
+  "actor": "Joshua Garcia",
+  "note": "Equipment upgrade",
+  "reference": null
+ },
+ {
+  "record_type": "return",
+  "record_id": "RET-000008",
+  "seq": 2,
+  "event_date": "2024-02-12",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Received and returned to stock",
+  "reference": null
+ },
+ {
+  "record_type": "return",
+  "record_id": "RET-000009",
+  "seq": 1,
+  "event_date": "2026-12-17",
+  "status": "Requested",
+  "actor": "Irene Cruz",
+  "note": "Employee left the company",
+  "reference": null
+ },
+ {
+  "record_type": "return",
+  "record_id": "RET-000010",
+  "seq": 1,
+  "event_date": "2026-12-15",
+  "status": "Requested",
+  "actor": "Joshua Garcia",
+  "note": "Equipment upgrade",
+  "reference": null
+ },
+ {
+  "record_type": "return",
+  "record_id": "RET-000011",
+  "seq": 1,
+  "event_date": "2026-12-13",
+  "status": "Requested",
+  "actor": "Rafael Gutierrez",
+  "note": "No longer needed",
+  "reference": null
+ },
+ {
+  "record_type": "return",
+  "record_id": "RET-000012",
+  "seq": 1,
+  "event_date": "2026-12-11",
+  "status": "Requested",
+  "actor": "Joshua Garcia",
+  "note": "End of loan period",
+  "reference": null
+ },
+ {
+  "record_type": "return",
+  "record_id": "RET-000013",
+  "seq": 1,
+  "event_date": "2026-12-09",
+  "status": "Requested",
+  "actor": "Adrian Mendoza",
+  "note": "Equipment upgrade",
+  "reference": null
+ },
+ {
+  "record_type": "return",
+  "record_id": "RET-000013",
+  "seq": 2,
+  "event_date": "2026-12-10",
+  "status": "Cancelled",
+  "actor": "Adrian Mendoza",
+  "note": "Request withdrawn. The equipment is still needed.",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000001",
+  "seq": 1,
+  "event_date": "2026-12-06",
+  "status": "Reported",
+  "actor": "Angela Bautista",
+  "note": "Battery swelling; will not hold a charge",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000001",
+  "seq": 2,
+  "event_date": "2026-12-07",
+  "status": "In Progress",
+  "actor": "Joshua Garcia",
+  "note": "Repair REP-000001 opened",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000002",
+  "seq": 1,
+  "event_date": "2026-11-28",
+  "status": "Reported",
+  "actor": "Andrea Flores",
+  "note": "Screen flickers and shows vertical lines",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000002",
+  "seq": 2,
+  "event_date": "2026-11-29",
+  "status": "In Progress",
+  "actor": "Andrea Flores",
+  "note": "Repair REP-000002 opened",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000003",
+  "seq": 1,
+  "event_date": "2026-12-16",
+  "status": "Reported",
+  "actor": "Paolo Mercado",
+  "note": "Does not power on after a power surge",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000003",
+  "seq": 2,
+  "event_date": "2026-12-17",
+  "status": "In Progress",
+  "actor": "Joshua Garcia",
+  "note": "Repair REP-000003 opened",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000004",
+  "seq": 1,
+  "event_date": "2026-12-11",
+  "status": "Reported",
+  "actor": "Sheila Valdez",
+  "note": "Keyboard keys unresponsive",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000004",
+  "seq": 2,
+  "event_date": "2026-12-12",
+  "status": "In Progress",
+  "actor": "Andrea Flores",
+  "note": "Repair REP-000004 opened",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000005",
+  "seq": 1,
+  "event_date": "2026-11-15",
+  "status": "Reported",
+  "actor": "Mary Grace Fernandez",
+  "note": "Overheats and shuts down under load",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000005",
+  "seq": 2,
+  "event_date": "2026-11-16",
+  "status": "In Progress",
+  "actor": "Joshua Garcia",
+  "note": "Repair REP-000005 opened",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000006",
+  "seq": 1,
+  "event_date": "2026-12-13",
+  "status": "Reported",
+  "actor": "Carlo Castillo",
+  "note": "Paper jams and streaky prints",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000006",
+  "seq": 2,
+  "event_date": "2026-12-14",
+  "status": "In Progress",
+  "actor": "Andrea Flores",
+  "note": "Repair REP-000006 opened",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000007",
+  "seq": 1,
+  "event_date": "2026-08-19",
+  "status": "Reported",
+  "actor": "Carlo Lim",
+  "note": "Does not power on after a power surge",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000007",
+  "seq": 2,
+  "event_date": "2026-08-21",
+  "status": "In Progress",
+  "actor": "Joshua Garcia",
+  "note": "Repair REP-000007 opened",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000007",
+  "seq": 3,
+  "event_date": "2026-08-30",
+  "status": "Resolved",
+  "actor": "Joshua Garcia",
+  "note": "Repaired and tested",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000008",
+  "seq": 1,
+  "event_date": "2026-09-10",
+  "status": "Reported",
+  "actor": "Trisha Guevarra",
+  "note": "Keyboard keys unresponsive",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000008",
+  "seq": 2,
+  "event_date": "2026-09-12",
+  "status": "In Progress",
+  "actor": "Andrea Flores",
+  "note": "Repair REP-000008 opened",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000008",
+  "seq": 3,
+  "event_date": "2026-09-24",
+  "status": "Resolved",
+  "actor": "Andrea Flores",
+  "note": "Repaired and tested",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000009",
+  "seq": 1,
+  "event_date": "2026-10-02",
+  "status": "Reported",
+  "actor": "Jasmine Francisco",
+  "note": "Overheats and shuts down under load",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000009",
+  "seq": 2,
+  "event_date": "2026-10-04",
+  "status": "In Progress",
+  "actor": "Joshua Garcia",
+  "note": "Repair REP-000009 opened",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000009",
+  "seq": 3,
+  "event_date": "2026-10-19",
+  "status": "Resolved",
+  "actor": "Joshua Garcia",
+  "note": "Repaired and tested",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000010",
+  "seq": 1,
+  "event_date": "2026-10-24",
+  "status": "Reported",
+  "actor": "Cherry Padilla",
+  "note": "Paper jams and streaky prints",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000010",
+  "seq": 2,
+  "event_date": "2026-10-26",
+  "status": "In Progress",
+  "actor": "Andrea Flores",
+  "note": "Repair REP-000010 opened",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000010",
+  "seq": 3,
+  "event_date": "2026-11-13",
+  "status": "Resolved",
+  "actor": "Andrea Flores",
+  "note": "Repaired and tested",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000011",
+  "seq": 1,
+  "event_date": "2026-11-07",
+  "status": "Reported",
+  "actor": "Trisha Guevarra",
+  "note": "Equipment could not be found after an office move.",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000011",
+  "seq": 2,
+  "event_date": "2026-11-14",
+  "status": "Resolved",
+  "actor": "Joshua Garcia",
+  "note": "Declared lost after a search",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000012",
+  "seq": 1,
+  "event_date": "2026-11-04",
+  "status": "Reported",
+  "actor": "Sheila Valdez",
+  "note": "Equipment could not be found after an office move.",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000012",
+  "seq": 2,
+  "event_date": "2026-11-14",
+  "status": "Resolved",
+  "actor": "Joshua Garcia",
+  "note": "Declared lost after a search",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000013",
+  "seq": 1,
+  "event_date": "2026-12-17",
+  "status": "Reported",
+  "actor": "Liza Del Rosario",
+  "note": "Cracked screen after the laptop fell off a desk.",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000014",
+  "seq": 1,
+  "event_date": "2026-12-14",
+  "status": "Reported",
+  "actor": "Sheila Quizon",
+  "note": "Wi-Fi keeps disconnecting every few minutes.",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000015",
+  "seq": 1,
+  "event_date": "2026-12-11",
+  "status": "Reported",
+  "actor": "Irene Ocampo",
+  "note": "Operating system updates fail with an error.",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000016",
+  "seq": 1,
+  "event_date": "2026-12-18",
+  "status": "Reported",
+  "actor": "Patrick Santos",
+  "note": "Will not start; a burning smell was reported.",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000016",
+  "seq": 2,
+  "event_date": "2026-12-19",
+  "status": "In Progress",
+  "actor": "Andrea Flores",
+  "note": "Assigned for diagnosis",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000017",
+  "seq": 1,
+  "event_date": "2026-12-05",
+  "status": "Reported",
+  "actor": "Rafael Gutierrez",
+  "note": "Very slow, even right after a restart.",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000017",
+  "seq": 2,
+  "event_date": "2026-12-06",
+  "status": "In Progress",
+  "actor": "Joshua Garcia",
+  "note": "Assigned for diagnosis",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000018",
+  "seq": 1,
+  "event_date": "2026-12-02",
+  "status": "Reported",
+  "actor": "Irene Ocampo",
+  "note": "Charger was not returned with the laptop.",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000018",
+  "seq": 2,
+  "event_date": "2026-12-03",
+  "status": "In Progress",
+  "actor": "Andrea Flores",
+  "note": "Assigned for diagnosis",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000018",
+  "seq": 3,
+  "event_date": "2026-12-05",
+  "status": "Resolved",
+  "actor": "Andrea Flores",
+  "note": "Replacement charger issued",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000019",
+  "seq": 1,
+  "event_date": "2026-11-29",
+  "status": "Reported",
+  "actor": "Carlo Lim",
+  "note": "Trackpad stopped responding.",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000019",
+  "seq": 2,
+  "event_date": "2026-11-30",
+  "status": "In Progress",
+  "actor": "Joshua Garcia",
+  "note": "Assigned for diagnosis",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000019",
+  "seq": 3,
+  "event_date": "2026-12-02",
+  "status": "Resolved",
+  "actor": "Joshua Garcia",
+  "note": "Trackpad driver reinstalled",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000020",
+  "seq": 1,
+  "event_date": "2026-11-26",
+  "status": "Reported",
+  "actor": "Rafael Gutierrez",
+  "note": "Cannot sign in to the company VPN.",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000020",
+  "seq": 2,
+  "event_date": "2026-11-27",
+  "status": "In Progress",
+  "actor": "Andrea Flores",
+  "note": "Assigned for diagnosis",
+  "reference": null
+ },
+ {
+  "record_type": "incident",
+  "record_id": "INC-000020",
+  "seq": 3,
+  "event_date": "2026-11-29",
+  "status": "Resolved",
+  "actor": "Andrea Flores",
+  "note": "VPN profile reset",
+  "reference": null
+ },
+ {
+  "record_type": "repair",
+  "record_id": "REP-000001",
+  "seq": 1,
+  "event_date": "2026-12-07",
+  "status": "Requested",
+  "actor": "Joshua Garcia",
+  "note": "Battery swelling; will not hold a charge",
+  "reference": null
+ },
+ {
+  "record_type": "repair",
+  "record_id": "REP-000001",
+  "seq": 2,
+  "event_date": "2026-12-08",
+  "status": "In Progress",
+  "actor": "Joshua Garcia",
+  "note": "Sent to vendor",
+  "reference": null
+ },
+ {
+  "record_type": "repair",
+  "record_id": "REP-000002",
+  "seq": 1,
+  "event_date": "2026-11-29",
+  "status": "Requested",
+  "actor": "Andrea Flores",
+  "note": "Screen flickers and shows vertical lines",
+  "reference": null
+ },
+ {
+  "record_type": "repair",
+  "record_id": "REP-000002",
+  "seq": 2,
+  "event_date": "2026-11-30",
+  "status": "In Progress",
+  "actor": "Andrea Flores",
+  "note": "Diagnosis started",
+  "reference": null
+ },
+ {
+  "record_type": "repair",
+  "record_id": "REP-000002",
+  "seq": 3,
+  "event_date": "2026-12-03",
+  "status": "Awaiting Parts",
+  "actor": "Andrea Flores",
+  "note": "Replacement part on order",
+  "reference": null
+ },
+ {
+  "record_type": "repair",
+  "record_id": "REP-000003",
+  "seq": 1,
+  "event_date": "2026-12-17",
+  "status": "Requested",
+  "actor": "Joshua Garcia",
+  "note": "Does not power on after a power surge",
+  "reference": null
+ },
+ {
+  "record_type": "repair",
+  "record_id": "REP-000004",
+  "seq": 1,
+  "event_date": "2026-12-12",
+  "status": "Requested",
+  "actor": "Andrea Flores",
+  "note": "Keyboard keys unresponsive",
+  "reference": null
+ },
+ {
+  "record_type": "repair",
+  "record_id": "REP-000004",
+  "seq": 2,
+  "event_date": "2026-12-13",
+  "status": "In Progress",
+  "actor": "Andrea Flores",
+  "note": "Diagnosis started",
+  "reference": null
+ },
+ {
+  "record_type": "repair",
+  "record_id": "REP-000005",
+  "seq": 1,
+  "event_date": "2026-11-16",
+  "status": "Requested",
+  "actor": "Joshua Garcia",
+  "note": "Overheats and shuts down under load",
+  "reference": null
+ },
+ {
+  "record_type": "repair",
+  "record_id": "REP-000005",
+  "seq": 2,
+  "event_date": "2026-11-17",
+  "status": "In Progress",
+  "actor": "Joshua Garcia",
+  "note": "Sent to vendor",
+  "reference": null
+ },
+ {
+  "record_type": "repair",
+  "record_id": "REP-000005",
+  "seq": 3,
+  "event_date": "2026-11-20",
+  "status": "Awaiting Parts",
+  "actor": "Joshua Garcia",
+  "note": "Replacement part on order",
+  "reference": null
+ },
+ {
+  "record_type": "repair",
+  "record_id": "REP-000006",
+  "seq": 1,
+  "event_date": "2026-12-14",
+  "status": "Requested",
+  "actor": "Andrea Flores",
+  "note": "Paper jams and streaky prints",
+  "reference": null
+ },
+ {
+  "record_type": "repair",
+  "record_id": "REP-000006",
+  "seq": 2,
+  "event_date": "2026-12-15",
+  "status": "In Progress",
+  "actor": "Andrea Flores",
+  "note": "Sent to vendor",
+  "reference": null
+ },
+ {
+  "record_type": "repair",
+  "record_id": "REP-000007",
+  "seq": 1,
+  "event_date": "2026-08-21",
+  "status": "Requested",
+  "actor": "Joshua Garcia",
+  "note": "Does not power on after a power surge",
+  "reference": null
+ },
+ {
+  "record_type": "repair",
+  "record_id": "REP-000007",
+  "seq": 2,
+  "event_date": "2026-08-22",
+  "status": "In Progress",
+  "actor": "Joshua Garcia",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "repair",
+  "record_id": "REP-000007",
+  "seq": 3,
+  "event_date": "2026-08-30",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Repaired",
+  "reference": null
+ },
+ {
+  "record_type": "repair",
+  "record_id": "REP-000008",
+  "seq": 1,
+  "event_date": "2026-09-12",
+  "status": "Requested",
+  "actor": "Andrea Flores",
+  "note": "Keyboard keys unresponsive",
+  "reference": null
+ },
+ {
+  "record_type": "repair",
+  "record_id": "REP-000008",
+  "seq": 2,
+  "event_date": "2026-09-13",
+  "status": "In Progress",
+  "actor": "Andrea Flores",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "repair",
+  "record_id": "REP-000008",
+  "seq": 3,
+  "event_date": "2026-09-24",
+  "status": "Completed",
+  "actor": "Andrea Flores",
+  "note": "Repaired",
+  "reference": null
+ },
+ {
+  "record_type": "repair",
+  "record_id": "REP-000009",
+  "seq": 1,
+  "event_date": "2026-10-04",
+  "status": "Requested",
+  "actor": "Joshua Garcia",
+  "note": "Overheats and shuts down under load",
+  "reference": null
+ },
+ {
+  "record_type": "repair",
+  "record_id": "REP-000009",
+  "seq": 2,
+  "event_date": "2026-10-05",
+  "status": "In Progress",
+  "actor": "Joshua Garcia",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "repair",
+  "record_id": "REP-000009",
+  "seq": 3,
+  "event_date": "2026-10-19",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Repaired",
+  "reference": null
+ },
+ {
+  "record_type": "repair",
+  "record_id": "REP-000010",
+  "seq": 1,
+  "event_date": "2026-10-26",
+  "status": "Requested",
+  "actor": "Andrea Flores",
+  "note": "Paper jams and streaky prints",
+  "reference": null
+ },
+ {
+  "record_type": "repair",
+  "record_id": "REP-000010",
+  "seq": 2,
+  "event_date": "2026-10-27",
+  "status": "In Progress",
+  "actor": "Andrea Flores",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "repair",
+  "record_id": "REP-000010",
+  "seq": 3,
+  "event_date": "2026-11-13",
+  "status": "Completed",
+  "actor": "Andrea Flores",
+  "note": "Repaired",
+  "reference": null
+ },
+ {
+  "record_type": "repair",
+  "record_id": "REP-000011",
+  "seq": 1,
+  "event_date": "2026-09-20",
+  "status": "Requested",
+  "actor": "Joshua Garcia",
+  "note": "Overheats and shuts down under load",
+  "reference": null
+ },
+ {
+  "record_type": "repair",
+  "record_id": "REP-000011",
+  "seq": 2,
+  "event_date": "2026-10-04",
+  "status": "Unrepairable",
+  "actor": "Joshua Garcia",
+  "note": "Repair cost exceeds the remaining value.",
+  "reference": null
+ },
+ {
+  "record_type": "repair",
+  "record_id": "REP-000012",
+  "seq": 1,
+  "event_date": "2026-08-27",
+  "status": "Requested",
+  "actor": "Joshua Garcia",
+  "note": "Paper jams and streaky prints",
+  "reference": null
+ },
+ {
+  "record_type": "repair",
+  "record_id": "REP-000012",
+  "seq": 2,
+  "event_date": "2026-09-10",
+  "status": "Unrepairable",
+  "actor": "Joshua Garcia",
+  "note": "Repair cost exceeds the remaining value.",
+  "reference": null
+ },
+ {
+  "record_type": "retirement",
+  "record_id": "RTR-000001",
+  "seq": 1,
+  "event_date": "2026-10-10",
+  "status": "Proposed",
+  "actor": "Joshua Garcia",
+  "note": "Beyond economic repair",
+  "reference": null
+ },
+ {
+  "record_type": "retirement",
+  "record_id": "RTR-000001",
+  "seq": 2,
+  "event_date": "2026-10-12",
+  "status": "Approved",
+  "actor": "Adrian Mendoza",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "retirement",
+  "record_id": "RTR-000001",
+  "seq": 3,
+  "event_date": "2026-10-18",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Recycle",
+  "reference": null
+ },
+ {
+  "record_type": "retirement",
+  "record_id": "RTR-000002",
+  "seq": 1,
+  "event_date": "2026-09-16",
+  "status": "Proposed",
+  "actor": "Joshua Garcia",
+  "note": "End of life",
+  "reference": null
+ },
+ {
+  "record_type": "retirement",
+  "record_id": "RTR-000002",
+  "seq": 2,
+  "event_date": "2026-09-18",
+  "status": "Approved",
+  "actor": "Adrian Mendoza",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "retirement",
+  "record_id": "RTR-000002",
+  "seq": 3,
+  "event_date": "2026-09-24",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Disposal",
+  "reference": null
+ },
+ {
+  "record_type": "retirement",
+  "record_id": "RTR-000003",
+  "seq": 1,
+  "event_date": "2026-08-23",
+  "status": "Proposed",
+  "actor": "Joshua Garcia",
+  "note": "Obsolete",
+  "reference": null
+ },
+ {
+  "record_type": "retirement",
+  "record_id": "RTR-000003",
+  "seq": 2,
+  "event_date": "2026-08-25",
+  "status": "Approved",
+  "actor": "Adrian Mendoza",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "retirement",
+  "record_id": "RTR-000003",
+  "seq": 3,
+  "event_date": "2026-08-31",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Donation",
+  "reference": null
+ },
+ {
+  "record_type": "retirement",
+  "record_id": "RTR-000004",
+  "seq": 1,
+  "event_date": "2026-07-30",
+  "status": "Proposed",
+  "actor": "Joshua Garcia",
+  "note": "End of life",
+  "reference": null
+ },
+ {
+  "record_type": "retirement",
+  "record_id": "RTR-000004",
+  "seq": 2,
+  "event_date": "2026-08-01",
+  "status": "Approved",
+  "actor": "Adrian Mendoza",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "retirement",
+  "record_id": "RTR-000004",
+  "seq": 3,
+  "event_date": "2026-08-07",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Recycle",
+  "reference": null
+ },
+ {
+  "record_type": "retirement",
+  "record_id": "RTR-000005",
+  "seq": 1,
+  "event_date": "2026-07-06",
+  "status": "Proposed",
+  "actor": "Joshua Garcia",
+  "note": "Obsolete",
+  "reference": null
+ },
+ {
+  "record_type": "retirement",
+  "record_id": "RTR-000005",
+  "seq": 2,
+  "event_date": "2026-07-08",
+  "status": "Approved",
+  "actor": "Adrian Mendoza",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "retirement",
+  "record_id": "RTR-000005",
+  "seq": 3,
+  "event_date": "2026-07-14",
+  "status": "Completed",
+  "actor": "Joshua Garcia",
+  "note": "Sale",
+  "reference": null
+ },
+ {
+  "record_type": "retirement",
+  "record_id": "RTR-000006",
+  "seq": 1,
+  "event_date": "2026-12-16",
+  "status": "Proposed",
+  "actor": "Joshua Garcia",
+  "note": "End of life",
+  "reference": null
+ },
+ {
+  "record_type": "retirement",
+  "record_id": "RTR-000007",
+  "seq": 1,
+  "event_date": "2026-12-10",
+  "status": "Proposed",
+  "actor": "Joshua Garcia",
+  "note": "Obsolete",
+  "reference": null
+ },
+ {
+  "record_type": "retirement",
+  "record_id": "RTR-000007",
+  "seq": 2,
+  "event_date": "2026-12-11",
+  "status": "Approved",
+  "actor": "Adrian Mendoza",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "retirement",
+  "record_id": "RTR-000008",
+  "seq": 1,
+  "event_date": "2026-11-29",
+  "status": "Proposed",
+  "actor": "Joshua Garcia",
+  "note": "Obsolete",
+  "reference": null
+ },
+ {
+  "record_type": "retirement",
+  "record_id": "RTR-000008",
+  "seq": 2,
+  "event_date": "2026-12-01",
+  "status": "Rejected",
+  "actor": "Adrian Mendoza",
+  "note": "Still useful as a spare unit.",
+  "reference": null
+ },
+ {
+  "record_type": "clearance",
+  "record_id": "CLR-000001",
+  "seq": 1,
+  "event_date": "2026-11-26",
+  "status": "Started",
+  "actor": "Adrian Mendoza",
+  "note": "Clearance opened",
+  "reference": null
+ },
+ {
+  "record_type": "clearance",
+  "record_id": "CLR-000001",
+  "seq": 2,
+  "event_date": "2026-11-30",
+  "status": "Checklist",
+  "actor": "Joshua Garcia",
+  "note": "Supplies, accounts and data done",
+  "reference": null
+ },
+ {
+  "record_type": "clearance",
+  "record_id": "CLR-000002",
+  "seq": 1,
+  "event_date": "2026-11-14",
+  "status": "Started",
+  "actor": "Adrian Mendoza",
+  "note": "Clearance opened",
+  "reference": null
+ },
+ {
+  "record_type": "clearance",
+  "record_id": "CLR-000002",
+  "seq": 2,
+  "event_date": "2026-11-18",
+  "status": "Checklist",
+  "actor": "Joshua Garcia",
+  "note": "Accounts disabled",
+  "reference": null
+ },
+ {
+  "record_type": "clearance",
+  "record_id": "CLR-000003",
+  "seq": 1,
+  "event_date": "2026-12-17",
+  "status": "Scheduled",
+  "actor": "Adrian Mendoza",
+  "note": "Last working day 2027-01-02",
+  "reference": null
+ },
+ {
+  "record_type": "clearance",
+  "record_id": "CLR-000004",
+  "seq": 1,
+  "event_date": "2026-11-24",
+  "status": "Scheduled",
+  "actor": "Adrian Mendoza",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "clearance",
+  "record_id": "CLR-000004",
+  "seq": 2,
+  "event_date": "2026-12-11",
+  "status": "Cancelled",
+  "actor": "Adrian Mendoza",
+  "note": "Resignation was withdrawn.",
+  "reference": null
+ },
+ {
+  "record_type": "request",
+  "record_id": "REQ-000001",
+  "seq": 1,
+  "event_date": "2026-12-17",
+  "status": "Submitted",
+  "actor": "Camille Reyes",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "request",
+  "record_id": "REQ-000002",
+  "seq": 1,
+  "event_date": "2025-04-22",
+  "status": "Submitted",
+  "actor": "Camille Reyes",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "request",
+  "record_id": "REQ-000002",
+  "seq": 2,
+  "event_date": "2025-04-24",
+  "status": "Approved",
+  "actor": "Joshua Garcia",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "request",
+  "record_id": "REQ-000002",
+  "seq": 3,
+  "event_date": "2025-04-28",
+  "status": "Fulfilled",
+  "actor": "Joshua Garcia",
+  "note": "Assigned ASN-000040",
+  "reference": null
+ },
+ {
+  "record_type": "request",
+  "record_id": "REQ-000003",
+  "seq": 1,
+  "event_date": "2026-11-23",
+  "status": "Submitted",
+  "actor": "Camille Reyes",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "request",
+  "record_id": "REQ-000003",
+  "seq": 2,
+  "event_date": "2026-11-25",
+  "status": "Rejected",
+  "actor": "Joshua Garcia",
+  "note": "The quantity is more than a department normally holds.",
+  "reference": null
+ },
+ {
+  "record_type": "request",
+  "record_id": "REQ-000004",
+  "seq": 1,
+  "event_date": "2025-10-06",
+  "status": "Submitted",
+  "actor": "Patrick Santos",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "request",
+  "record_id": "REQ-000004",
+  "seq": 2,
+  "event_date": "2025-10-08",
+  "status": "Approved",
+  "actor": "Joshua Garcia",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "request",
+  "record_id": "REQ-000004",
+  "seq": 3,
+  "event_date": "2025-10-13",
+  "status": "Fulfilled",
+  "actor": "Joshua Garcia",
+  "note": "Assigned ASN-000018",
+  "reference": null
+ },
+ {
+  "record_type": "request",
+  "record_id": "REQ-000005",
+  "seq": 1,
+  "event_date": "2026-04-15",
+  "status": "Submitted",
+  "actor": "Miguel Navarro",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "request",
+  "record_id": "REQ-000005",
+  "seq": 2,
+  "event_date": "2026-04-17",
+  "status": "Approved",
+  "actor": "Joshua Garcia",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "request",
+  "record_id": "REQ-000005",
+  "seq": 3,
+  "event_date": "2026-04-22",
+  "status": "Fulfilled",
+  "actor": "Joshua Garcia",
+  "note": "Assigned ASN-000004",
+  "reference": null
+ },
+ {
+  "record_type": "request",
+  "record_id": "REQ-000006",
+  "seq": 1,
+  "event_date": "2025-04-06",
+  "status": "Submitted",
+  "actor": "Nicole Ramos",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "request",
+  "record_id": "REQ-000006",
+  "seq": 2,
+  "event_date": "2025-04-08",
+  "status": "Approved",
+  "actor": "Joshua Garcia",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "request",
+  "record_id": "REQ-000006",
+  "seq": 3,
+  "event_date": "2025-04-13",
+  "status": "Fulfilled",
+  "actor": "Joshua Garcia",
+  "note": "Assigned ASN-000043",
+  "reference": null
+ },
+ {
+  "record_type": "request",
+  "record_id": "REQ-000007",
+  "seq": 1,
+  "event_date": "2026-12-18",
+  "status": "Submitted",
+  "actor": "Christian Rivera",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "request",
+  "record_id": "REQ-000008",
+  "seq": 1,
+  "event_date": "2026-12-17",
+  "status": "Submitted",
+  "actor": "Beatrice Valdez",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "request",
+  "record_id": "REQ-000009",
+  "seq": 1,
+  "event_date": "2026-12-16",
+  "status": "Submitted",
+  "actor": "Bianca Zamora",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "request",
+  "record_id": "REQ-000010",
+  "seq": 1,
+  "event_date": "2026-12-13",
+  "status": "Submitted",
+  "actor": "Sheila Valdez",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "request",
+  "record_id": "REQ-000010",
+  "seq": 2,
+  "event_date": "2026-12-15",
+  "status": "Approved",
+  "actor": "Joshua Garcia",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "request",
+  "record_id": "REQ-000011",
+  "seq": 1,
+  "event_date": "2026-12-13",
+  "status": "Submitted",
+  "actor": "Joanna Cruz",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "request",
+  "record_id": "REQ-000011",
+  "seq": 2,
+  "event_date": "2026-12-15",
+  "status": "Approved",
+  "actor": "Joshua Garcia",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "request",
+  "record_id": "REQ-000012",
+  "seq": 1,
+  "event_date": "2026-12-10",
+  "status": "Submitted",
+  "actor": "Jasmine Francisco",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "request",
+  "record_id": "REQ-000012",
+  "seq": 2,
+  "event_date": "2026-12-11",
+  "status": "Waiting for Stock",
+  "actor": "Joshua Garcia",
+  "note": "No unit available",
+  "reference": null
+ },
+ {
+  "record_type": "request",
+  "record_id": "REQ-000013",
+  "seq": 1,
+  "event_date": "2026-12-04",
+  "status": "Submitted",
+  "actor": "Lorenzo Herrera",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "request",
+  "record_id": "REQ-000013",
+  "seq": 2,
+  "event_date": "2026-12-06",
+  "status": "Cancelled",
+  "actor": "Lorenzo Herrera",
+  "note": "Workshop postponed",
+  "reference": null
+ },
+ {
+  "record_type": "request",
+  "record_id": "REQ-000014",
+  "seq": 1,
+  "event_date": "2026-12-01",
+  "status": "Submitted",
+  "actor": "Rafael Gutierrez",
+  "note": null,
+  "reference": null
+ },
+ {
+  "record_type": "request",
+  "record_id": "REQ-000014",
+  "seq": 2,
+  "event_date": "2026-12-03",
+  "status": "Rejected",
+  "actor": "Joshua Garcia",
+  "note": "Current laptop is still in good condition",
+  "reference": null
+ }
+]

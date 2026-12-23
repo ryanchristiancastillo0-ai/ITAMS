@@ -1,0 +1,30 @@
+# ITAMS deployment rules for Apache shared hosting (project root = htdocs).
+# The public web root is /public; browser URLs must never include /public.
+
+Options -Indexes
+DirectorySlash Off
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Reject direct external /public URLs. THE_REQUEST keeps the original request
+    # line, so internally rewritten requests are not affected.
+    RewriteCond %{THE_REQUEST} \s/+public(?:[/?\s]) [NC]
+    RewriteRule ^ - [R=404,L]
+
+    # Route every other request into public/ without adding the prefix twice.
+    RewriteCond %{REQUEST_URI} !^/public(?:/|$) [NC]
+    RewriteRule ^(.*)$ public/$1 [L,QSA]
+</IfModule>
+
+# Fail closed if mod_rewrite is unavailable rather than exposing private files.
+<IfModule !mod_rewrite.c>
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</IfModule>

@@ -1,0 +1,10 @@
+[
+ {
+  "setting_key": "org",
+  "setting_value": "{\"name\":\"ITAMS Demo Organization\",\"warrantyAlertDays\":30,\"defaultLoanDays\":30}"
+ },
+ {
+  "setting_key": "prefs",
+  "setting_value": "{}"
+ }
+]

@@ -1,0 +1,54 @@
+/* Reusable profile avatars (PHP renderAvatar / JS createAvatar).
+ * The local silhouette placeholder is always painted behind the image, so a missing/failed picture never shows a broken icon. */
+.avatar {
+    --avatar-size: 36px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: var(--avatar-size);
+    height: var(--avatar-size);
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    overflow: hidden;
+    vertical-align: middle;
+    box-sizing: border-box;
+    background-color: #e5e7eb;
+    background-image: url('/assets/images/placeholders/avatar-default.svg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 1px solid var(--border-subtle);
+    user-select: none;
+}
+[data-bs-theme="dark"] .avatar {
+    background-color: #2a3544;
+    background-image: url('/assets/images/placeholders/avatar-default-dark.svg');
+    border-color: var(--border-default);
+}
+.avatar__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+}
+.avatar__img[hidden],
+.avatar--fallback .avatar__img { display: none !important; }
+
+.avatar--xs { --avatar-size: 24px; }
+.avatar--sm { --avatar-size: 28px; }
+.avatar--md { --avatar-size: 36px; }
+.avatar--lg { --avatar-size: 44px; }
+.avatar--xl { --avatar-size: 56px; }
+.avatar--2xl { --avatar-size: 72px; }
+.avatar--3xl { --avatar-size: 96px; }
+
+/* Person name cell: avatar + name + secondary identifier (employee tables, account tables). */
+.person-cell { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.person-cell__text { display: flex; flex-direction: column; gap: 1px; min-width: 0; line-height: 1.3; }
+.person-cell__name { font-size: 0.875rem; font-weight: 600; color: var(--text-primary); overflow-wrap: anywhere; }
+.person-cell__sub { font-size: 0.75rem; color: var(--text-muted); overflow-wrap: anywhere; }
+.person-inline { display: inline-flex; align-items: center; gap: 8px; min-width: 0; vertical-align: middle; }

@@ -1,0 +1,134 @@
+/* Shared components, built on Bootstrap's classes/variables (btn, dropdown, tooltip, form-select, table). */
+
+/* ---------- Buttons ---------- */
+.btn {
+    --bs-btn-padding-x: 14px; --bs-btn-padding-y: 0; --bs-btn-font-size: 0.8125rem; --bs-btn-font-weight: 500;
+    --bs-btn-border-radius: var(--r-input); --bs-btn-focus-box-shadow: var(--focus-ring);
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 38px;
+    transition: background-color var(--t-hover) var(--ease), border-color var(--t-hover) var(--ease), box-shadow var(--t-hover);
+}
+.btn-icon .bi { font-size: 0.9375rem; line-height: 1; }
+.btn-primary {
+    --bs-btn-color: var(--on-primary); --bs-btn-bg: var(--primary); --bs-btn-border-color: var(--primary);
+    --bs-btn-hover-color: var(--on-primary); --bs-btn-hover-bg: var(--primary-hover); --bs-btn-hover-border-color: var(--primary-hover);
+    --bs-btn-active-color: var(--on-primary); --bs-btn-active-bg: var(--primary-active); --bs-btn-active-border-color: var(--primary-active);
+    --bs-btn-disabled-bg: var(--primary); --bs-btn-disabled-border-color: var(--primary);
+}
+.btn-light {
+    --bs-btn-color: var(--text-primary); --bs-btn-bg: var(--surface-primary); --bs-btn-border-color: var(--border-default);
+    --bs-btn-hover-color: var(--text-primary); --bs-btn-hover-bg: var(--surface-hover); --bs-btn-hover-border-color: var(--border-strong);
+    --bs-btn-active-color: var(--text-primary); --bs-btn-active-bg: var(--surface-hover); --bs-btn-active-border-color: var(--border-strong);
+    --bs-btn-disabled-color: var(--text-primary); --bs-btn-disabled-bg: var(--surface-primary); --bs-btn-disabled-border-color: var(--border-default);
+}
+.icon-btn { position: relative; width: 36px; height: 36px; display: grid; place-items: center; flex: none; border-radius: var(--r-input); color: var(--text-secondary); transition: background var(--t-hover), color var(--t-hover); }
+.icon-btn:hover, .icon-btn.show { background: var(--surface-hover); color: var(--text-primary); }
+.icon-btn__dot { position: absolute; top: 8px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--danger); border: 2px solid var(--surface-primary); box-sizing: content-box; }
+.link-btn { color: var(--primary); font-size: 0.75rem; font-weight: 600; }
+.link-btn:hover { text-decoration: underline; }
+.dropdown-toggle::after { display: none; }
+
+/* ---------- Panels & headings ---------- */
+.panel { background: var(--surface-primary); border: 1px solid var(--border-default); border-radius: var(--r-panel); padding: 16px 18px; min-width: 0; }
+.panel__head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-bottom: 14px; }
+.panel__title { margin: 0; font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.01em; }
+.panel__meta { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; }
+.page-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); flex-wrap: wrap; }
+.page-heading__title { margin: 0; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
+.page-heading__sub { margin: 2px 0 0; color: var(--text-muted); font-size: 0.8125rem; }
+.page-heading__actions { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
+
+/* ---------- Status badges ---------- */
+.badge-status { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; line-height: 1.4; white-space: nowrap; }
+.badge-status__dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.badge-status--success { background: var(--success-soft); color: var(--success); }
+.badge-status--indigo  { background: var(--info-soft); color: var(--info); }
+.badge-status--warning { background: var(--warning-soft); color: var(--warning); }
+.badge-status--orange  { background: var(--repair-soft); color: var(--repair); }
+.badge-status--danger  { background: var(--danger-soft); color: var(--danger); }
+.badge-status--neutral { background: var(--neutral-soft); color: var(--neutral); }
+
+/* ---------- Dropdowns (Bootstrap dropdown, light) ---------- */
+.dropdown-menu {
+    --bs-dropdown-bg: var(--dropdown-bg); --bs-dropdown-min-width: 210px; --bs-dropdown-padding-x: 6px; --bs-dropdown-padding-y: 6px; --bs-dropdown-spacer: 6px;
+    --bs-dropdown-border-color: var(--border-default); --bs-dropdown-border-radius: 10px; --bs-dropdown-inner-border-radius: 7px;
+    --bs-dropdown-box-shadow: var(--shadow-menu); --bs-dropdown-font-size: 0.8125rem; --bs-dropdown-link-color: var(--text-primary);
+    --bs-dropdown-link-hover-bg: var(--surface-hover); --bs-dropdown-link-hover-color: var(--text-primary);
+    --bs-dropdown-link-active-bg: var(--nav-active); --bs-dropdown-link-active-color: var(--nav-active-text);
+    --bs-dropdown-divider-bg: var(--border-subtle); --bs-dropdown-header-color: var(--text-muted);
+}
+/* Menu transitions: panels stay rendered and fade/slide in and out. `translate`/`scale` are used instead of
+   `transform` because Popper writes an inline transform. Hidden panels are non-interactive and unfocusable. */
+.dropdown-menu, .gsearch__panel {
+    display: block; visibility: hidden; opacity: 0; pointer-events: none; translate: 0 -6px; scale: 0.98; transform-origin: top right;
+    transition: opacity var(--t-menu) var(--ease), translate var(--t-menu) var(--ease), scale var(--t-menu) var(--ease), visibility 0s linear var(--t-menu);
+}
+.gsearch__panel { transform-origin: top left; }
+.dropdown-menu-end:not([data-bs-popper]) { right: 0; left: auto; } /* hidden, not yet positioned by Popper */
+.dropdown-menu.show, .gsearch__panel:not([hidden]) {
+    visibility: visible; opacity: 1; pointer-events: auto; translate: 0 0; scale: 1;
+    transition-delay: 0s;
+}
+.dropdown-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 7px; font-weight: 500; }
+.dropdown-item.active { font-weight: 600; }
+.dropdown-header { padding: 6px 10px 4px; font-size: 0.75rem; font-weight: 600; }
+.dropdown-menu--panel { --bs-dropdown-padding-x: 0; --bs-dropdown-padding-y: 0; width: 340px; max-width: calc(100vw - 24px); overflow: hidden; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; font-weight: 600; border-bottom: 1px solid var(--border-subtle); }
+.panel-head--stack { flex-direction: column; align-items: flex-start; gap: 1px; border: 0; padding: 8px 10px; }
+.panel-head--stack span { font-size: 0.75rem; font-weight: 400; color: var(--text-muted); }
+.notif-list { max-height: 320px; overflow-y: auto; margin: 0; padding: 0; list-style: none; }
+.notif__body { display: flex; flex-direction: column; gap: 1px; padding: 11px 14px 11px 28px; position: relative; border-bottom: 1px solid var(--border-subtle); transition: background var(--t-hover); }
+.notif:last-child .notif__body { border-bottom: 0; }
+a.notif__body:hover { background: var(--surface-hover); }
+.notif.is-unread .notif__body::before { content: ""; position: absolute; left: 13px; top: 17px; width: 7px; height: 7px; border-radius: 50%; background: var(--primary); }
+.notif__text { font-size: 0.8125rem; }
+.notif.is-unread .notif__text { font-weight: 600; }
+.notif__time { font-size: 0.75rem; color: var(--text-muted); }
+.notif-empty { padding: 20px 14px; text-align: center; color: var(--text-muted); font-size: 0.8125rem; }
+
+/* ---------- Tooltips ---------- */
+.tooltip { --bs-tooltip-bg: var(--tip-bg); --bs-tooltip-color: var(--tip-fg); --bs-tooltip-font-size: 0.75rem; --bs-tooltip-border-radius: 6px; --bs-tooltip-padding-x: 9px; --bs-tooltip-padding-y: 5px; --bs-tooltip-opacity: 1; font-weight: 500; }
+
+/* ---------- Tables ---------- */
+.table-wrap { overflow-x: auto; margin: 0 -18px -4px; padding: 0 18px; }
+.table-itams { --bs-table-bg: transparent; --bs-table-color: var(--text-secondary); --bs-table-hover-bg: var(--surface-secondary); --bs-table-hover-color: var(--text-secondary); --bs-table-border-color: var(--border-subtle); margin: 0; font-size: 0.8125rem; }
+.table-itams > :not(caption) > * > * { padding: 0 12px; height: 48px; vertical-align: middle; border-bottom-width: 1px; }
+.table-itams > thead > tr > * { height: 38px; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; background: var(--surface-secondary); border-bottom-color: var(--border-default); }
+.table-itams > thead > tr > :first-child { border-radius: 7px 0 0 7px; }
+.table-itams > thead > tr > :last-child { border-radius: 0 7px 7px 0; }
+.table-itams > tbody > tr:last-child > * { border-bottom-width: 0; }
+.table-itams .strong { color: var(--text-primary); font-weight: 500; }
+.mono { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-primary); white-space: nowrap; }
+.nowrap { white-space: nowrap; }
+
+/* ---------- Forms ---------- */
+.form-select, .form-control { --bs-border-color: var(--input-border); height: 38px; border-radius: var(--r-input); background-color: var(--input-bg); color: var(--text-primary); font-size: 0.8125rem; font-weight: 500; }
+.form-select:focus, .form-control:focus { border-color: var(--primary); box-shadow: var(--focus-ring); }
+.form-select-inline { width: auto; min-width: 190px; }
+
+/* ---------- Empty state ---------- */
+.empty-state { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--sp-3); padding: 64px var(--sp-5); }
+.empty-state__icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px; background: var(--primary-light); color: var(--primary); }
+.empty-state__icon .bi, .empty-state__icon .icon { font-size: 22px; line-height: 1; }
+.empty-state__title { margin: 0; font-size: 1.0625rem; font-weight: 600; }
+.empty-state__text { margin: 0 0 var(--sp-2); color: var(--text-muted); max-width: 380px; }
+
+/* ---------- Illustrated empty / error states ---------- */
+.empty-state__art { display: block; width: 150px; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; background: var(--primary-subtle); }
+.empty-state__art--lg { width: 280px; border-radius: 18px; }
+.empty-state--inline { padding: 28px var(--sp-5); gap: var(--sp-2); }
+.empty-state--error { padding: 48px var(--sp-5); }
+.empty-state--error .empty-state__title { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.01em; }
+
+/* ---------- Employee welcome banner ---------- */
+.welcome { position: relative; min-height: 160px; display: flex; align-items: center; overflow: hidden; border: 1px solid var(--border-default); border-radius: var(--r-panel); background: linear-gradient(90deg, var(--primary-subtle), var(--surface-secondary)); }
+.welcome__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
+.welcome__text { position: relative; padding: 28px 32px; max-width: 520px; }
+.welcome__title { margin: 0; font-size: 1.625rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text-primary); }
+.welcome__sub { margin: 6px 0 0; color: var(--text-secondary); font-size: 0.9375rem; }
+@media (max-width: 767px) { .welcome { min-height: 120px; } .welcome__text { padding: 20px; } .welcome__title { font-size: 1.375rem; } }
+@media (prefers-reduced-motion: no-preference) { .welcome__img { animation: welcome-in 400ms var(--ease) both; } @keyframes welcome-in { from { opacity: 0; } to { opacity: 1; } } }
+
+/* Inline spinner for a button that is working (Saving…, Signing in…) */
+.btn-spinner { display: inline-block; width: 14px; height: 14px; margin-right: 8px; vertical-align: -2px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: btn-spin 0.7s linear infinite; }
+@keyframes btn-spin { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .btn-spinner { animation-duration: 2s; } }

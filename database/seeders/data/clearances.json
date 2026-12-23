@@ -1,0 +1,42 @@
+[
+ {
+  "id": "CLR-000001",
+  "employee_id": "EMP-000038",
+  "reason": "Resignation",
+  "last_day": "2026-11-29",
+  "status": "In Progress",
+  "started_at": "2026-11-26",
+  "started_by": "EMP-000001",
+  "completed_at": null
+ },
+ {
+  "id": "CLR-000002",
+  "employee_id": "EMP-000039",
+  "reason": "Termination",
+  "last_day": "2026-11-17",
+  "status": "In Progress",
+  "started_at": "2026-11-14",
+  "started_by": "EMP-000001",
+  "completed_at": null
+ },
+ {
+  "id": "CLR-000003",
+  "employee_id": "EMP-000021",
+  "reason": "Resignation",
+  "last_day": "2027-01-02",
+  "status": "Pending",
+  "started_at": "2026-12-17",
+  "started_by": "EMP-000001",
+  "completed_at": null
+ },
+ {
+  "id": "CLR-000004",
+  "employee_id": "EMP-000026",
+  "reason": "Resignation",
+  "last_day": "2026-12-14",
+  "status": "Cancelled",
+  "started_at": "2026-11-24",
+  "started_by": "EMP-000001",
+  "completed_at": null
+ }
+]

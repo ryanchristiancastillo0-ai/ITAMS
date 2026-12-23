@@ -1,0 +1,9 @@
+.env
+/vendor/
+/graphify-out/cache/
+*.log
+.DS_Store
+Thumbs.db
+
+# Worker log output
+/storage/logs/*.log

@@ -1,0 +1,402 @@
+[
+ {
+  "id": "EMP-000001",
+  "name": "Adrian Mendoza",
+  "department_id": "DEP-01",
+  "position": "IT Manager",
+  "email": "admin@gmail.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2025-04-30"
+ },
+ {
+  "id": "EMP-000002",
+  "name": "Joshua Garcia",
+  "department_id": "DEP-01",
+  "position": "IT Support Specialist",
+  "email": "itstaff@gmail.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2020-04-16"
+ },
+ {
+  "id": "EMP-000003",
+  "name": "Camille Reyes",
+  "department_id": "DEP-02",
+  "position": "HR Officer",
+  "email": "employee1@gmail.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2021-11-15"
+ },
+ {
+  "id": "EMP-000004",
+  "name": "Hannah Villanueva",
+  "department_id": "DEP-03",
+  "position": "Finance Analyst",
+  "email": "hannah.villanueva@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2024-09-23"
+ },
+ {
+  "id": "EMP-000005",
+  "name": "Patrick Santos",
+  "department_id": "DEP-04",
+  "position": "Senior Accountant",
+  "email": "patrick.santos@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2022-11-29"
+ },
+ {
+  "id": "EMP-000006",
+  "name": "Angela Bautista",
+  "department_id": "DEP-05",
+  "position": "Marketing Coordinator",
+  "email": "angela.bautista@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2022-03-10"
+ },
+ {
+  "id": "EMP-000007",
+  "name": "Miguel Navarro",
+  "department_id": "DEP-06",
+  "position": "Operations Supervisor",
+  "email": "miguel.navarro@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2021-05-22"
+ },
+ {
+  "id": "EMP-000008",
+  "name": "Nicole Ramos",
+  "department_id": "DEP-07",
+  "position": "Administrative Officer",
+  "email": "nicole.ramos@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2021-10-20"
+ },
+ {
+  "id": "EMP-000009",
+  "name": "Christian Rivera",
+  "department_id": "DEP-08",
+  "position": "Support Team Lead",
+  "email": "christian.rivera@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2023-01-30"
+ },
+ {
+  "id": "EMP-000010",
+  "name": "Andrea Flores",
+  "department_id": "DEP-01",
+  "position": "Network Administrator",
+  "email": "andrea.flores@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2022-05-29"
+ },
+ {
+  "id": "EMP-000011",
+  "name": "Cherry Fernandez",
+  "department_id": "DEP-04",
+  "position": "Payroll Specialist",
+  "email": "cherry.fernandez@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2020-05-19"
+ },
+ {
+  "id": "EMP-000012",
+  "name": "Beatrice Valdez",
+  "department_id": "DEP-02",
+  "position": "Recruitment Specialist",
+  "email": "beatrice.valdez@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2022-09-22"
+ },
+ {
+  "id": "EMP-000013",
+  "name": "Sheila Quizon",
+  "department_id": "DEP-06",
+  "position": "Operations Associate",
+  "email": "sheila.quizon@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2021-12-31"
+ },
+ {
+  "id": "EMP-000014",
+  "name": "Paolo Mercado",
+  "department_id": "DEP-06",
+  "position": "Logistics Coordinator",
+  "email": "paolo.mercado@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2020-03-18"
+ },
+ {
+  "id": "EMP-000015",
+  "name": "Bianca Zamora",
+  "department_id": "DEP-06",
+  "position": "Operations Associate",
+  "email": "bianca.zamora@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2021-10-22"
+ },
+ {
+  "id": "EMP-000016",
+  "name": "Carlo Lim",
+  "department_id": "DEP-03",
+  "position": "Budget Analyst",
+  "email": "carlo.lim@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2020-11-01"
+ },
+ {
+  "id": "EMP-000017",
+  "name": "Dianne Padilla",
+  "department_id": "DEP-04",
+  "position": "Payroll Specialist",
+  "email": "dianne.padilla@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2020-12-18"
+ },
+ {
+  "id": "EMP-000018",
+  "name": "Sheila Valdez",
+  "department_id": "DEP-08",
+  "position": "Customer Care Representative",
+  "email": "sheila.valdez@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2023-12-17"
+ },
+ {
+  "id": "EMP-000019",
+  "name": "Jasmine Pascual",
+  "department_id": "DEP-07",
+  "position": "Office Assistant",
+  "email": "jasmine.pascual@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2019-02-21"
+ },
+ {
+  "id": "EMP-000020",
+  "name": "Trisha Guevarra",
+  "department_id": "DEP-03",
+  "position": "Budget Analyst",
+  "email": "trisha.guevarra@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2022-04-16"
+ },
+ {
+  "id": "EMP-000021",
+  "name": "Joanna Cruz",
+  "department_id": "DEP-08",
+  "position": "Support Agent",
+  "email": "joanna.cruz@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2023-03-07"
+ },
+ {
+  "id": "EMP-000022",
+  "name": "Mary Grace Fernandez",
+  "department_id": "DEP-03",
+  "position": "Budget Analyst",
+  "email": "marygrace.fernandez@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2025-04-27"
+ },
+ {
+  "id": "EMP-000023",
+  "name": "Eduardo Domingo",
+  "department_id": "DEP-07",
+  "position": "Office Assistant",
+  "email": "eduardo.domingo@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2023-04-02"
+ },
+ {
+  "id": "EMP-000024",
+  "name": "Jasmine Francisco",
+  "department_id": "DEP-02",
+  "position": "Recruitment Specialist",
+  "email": "jasmine.francisco@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2020-02-08"
+ },
+ {
+  "id": "EMP-000025",
+  "name": "Irene Ocampo",
+  "department_id": "DEP-08",
+  "position": "Customer Care Representative",
+  "email": "irene.ocampo@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2024-04-15"
+ },
+ {
+  "id": "EMP-000026",
+  "name": "Carlo Castillo",
+  "department_id": "DEP-02",
+  "position": "HR Assistant",
+  "email": "carlo.castillo@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2024-03-16"
+ },
+ {
+  "id": "EMP-000027",
+  "name": "Lorenzo Herrera",
+  "department_id": "DEP-07",
+  "position": "Facilities Coordinator",
+  "email": "lorenzo.herrera@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2021-03-10"
+ },
+ {
+  "id": "EMP-000028",
+  "name": "Cherry Padilla",
+  "department_id": "DEP-01",
+  "position": "IT Support Specialist",
+  "email": "cherry.padilla@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2024-03-08"
+ },
+ {
+  "id": "EMP-000029",
+  "name": "Irene Nolasco",
+  "department_id": "DEP-01",
+  "position": "Systems Administrator",
+  "email": "irene.nolasco@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2020-08-25"
+ },
+ {
+  "id": "EMP-000030",
+  "name": "Rafael Gutierrez",
+  "department_id": "DEP-07",
+  "position": "Facilities Coordinator",
+  "email": "rafael.gutierrez@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2024-11-06"
+ },
+ {
+  "id": "EMP-000031",
+  "name": "Ronald Padilla",
+  "department_id": "DEP-01",
+  "position": "IT Support Specialist",
+  "email": "ronald.padilla@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2022-06-14"
+ },
+ {
+  "id": "EMP-000032",
+  "name": "Francis Lim",
+  "department_id": "DEP-08",
+  "position": "Customer Care Representative",
+  "email": "francis.lim@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2024-02-22"
+ },
+ {
+  "id": "EMP-000033",
+  "name": "Mark Valdez",
+  "department_id": "DEP-07",
+  "position": "Facilities Coordinator",
+  "email": "mark.valdez@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2021-04-23"
+ },
+ {
+  "id": "EMP-000034",
+  "name": "Mark Javier",
+  "department_id": "DEP-02",
+  "position": "Recruitment Specialist",
+  "email": "mark.javier@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2020-06-22"
+ },
+ {
+  "id": "EMP-000035",
+  "name": "Liza Del Rosario",
+  "department_id": "DEP-01",
+  "position": "IT Support Specialist",
+  "email": "liza.delrosario@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2023-12-12"
+ },
+ {
+  "id": "EMP-000036",
+  "name": "Joanna Valdez",
+  "department_id": "DEP-04",
+  "position": "Payroll Specialist",
+  "email": "joanna.valdez@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2021-06-22"
+ },
+ {
+  "id": "EMP-000037",
+  "name": "Katrina Dela Cruz",
+  "department_id": "DEP-03",
+  "position": "Finance Associate",
+  "email": "katrina.delacruz@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2021-02-13"
+ },
+ {
+  "id": "EMP-000038",
+  "name": "Irene Cruz",
+  "department_id": "DEP-08",
+  "position": "Support Agent",
+  "email": "irene.cruz@example.com",
+  "phone": null,
+  "status": "inactive",
+  "hire_date": "2023-08-09"
+ },
+ {
+  "id": "EMP-000039",
+  "name": "Carlo Zamora",
+  "department_id": "DEP-04",
+  "position": "Accounting Clerk",
+  "email": "carlo.zamora@example.com",
+  "phone": null,
+  "status": "inactive",
+  "hire_date": "2019-03-24"
+ },
+ {
+  "id": "EMP-000040",
+  "name": "Francis Tolentino",
+  "department_id": "DEP-08",
+  "position": "Customer Care Representative",
+  "email": "francis.tolentino@example.com",
+  "phone": null,
+  "status": "active",
+  "hire_date": "2024-05-15"
+ }
+]

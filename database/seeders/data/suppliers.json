@@ -1,0 +1,66 @@
+[
+ {
+  "id": "SUP-01",
+  "name": "Luzon Tech Supply Co.",
+  "contact_person": "Ramon Villaflor",
+  "email": "sales@luzontechsuppl.example.com",
+  "phone": "+63 2 85550100",
+  "is_active": 1
+ },
+ {
+  "id": "SUP-02",
+  "name": "Kapitolyo Computer Hub",
+  "contact_person": "Teresita Abad",
+  "email": "sales@kapitolyocompu.example.com",
+  "phone": "+63 2 85550237",
+  "is_active": 1
+ },
+ {
+  "id": "SUP-03",
+  "name": "Visayas Office Essentials",
+  "contact_person": "Gerardo Mabini",
+  "email": "sales@visayasofficee.example.com",
+  "phone": "+63 2 85550374",
+  "is_active": 1
+ },
+ {
+  "id": "SUP-04",
+  "name": "Mindanao Network Solutions",
+  "contact_person": "Lourdes Tan",
+  "email": "sales@mindanaonetwor.example.com",
+  "phone": "+63 2 85550511",
+  "is_active": 1
+ },
+ {
+  "id": "SUP-05",
+  "name": "BGC Digital Wholesale",
+  "contact_person": "Efren Calderon",
+  "email": "sales@bgcdigitalwhol.example.com",
+  "phone": "+63 2 85550648",
+  "is_active": 1
+ },
+ {
+  "id": "SUP-06",
+  "name": "Orion Printing Supplies",
+  "contact_person": "Marites Soriano",
+  "email": "sales@orionprintings.example.com",
+  "phone": "+63 2 85550785",
+  "is_active": 1
+ },
+ {
+  "id": "SUP-07",
+  "name": "Sampaguita Cabling Corp.",
+  "contact_person": "Benjie Alcantara",
+  "email": "sales@sampaguitacabl.example.com",
+  "phone": "+63 2 85550922",
+  "is_active": 1
+ },
+ {
+  "id": "SUP-08",
+  "name": "Pacific Rim Electronics PH",
+  "contact_person": "Corazon Lopez",
+  "email": "sales@pacificrimelec.example.com",
+  "phone": "+63 2 85551059",
+  "is_active": 1
+ }
+]

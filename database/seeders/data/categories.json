@@ -1,0 +1,74 @@
+[
+ {
+  "id": "CAT-01",
+  "name": "Laptops",
+  "tracking": "individual",
+  "is_active": 1
+ },
+ {
+  "id": "CAT-02",
+  "name": "Desktop Computers",
+  "tracking": "individual",
+  "is_active": 1
+ },
+ {
+  "id": "CAT-03",
+  "name": "Monitors",
+  "tracking": "individual",
+  "is_active": 1
+ },
+ {
+  "id": "CAT-04",
+  "name": "Printers",
+  "tracking": "individual",
+  "is_active": 1
+ },
+ {
+  "id": "CAT-05",
+  "name": "Network Devices",
+  "tracking": "individual",
+  "is_active": 1
+ },
+ {
+  "id": "CAT-06",
+  "name": "Mice",
+  "tracking": "individual",
+  "is_active": 1
+ },
+ {
+  "id": "CAT-07",
+  "name": "Keyboards",
+  "tracking": "individual",
+  "is_active": 1
+ },
+ {
+  "id": "CAT-08",
+  "name": "Ink & Toner",
+  "tracking": "quantity",
+  "is_active": 1
+ },
+ {
+  "id": "CAT-09",
+  "name": "Paper",
+  "tracking": "quantity",
+  "is_active": 1
+ },
+ {
+  "id": "CAT-10",
+  "name": "Cables",
+  "tracking": "quantity",
+  "is_active": 1
+ },
+ {
+  "id": "CAT-11",
+  "name": "Cleaning Supplies",
+  "tracking": "quantity",
+  "is_active": 1
+ },
+ {
+  "id": "CAT-12",
+  "name": "Storage Media",
+  "tracking": "quantity",
+  "is_active": 1
+ }
+]

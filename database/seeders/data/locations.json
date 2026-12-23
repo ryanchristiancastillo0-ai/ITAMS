@@ -1,0 +1,68 @@
+[
+ {
+  "id": "LOC-01",
+  "name": "Makati Head Office",
+  "type": "Site",
+  "parent_id": null
+ },
+ {
+  "id": "LOC-07",
+  "name": "Cebu Branch Office",
+  "type": "Site",
+  "parent_id": null
+ },
+ {
+  "id": "LOC-10",
+  "name": "Davao Support Center",
+  "type": "Site",
+  "parent_id": null
+ },
+ {
+  "id": "LOC-02",
+  "name": "HO · IT Storage Room",
+  "type": "Storage area",
+  "parent_id": "LOC-01"
+ },
+ {
+  "id": "LOC-03",
+  "name": "HO · 5th Floor",
+  "type": "Floor",
+  "parent_id": "LOC-01"
+ },
+ {
+  "id": "LOC-04",
+  "name": "HO · 6th Floor",
+  "type": "Floor",
+  "parent_id": "LOC-01"
+ },
+ {
+  "id": "LOC-05",
+  "name": "HO · Server Room",
+  "type": "Room",
+  "parent_id": "LOC-01"
+ },
+ {
+  "id": "LOC-06",
+  "name": "HO · Supply Cabinet",
+  "type": "Storage area",
+  "parent_id": "LOC-01"
+ },
+ {
+  "id": "LOC-08",
+  "name": "Cebu · Operations Floor",
+  "type": "Floor",
+  "parent_id": "LOC-07"
+ },
+ {
+  "id": "LOC-09",
+  "name": "Cebu · Storage Room",
+  "type": "Storage area",
+  "parent_id": "LOC-07"
+ },
+ {
+  "id": "LOC-11",
+  "name": "Davao · Support Floor",
+  "type": "Floor",
+  "parent_id": "LOC-10"
+ }
+]

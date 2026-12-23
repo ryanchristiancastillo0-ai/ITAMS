@@ -1,0 +1,73 @@
+/*
+ * Skeleton loading placeholders (see js/core/skeleton.js, js/core/loader.js and app/Views/components/skeleton.php).
+ * Colours come from --skeleton-base / --skeleton-highlight so both themes are covered. The shimmer is a transform on a pseudo-element
+ * (compositor-only, no layout or paint of the page) and stops entirely when the visitor prefers reduced motion.
+ *
+ * Fast responses never flash a skeleton: every skeleton root carries .sk-delay, which keeps it invisible for the first 200ms
+ * (space is still reserved, so nothing shifts). .sk-slow-hint appears after 5s to say loading is taking longer.
+ */
+:root { --sk-delay: 200ms; --sk-slow: 5s; --sk-radius: 6px; }
+
+.sk { position: relative; display: block; overflow: hidden; flex: none; border-radius: var(--sk-radius); background: var(--skeleton-base); }
+.sk::after { content: ""; position: absolute; inset: 0; translate: -100% 0; background: linear-gradient(90deg, transparent, var(--skeleton-highlight), transparent); animation: sk-sweep 1.8s ease-in-out infinite; }
+@keyframes sk-sweep { to { translate: 100% 0; } }
+
+.sk--text { height: 12px; }
+.sk--text-lg { height: 14px; }
+.sk--title { height: 22px; border-radius: 7px; }
+.sk--heading { height: 30px; border-radius: 8px; }
+.sk--circle { border-radius: 50%; }
+.sk--pill { height: 22px; border-radius: 999px; }
+.sk--input { height: 40px; border-radius: 8px; }
+.sk--btn { height: 36px; border-radius: 8px; }
+.sk--icon { width: 32px; height: 32px; border-radius: 8px; }
+.sk--check { width: 16px; height: 16px; border-radius: 4px; }
+.sk--chart { height: 220px; border-radius: 10px; }
+
+/* Widths (percent of the parent) and small squares */
+.sk-w-8 { width: 8%; } .sk-w-12 { width: 12%; } .sk-w-30 { width: 30%; } .sk-w-40 { width: 40%; } .sk-w-45 { width: 45%; }
+.sk-w-50 { width: 50%; } .sk-w-55 { width: 55%; } .sk-w-60 { width: 60%; } .sk-w-70 { width: 70%; } .sk-w-80 { width: 80%; } .sk-w-100 { width: 100%; }
+.sk-sq-8 { width: 8px; height: 8px; }
+.sk-sq-40 { width: 40px; height: 40px; } .sk-sq-72 { width: 72px; height: 72px; }
+
+/* Layout helpers */
+.sk-stack { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.sk-row { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.sk-grid { display: grid; gap: var(--grid-gap); }
+.sk-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sk-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sk-panel { padding: 16px 18px; border: 1px solid var(--border-default); border-radius: var(--r-panel); background: var(--surface-primary); min-width: 0; }
+.sk-kpi { display: flex; flex-direction: column; gap: 10px; min-height: 105px; }
+.sk-kpi__top { display: flex; align-items: center; justify-content: space-between; }
+.sk-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.sk-table td, .sk-table th { height: 48px; padding: 0 12px; border-bottom: 1px solid var(--border-subtle); vertical-align: middle; }
+.sk-table th { height: 38px; background: var(--surface-secondary); border-bottom-color: var(--border-default); }
+.sk-table tr:last-child td { border-bottom: 0; }
+.sk-list__item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border-subtle); }
+.sk-list__item:last-child { border-bottom: 0; }
+.sk-form-row { display: grid; grid-template-columns: minmax(0, 32%) minmax(0, 1fr); gap: 16px 32px; padding: 22px 0; border-bottom: 1px solid var(--border-subtle); }
+.sk-form-row:last-child { border-bottom: 0; }
+.sk-max-420 { max-width: 420px; }
+.sk-push { margin-left: auto; }
+@media (max-width: 719px) {
+    .sk-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sk-grid--2 { grid-template-columns: minmax(0, 1fr); }
+    .sk-form-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .sk-table .sk-hide-narrow { display: none; }
+}
+
+/* Delayed reveal + "taking longer" hint (pure CSS, no timers) */
+.sk-delay { opacity: 0; animation: sk-reveal 0s linear var(--sk-delay) forwards; }
+@keyframes sk-reveal { to { opacity: 1; } }
+.sk-slow-hint { margin: 14px 0 0; color: var(--text-muted); font-size: 0.8125rem; opacity: 0; animation: sk-reveal 0s linear var(--sk-slow) forwards; }
+.sk-error { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 36px 16px; text-align: center; color: var(--text-secondary); }
+.sk-error__title { margin: 0; color: var(--text-primary); font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+    .sk::after { animation: none; display: none; }
+}
+.loading-state { display: block; }
+.sk-sq-28 { width: 28px; height: 28px; }
+
+.notif--skeleton { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--border-subtle); }
+.notif--skeleton:last-child { border-bottom: 0; }

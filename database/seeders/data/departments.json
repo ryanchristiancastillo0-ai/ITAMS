@@ -1,0 +1,50 @@
+[
+ {
+  "id": "DEP-01",
+  "name": "Information Technology",
+  "is_active": 1,
+  "floor_id": "LOC-03"
+ },
+ {
+  "id": "DEP-02",
+  "name": "Human Resources",
+  "is_active": 1,
+  "floor_id": "LOC-04"
+ },
+ {
+  "id": "DEP-03",
+  "name": "Finance",
+  "is_active": 1,
+  "floor_id": "LOC-04"
+ },
+ {
+  "id": "DEP-04",
+  "name": "Accounting",
+  "is_active": 1,
+  "floor_id": "LOC-04"
+ },
+ {
+  "id": "DEP-05",
+  "name": "Marketing",
+  "is_active": 1,
+  "floor_id": "LOC-03"
+ },
+ {
+  "id": "DEP-06",
+  "name": "Operations",
+  "is_active": 1,
+  "floor_id": "LOC-08"
+ },
+ {
+  "id": "DEP-07",
+  "name": "Administration",
+  "is_active": 1,
+  "floor_id": "LOC-03"
+ },
+ {
+  "id": "DEP-08",
+  "name": "Customer Support",
+  "is_active": 1,
+  "floor_id": "LOC-11"
+ }
+]

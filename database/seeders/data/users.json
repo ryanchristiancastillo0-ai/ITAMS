@@ -1,0 +1,402 @@
+[
+ {
+  "id": "USR-001",
+  "employee_id": "EMP-000001",
+  "email": "admin@gmail.com",
+  "role_id": "admin",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-19",
+  "created_at": "2025-04-30"
+ },
+ {
+  "id": "USR-002",
+  "employee_id": "EMP-000002",
+  "email": "itstaff@gmail.com",
+  "role_id": "it_staff",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-18",
+  "created_at": "2020-04-16"
+ },
+ {
+  "id": "USR-003",
+  "employee_id": "EMP-000003",
+  "email": "employee1@gmail.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-17",
+  "created_at": "2021-11-15"
+ },
+ {
+  "id": "USR-004",
+  "employee_id": "EMP-000004",
+  "email": "hannah.villanueva@example.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-16",
+  "created_at": "2024-09-23"
+ },
+ {
+  "id": "USR-005",
+  "employee_id": "EMP-000005",
+  "email": "patrick.santos@example.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-15",
+  "created_at": "2022-11-29"
+ },
+ {
+  "id": "USR-006",
+  "employee_id": "EMP-000006",
+  "email": "angela.bautista@example.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-14",
+  "created_at": "2022-03-10"
+ },
+ {
+  "id": "USR-007",
+  "employee_id": "EMP-000007",
+  "email": "miguel.navarro@example.com",
+  "role_id": "it_staff",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-13",
+  "created_at": "2021-05-22"
+ },
+ {
+  "id": "USR-008",
+  "employee_id": "EMP-000008",
+  "email": "nicole.ramos@example.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-12",
+  "created_at": "2021-10-20"
+ },
+ {
+  "id": "USR-009",
+  "employee_id": "EMP-000009",
+  "email": "christian.rivera@example.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-11",
+  "created_at": "2023-01-30"
+ },
+ {
+  "id": "USR-010",
+  "employee_id": "EMP-000010",
+  "email": "andrea.flores@example.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-19",
+  "created_at": "2022-05-29"
+ },
+ {
+  "id": "USR-011",
+  "employee_id": "EMP-000011",
+  "email": "cherry.fernandez@example.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-18",
+  "created_at": "2020-05-19"
+ },
+ {
+  "id": "USR-012",
+  "employee_id": "EMP-000012",
+  "email": "beatrice.valdez@example.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-17",
+  "created_at": "2022-09-22"
+ },
+ {
+  "id": "USR-013",
+  "employee_id": "EMP-000013",
+  "email": "sheila.quizon@example.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-16",
+  "created_at": "2021-12-31"
+ },
+ {
+  "id": "USR-014",
+  "employee_id": "EMP-000014",
+  "email": "paolo.mercado@example.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-15",
+  "created_at": "2020-03-18"
+ },
+ {
+  "id": "USR-015",
+  "employee_id": "EMP-000015",
+  "email": "bianca.zamora@example.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-14",
+  "created_at": "2021-10-22"
+ },
+ {
+  "id": "USR-016",
+  "employee_id": "EMP-000016",
+  "email": "carlo.lim@example.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-13",
+  "created_at": "2020-11-01"
+ },
+ {
+  "id": "USR-017",
+  "employee_id": "EMP-000017",
+  "email": "dianne.padilla@example.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-12",
+  "created_at": "2020-12-18"
+ },
+ {
+  "id": "USR-018",
+  "employee_id": "EMP-000018",
+  "email": "sheila.valdez@example.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-11",
+  "created_at": "2023-12-17"
+ },
+ {
+  "id": "USR-019",
+  "employee_id": "EMP-000019",
+  "email": "jasmine.pascual@example.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-19",
+  "created_at": "2019-02-21"
+ },
+ {
+  "id": "USR-020",
+  "employee_id": "EMP-000020",
+  "email": "trisha.guevarra@example.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-18",
+  "created_at": "2022-04-16"
+ },
+ {
+  "id": "USR-021",
+  "employee_id": "EMP-000021",
+  "email": "joanna.cruz@example.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-17",
+  "created_at": "2023-03-07"
+ },
+ {
+  "id": "USR-022",
+  "employee_id": "EMP-000022",
+  "email": "marygrace.fernandez@example.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-16",
+  "created_at": "2025-04-27"
+ },
+ {
+  "id": "USR-023",
+  "employee_id": "EMP-000023",
+  "email": "eduardo.domingo@example.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-15",
+  "created_at": "2023-04-02"
+ },
+ {
+  "id": "USR-024",
+  "employee_id": "EMP-000024",
+  "email": "jasmine.francisco@example.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-14",
+  "created_at": "2020-02-08"
+ },
+ {
+  "id": "USR-025",
+  "employee_id": "EMP-000025",
+  "email": "irene.ocampo@example.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-13",
+  "created_at": "2024-04-15"
+ },
+ {
+  "id": "USR-026",
+  "employee_id": "EMP-000026",
+  "email": "carlo.castillo@example.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-12",
+  "created_at": "2024-03-16"
+ },
+ {
+  "id": "USR-027",
+  "employee_id": "EMP-000027",
+  "email": "lorenzo.herrera@example.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-11",
+  "created_at": "2021-03-10"
+ },
+ {
+  "id": "USR-028",
+  "employee_id": "EMP-000028",
+  "email": "cherry.padilla@example.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-19",
+  "created_at": "2024-03-08"
+ },
+ {
+  "id": "USR-029",
+  "employee_id": "EMP-000029",
+  "email": "irene.nolasco@example.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-18",
+  "created_at": "2020-08-25"
+ },
+ {
+  "id": "USR-030",
+  "employee_id": "EMP-000030",
+  "email": "rafael.gutierrez@example.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-17",
+  "created_at": "2024-11-06"
+ },
+ {
+  "id": "USR-031",
+  "employee_id": "EMP-000031",
+  "email": "ronald.padilla@example.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-16",
+  "created_at": "2022-06-14"
+ },
+ {
+  "id": "USR-032",
+  "employee_id": "EMP-000032",
+  "email": "francis.lim@example.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-15",
+  "created_at": "2024-02-22"
+ },
+ {
+  "id": "USR-033",
+  "employee_id": "EMP-000033",
+  "email": "mark.valdez@example.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-14",
+  "created_at": "2021-04-23"
+ },
+ {
+  "id": "USR-034",
+  "employee_id": "EMP-000034",
+  "email": "mark.javier@example.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-13",
+  "created_at": "2020-06-22"
+ },
+ {
+  "id": "USR-035",
+  "employee_id": "EMP-000035",
+  "email": "liza.delrosario@example.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-12",
+  "created_at": "2023-12-12"
+ },
+ {
+  "id": "USR-036",
+  "employee_id": "EMP-000036",
+  "email": "joanna.valdez@example.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-11",
+  "created_at": "2021-06-22"
+ },
+ {
+  "id": "USR-037",
+  "employee_id": "EMP-000037",
+  "email": "katrina.delacruz@example.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-19",
+  "created_at": "2021-02-13"
+ },
+ {
+  "id": "USR-038",
+  "employee_id": "EMP-000038",
+  "email": "irene.cruz@example.com",
+  "role_id": "employee",
+  "status": "Inactive",
+  "password_hash": null,
+  "last_login_at": null,
+  "created_at": "2023-08-09"
+ },
+ {
+  "id": "USR-039",
+  "employee_id": "EMP-000039",
+  "email": "carlo.zamora@example.com",
+  "role_id": "employee",
+  "status": "Inactive",
+  "password_hash": null,
+  "last_login_at": null,
+  "created_at": "2019-03-24"
+ },
+ {
+  "id": "USR-040",
+  "employee_id": "EMP-000040",
+  "email": "francis.tolentino@example.com",
+  "role_id": "employee",
+  "status": "Active",
+  "password_hash": null,
+  "last_login_at": "2026-12-16",
+  "created_at": "2024-05-15"
+ }
+]

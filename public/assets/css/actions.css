@@ -1,0 +1,94 @@
+/*
+ * Record-level table actions: icon buttons, tooltip bubble and "More actions" menu (see js/core/rowActions.js, tooltip.js, actionMenu.js).
+ * Everything colour-related goes through the --act-* variables below, which map to the shared tokens; a dark theme only has to
+ * redefine them (and --act-tip-*).
+ */
+:root {
+    --act-size: 32px; --act-icon: 16px; --act-gap: 4px; --act-radius: 7px;
+    --act-neutral: var(--text-muted);   --act-neutral-bg: var(--surface-hover);
+    --act-primary: var(--primary);      --act-primary-bg: var(--primary-light);
+    --act-success: var(--success);      --act-success-bg: var(--success-soft);
+    --act-danger: var(--danger);        --act-danger-bg: var(--danger-soft);
+    --act-warning: var(--warning);      --act-warning-bg: var(--warning-soft);
+    --act-tip-bg: var(--tip-bg); --act-tip-fg: var(--tip-fg); --act-tip-sub: var(--tip-sub);
+}
+
+/* ---------- Actions column ---------- */
+.col-actions { width: 1%; white-space: nowrap; text-align: right; }
+/* Wide tables scroll sideways; keep the actions pinned so they never hide off-screen. */
+@container main (min-width: 720px) {
+    .dt-table .col-actions { position: sticky; right: 0; z-index: 1; background: var(--surface-primary); box-shadow: -1px 0 0 var(--border-subtle); }
+    .dt-table thead .col-actions { background: var(--surface-secondary); z-index: 2; }
+    .dt-table tbody tr:hover > .col-actions { background: var(--surface-secondary); }
+    .dt-table tbody tr.is-selected > .col-actions { background: var(--surface-selected); }
+}
+
+/* ---------- Icon button ---------- */
+.act-group { display: inline-flex; align-items: center; justify-content: flex-end; gap: var(--act-gap); vertical-align: middle; }
+.act {
+    --act-fg: var(--act-neutral); --act-bg: var(--act-neutral-bg);
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: var(--act-size); height: var(--act-size); padding: 0; border: 0; border-radius: var(--act-radius);
+    background: transparent; color: var(--act-neutral); line-height: 1; text-decoration: none; cursor: pointer;
+    transition: background-color 150ms var(--ease), color 150ms var(--ease);
+}
+.act--primary { --act-fg: var(--act-primary); --act-bg: var(--act-primary-bg); }
+.act--success { --act-fg: var(--act-success); --act-bg: var(--act-success-bg); }
+.act--danger  { --act-fg: var(--act-danger);  --act-bg: var(--act-danger-bg); }
+.act--warning { --act-fg: var(--act-warning); --act-bg: var(--act-warning-bg); }
+.act:hover, .act[aria-expanded="true"] { background: var(--act-bg); color: var(--act-fg); }
+.act:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; background: var(--act-bg); color: var(--act-fg); }
+.act .icon { width: var(--act-icon); height: var(--act-icon); pointer-events: none; }
+.act__text { display: none; pointer-events: none; }
+
+/* Touch devices: bigger targets */
+@media (pointer: coarse) { .act { width: 44px; height: 44px; } .act-group { gap: 2px; } }
+
+/* Narrow screens (rows become cards): no hover, so every action shows its icon and its name */
+@container main (max-width: 719px) {
+    .col-actions { text-align: right; }
+    .act-group { flex-wrap: wrap; gap: 8px; }
+    .act { width: auto; min-height: 44px; padding: 0 12px; gap: 7px; border: 1px solid var(--border-default); background: var(--surface-primary); color: var(--act-fg); font-size: 0.8125rem; font-weight: 600; }
+    .act:hover { background: var(--act-bg); }
+    .act__text { display: inline; white-space: nowrap; }
+    .act--neutral { color: var(--text-secondary); }
+}
+
+/* ---------- Tooltip ---------- */
+.itams-tip {
+    position: fixed; z-index: 1080; left: 0; top: 0; max-width: 250px; padding: 10px 12px; border-radius: 8px;
+    background: var(--act-tip-bg); color: var(--act-tip-fg); box-shadow: var(--shadow-tip);
+    pointer-events: none; opacity: 0; visibility: hidden; translate: 0 4px;
+    transition: opacity 120ms var(--ease), translate 120ms var(--ease), visibility 0s linear 120ms;
+}
+.itams-tip[data-side="bottom"] { translate: 0 -4px; }
+.itams-tip.is-visible { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0s; }
+.itams-tip__title { font-size: 0.78rem; font-weight: 600; line-height: 1.35; }
+.itams-tip__desc { margin-top: 2px; font-size: 0.75rem; font-weight: 400; line-height: 1.4; color: var(--act-tip-sub); }
+.itams-tip__desc[hidden] { display: none; }
+
+/* ---------- More actions menu ---------- */
+.act-menu {
+    position: fixed; z-index: 1070; left: 0; top: 0; min-width: 200px; max-width: min(300px, calc(100vw - 16px)); padding: 6px;
+    border: 1px solid var(--border-default); border-radius: 10px; background: var(--surface-primary); box-shadow: var(--shadow-menu);
+    animation: act-menu-in 120ms var(--ease);
+}
+.act-menu[data-side="up"] { transform-origin: bottom right; }
+@keyframes act-menu-in { from { opacity: 0; translate: 0 -4px; } to { opacity: 1; translate: 0 0; } }
+.act-menu__item {
+    display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px; padding: 0 10px; border: 0; border-radius: 7px;
+    background: transparent; color: var(--text-primary); font: inherit; font-size: 0.8125rem; font-weight: 500; text-align: left; text-decoration: none; cursor: pointer;
+}
+.act-menu__item .icon { flex: none; color: var(--act-neutral); }
+.act-menu__item:hover, .act-menu__item:focus-visible { background: var(--surface-hover); outline: 0; }
+.act-menu__item:focus-visible { box-shadow: inset 0 0 0 2px var(--primary); }
+.act-menu__item--danger, .act-menu__item--danger .icon { color: var(--act-danger); }
+.act-menu__item--danger:hover, .act-menu__item--danger:focus-visible { background: var(--act-danger-bg); }
+.act-menu__sep { height: 1px; margin: 5px 4px; background: var(--border-subtle); }
+@media (pointer: coarse) { .act-menu__item { min-height: 44px; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .act, .itams-tip { transition: none; }
+    .itams-tip, .itams-tip[data-side="bottom"] { translate: 0 0; }
+    .act-menu { animation: none; }
+}

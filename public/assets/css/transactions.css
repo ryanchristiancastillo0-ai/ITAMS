@@ -1,0 +1,41 @@
+/* Transactions: assignments, supply issuance, transfers and returns. Reuses the data/detail styles; only the extras live here. */
+
+/* Supply line editor inside the issuance modal */
+.line-editor { display: flex; flex-direction: column; gap: 8px; }
+.line-editor__row { display: grid; grid-template-columns: minmax(0, 1fr) 96px auto; gap: 8px; align-items: start; }
+.line-editor__main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.line-editor__hint { font-size: 0.75rem; color: var(--text-muted); }
+.line-editor__hint.is-short { color: var(--danger); font-weight: 600; }
+.line-editor__add { align-self: flex-start; }
+@media (max-width: 575px) { .line-editor__row { grid-template-columns: minmax(0, 1fr) 80px auto; } }
+
+/* Route summary on transfer details: from -> to */
+.route { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.route__end { display: flex; flex-direction: column; min-width: 0; }
+.route__label { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; }
+.route__value { font-size: 0.9375rem; font-weight: 600; overflow-wrap: anywhere; }
+.route__arrow { color: var(--text-muted); flex: none; }
+
+.kpi--warning .kpi__value { color: var(--warning); }
+.kpi--danger .kpi__value { color: var(--danger); }
+.stock-hint { font-size: 0.75rem; color: var(--text-muted); }
+.stock-hint--short { color: var(--danger); font-weight: 600; }
+.panel-note { margin: 0 0 12px; }
+
+/* Printable assignment form: only the content prints */
+@media print {
+    .sidebar, .sidebar-backdrop, .topbar, .page-heading__actions, .tabs__list, .toasts, .skip-link { display: none !important; }
+    .workspace { margin-left: 0 !important; }
+    .tabs__panel[hidden] { display: block !important; }
+    .panel { break-inside: avoid; }
+}
+
+/* List tables: keep each cell on one line and let the table scroll sideways instead of squeezing and stacking text */
+@container main (min-width: 720px) {
+    .tx-table .dt-table td { white-space: nowrap; max-width: none; }
+    .tx-table .dt-table td.cell-wide { white-space: normal; min-width: 230px; max-width: 320px; }
+    .tx-table .dt-table .row-actions { flex-wrap: nowrap; }
+    .tx-table .cell-stack { white-space: nowrap; }
+    .tx-table .cell-wide .cell-stack { white-space: normal; }
+}
+.stock-hint { display: block; max-width: 220px; white-space: normal; }

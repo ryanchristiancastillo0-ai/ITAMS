@@ -1,0 +1,92 @@
+[
+ {
+  "product_id": "PRD-022",
+  "location_id": "LOC-06",
+  "qty": 9
+ },
+ {
+  "product_id": "PRD-022",
+  "location_id": "LOC-02",
+  "qty": 5
+ },
+ {
+  "product_id": "PRD-023",
+  "location_id": "LOC-06",
+  "qty": 4
+ },
+ {
+  "product_id": "PRD-024",
+  "location_id": "LOC-09",
+  "qty": 6
+ },
+ {
+  "product_id": "PRD-025",
+  "location_id": "LOC-02",
+  "qty": 0
+ },
+ {
+  "product_id": "PRD-026",
+  "location_id": "LOC-09",
+  "qty": 27
+ },
+ {
+  "product_id": "PRD-026",
+  "location_id": "LOC-02",
+  "qty": 15
+ },
+ {
+  "product_id": "PRD-027",
+  "location_id": "LOC-02",
+  "qty": 23
+ },
+ {
+  "product_id": "PRD-027",
+  "location_id": "LOC-09",
+  "qty": 12
+ },
+ {
+  "product_id": "PRD-028",
+  "location_id": "LOC-06",
+  "qty": 39
+ },
+ {
+  "product_id": "PRD-028",
+  "location_id": "LOC-09",
+  "qty": 21
+ },
+ {
+  "product_id": "PRD-029",
+  "location_id": "LOC-09",
+  "qty": 3
+ },
+ {
+  "product_id": "PRD-030",
+  "location_id": "LOC-06",
+  "qty": 14
+ },
+ {
+  "product_id": "PRD-030",
+  "location_id": "LOC-09",
+  "qty": 8
+ },
+ {
+  "product_id": "PRD-031",
+  "location_id": "LOC-09",
+  "qty": 12
+ },
+ {
+  "product_id": "PRD-031",
+  "location_id": "LOC-06",
+  "qty": 6
+ },
+ {
+  "product_id": "PRD-032",
+  "location_id": "LOC-06",
+  "qty": 7
+ },
+ {
+  "product_id": "PRD-033",
+  "location_id": "LOC-06",
+  "qty": 9
+ }
+]

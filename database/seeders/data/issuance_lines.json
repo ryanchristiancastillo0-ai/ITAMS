@@ -1,0 +1,471 @@
+[
+ {
+  "issuance_id": "ISS-000032",
+  "line_no": 1,
+  "product_id": "PRD-028",
+  "qty": 10,
+  "allocations": "[{\"locationId\":\"LOC-06\",\"qty\":10,\"movementId\":\"MOV-000002\"}]"
+ },
+ {
+  "issuance_id": "ISS-000015",
+  "line_no": 1,
+  "product_id": "PRD-025",
+  "qty": 1,
+  "allocations": "[{\"locationId\":\"LOC-02\",\"qty\":1,\"movementId\":\"MOV-000004\"}]"
+ },
+ {
+  "issuance_id": "ISS-000016",
+  "line_no": 1,
+  "product_id": "PRD-025",
+  "qty": 1,
+  "allocations": "[{\"locationId\":\"LOC-02\",\"qty\":1,\"movementId\":\"MOV-000005\"}]"
+ },
+ {
+  "issuance_id": "ISS-000033",
+  "line_no": 1,
+  "product_id": "PRD-028",
+  "qty": 9,
+  "allocations": "[{\"locationId\":\"LOC-06\",\"qty\":9,\"movementId\":\"MOV-000007\"}]"
+ },
+ {
+  "issuance_id": "ISS-000034",
+  "line_no": 1,
+  "product_id": "PRD-028",
+  "qty": 7,
+  "allocations": "[{\"locationId\":\"LOC-06\",\"qty\":7,\"movementId\":\"MOV-000009\"}]"
+ },
+ {
+  "issuance_id": "ISS-000035",
+  "line_no": 1,
+  "product_id": "PRD-028",
+  "qty": 7,
+  "allocations": "[{\"locationId\":\"LOC-06\",\"qty\":7,\"movementId\":\"MOV-000013\"}]"
+ },
+ {
+  "issuance_id": "ISS-000009",
+  "line_no": 1,
+  "product_id": "PRD-023",
+  "qty": 1,
+  "allocations": "[{\"locationId\":\"LOC-06\",\"qty\":1,\"movementId\":\"MOV-000014\"}]"
+ },
+ {
+  "issuance_id": "ISS-000010",
+  "line_no": 1,
+  "product_id": "PRD-023",
+  "qty": 2,
+  "allocations": "[{\"locationId\":\"LOC-06\",\"qty\":2,\"movementId\":\"MOV-000015\"}]"
+ },
+ {
+  "issuance_id": "ISS-000054",
+  "line_no": 1,
+  "product_id": "PRD-031",
+  "qty": 3,
+  "allocations": "[{\"locationId\":\"LOC-06\",\"qty\":3,\"movementId\":\"MOV-000022\"}]"
+ },
+ {
+  "issuance_id": "ISS-000046",
+  "line_no": 1,
+  "product_id": "PRD-030",
+  "qty": 5,
+  "allocations": "[{\"locationId\":\"LOC-09\",\"qty\":5,\"movementId\":\"MOV-000023\"}]"
+ },
+ {
+  "issuance_id": "ISS-000011",
+  "line_no": 1,
+  "product_id": "PRD-023",
+  "qty": 2,
+  "allocations": "[{\"locationId\":\"LOC-06\",\"qty\":2,\"movementId\":\"MOV-000024\"}]"
+ },
+ {
+  "issuance_id": "ISS-000017",
+  "line_no": 1,
+  "product_id": "PRD-026",
+  "qty": 6,
+  "allocations": "[{\"locationId\":\"LOC-09\",\"qty\":6,\"movementId\":\"MOV-000025\"}]"
+ },
+ {
+  "issuance_id": "ISS-000001",
+  "line_no": 1,
+  "product_id": "PRD-022",
+  "qty": 1,
+  "allocations": "[{\"locationId\":\"LOC-06\",\"qty\":1,\"movementId\":\"MOV-000026\"}]"
+ },
+ {
+  "issuance_id": "ISS-000002",
+  "line_no": 1,
+  "product_id": "PRD-022",
+  "qty": 4,
+  "allocations": "[{\"locationId\":\"LOC-06\",\"qty\":4,\"movementId\":\"MOV-000027\"}]"
+ },
+ {
+  "issuance_id": "ISS-000018",
+  "line_no": 1,
+  "product_id": "PRD-026",
+  "qty": 13,
+  "allocations": "[{\"locationId\":\"LOC-09\",\"qty\":13,\"movementId\":\"MOV-000028\"}]"
+ },
+ {
+  "issuance_id": "ISS-000019",
+  "line_no": 1,
+  "product_id": "PRD-026",
+  "qty": 2,
+  "allocations": "[{\"locationId\":\"LOC-09\",\"qty\":2,\"movementId\":\"MOV-000029\"}]"
+ },
+ {
+  "issuance_id": "ISS-000060",
+  "line_no": 1,
+  "product_id": "PRD-033",
+  "qty": 3,
+  "allocations": "[{\"locationId\":\"LOC-06\",\"qty\":3,\"movementId\":\"MOV-000030\"}]"
+ },
+ {
+  "issuance_id": "ISS-000005",
+  "line_no": 1,
+  "product_id": "PRD-022",
+  "qty": 1,
+  "allocations": "[{\"locationId\":\"LOC-02\",\"qty\":1,\"movementId\":\"MOV-000031\"}]"
+ },
+ {
+  "issuance_id": "ISS-000006",
+  "line_no": 1,
+  "product_id": "PRD-022",
+  "qty": 3,
+  "allocations": "[{\"locationId\":\"LOC-02\",\"qty\":3,\"movementId\":\"MOV-000032\"}]"
+ },
+ {
+  "issuance_id": "ISS-000013",
+  "line_no": 1,
+  "product_id": "PRD-024",
+  "qty": 2,
+  "allocations": "[{\"locationId\":\"LOC-09\",\"qty\":2,\"movementId\":\"MOV-000036\"}]"
+ },
+ {
+  "issuance_id": "ISS-000056",
+  "line_no": 1,
+  "product_id": "PRD-032",
+  "qty": 3,
+  "allocations": "[{\"locationId\":\"LOC-06\",\"qty\":3,\"movementId\":\"MOV-000037\"}]"
+ },
+ {
+  "issuance_id": "ISS-000003",
+  "line_no": 1,
+  "product_id": "PRD-022",
+  "qty": 3,
+  "allocations": "[{\"locationId\":\"LOC-06\",\"qty\":3,\"movementId\":\"MOV-000038\"}]"
+ },
+ {
+  "issuance_id": "ISS-000047",
+  "line_no": 1,
+  "product_id": "PRD-030",
+  "qty": 4,
+  "allocations": "[{\"locationId\":\"LOC-09\",\"qty\":4,\"movementId\":\"MOV-000039\"}]"
+ },
+ {
+  "issuance_id": "ISS-000036",
+  "line_no": 1,
+  "product_id": "PRD-028",
+  "qty": 6,
+  "allocations": "[{\"locationId\":\"LOC-09\",\"qty\":6,\"movementId\":\"MOV-000040\"}]"
+ },
+ {
+  "issuance_id": "ISS-000057",
+  "line_no": 1,
+  "product_id": "PRD-032",
+  "qty": 3,
+  "allocations": "[{\"locationId\":\"LOC-06\",\"qty\":3,\"movementId\":\"MOV-000041\"}]"
+ },
+ {
+  "issuance_id": "ISS-000021",
+  "line_no": 1,
+  "product_id": "PRD-026",
+  "qty": 12,
+  "allocations": "[{\"locationId\":\"LOC-02\",\"qty\":12,\"movementId\":\"MOV-000042\"}]"
+ },
+ {
+  "issuance_id": "ISS-000058",
+  "line_no": 1,
+  "product_id": "PRD-032",
+  "qty": 2,
+  "allocations": "[{\"locationId\":\"LOC-06\",\"qty\":2,\"movementId\":\"MOV-000044\"}]"
+ },
+ {
+  "issuance_id": "ISS-000007",
+  "line_no": 1,
+  "product_id": "PRD-022",
+  "qty": 1,
+  "allocations": "[{\"locationId\":\"LOC-02\",\"qty\":1,\"movementId\":\"MOV-000045\"}]"
+ },
+ {
+  "issuance_id": "ISS-000022",
+  "line_no": 1,
+  "product_id": "PRD-026",
+  "qty": 5,
+  "allocations": "[{\"locationId\":\"LOC-02\",\"qty\":5,\"movementId\":\"MOV-000046\"}]"
+ },
+ {
+  "issuance_id": "ISS-000059",
+  "line_no": 1,
+  "product_id": "PRD-032",
+  "qty": 2,
+  "allocations": "[{\"locationId\":\"LOC-06\",\"qty\":2,\"movementId\":\"MOV-000047\"}]"
+ },
+ {
+  "issuance_id": "ISS-000023",
+  "line_no": 1,
+  "product_id": "PRD-026",
+  "qty": 12,
+  "allocations": "[{\"locationId\":\"LOC-02\",\"qty\":12,\"movementId\":\"MOV-000048\"}]"
+ },
+ {
+  "issuance_id": "ISS-000050",
+  "line_no": 1,
+  "product_id": "PRD-031",
+  "qty": 4,
+  "allocations": "[{\"locationId\":\"LOC-09\",\"qty\":4,\"movementId\":\"MOV-000050\"}]"
+ },
+ {
+  "issuance_id": "ISS-000051",
+  "line_no": 1,
+  "product_id": "PRD-031",
+  "qty": 2,
+  "allocations": "[{\"locationId\":\"LOC-09\",\"qty\":2,\"movementId\":\"MOV-000051\"}]"
+ },
+ {
+  "issuance_id": "ISS-000055",
+  "line_no": 1,
+  "product_id": "PRD-031",
+  "qty": 1,
+  "allocations": "[{\"locationId\":\"LOC-06\",\"qty\":1,\"movementId\":\"MOV-000052\"}]"
+ },
+ {
+  "issuance_id": "ISS-000061",
+  "line_no": 1,
+  "product_id": "PRD-033",
+  "qty": 3,
+  "allocations": "[{\"locationId\":\"LOC-06\",\"qty\":3,\"movementId\":\"MOV-000053\"}]"
+ },
+ {
+  "issuance_id": "ISS-000048",
+  "line_no": 1,
+  "product_id": "PRD-030",
+  "qty": 1,
+  "allocations": "[{\"locationId\":\"LOC-09\",\"qty\":1,\"movementId\":\"MOV-000054\"}]"
+ },
+ {
+  "issuance_id": "ISS-000062",
+  "line_no": 1,
+  "product_id": "PRD-033",
+  "qty": 1,
+  "allocations": "[{\"locationId\":\"LOC-06\",\"qty\":1,\"movementId\":\"MOV-000055\"}]"
+ },
+ {
+  "issuance_id": "ISS-000004",
+  "line_no": 1,
+  "product_id": "PRD-022",
+  "qty": 4,
+  "allocations": "[{\"locationId\":\"LOC-06\",\"qty\":4,\"movementId\":\"MOV-000056\"}]"
+ },
+ {
+  "issuance_id": "ISS-000028",
+  "line_no": 1,
+  "product_id": "PRD-027",
+  "qty": 2,
+  "allocations": "[{\"locationId\":\"LOC-09\",\"qty\":2,\"movementId\":\"MOV-000057\"}]"
+ },
+ {
+  "issuance_id": "ISS-000029",
+  "line_no": 1,
+  "product_id": "PRD-027",
+  "qty": 7,
+  "allocations": "[{\"locationId\":\"LOC-09\",\"qty\":7,\"movementId\":\"MOV-000058\"}]"
+ },
+ {
+  "issuance_id": "ISS-000038",
+  "line_no": 1,
+  "product_id": "PRD-029",
+  "qty": 1,
+  "allocations": "[{\"locationId\":\"LOC-09\",\"qty\":1,\"movementId\":\"MOV-000059\"}]"
+ },
+ {
+  "issuance_id": "ISS-000039",
+  "line_no": 1,
+  "product_id": "PRD-029",
+  "qty": 1,
+  "allocations": "[{\"locationId\":\"LOC-09\",\"qty\":1,\"movementId\":\"MOV-000060\"}]"
+ },
+ {
+  "issuance_id": "ISS-000052",
+  "line_no": 1,
+  "product_id": "PRD-031",
+  "qty": 2,
+  "allocations": "[{\"locationId\":\"LOC-09\",\"qty\":2,\"movementId\":\"MOV-000061\"}]"
+ },
+ {
+  "issuance_id": "ISS-000025",
+  "line_no": 1,
+  "product_id": "PRD-027",
+  "qty": 1,
+  "allocations": "[{\"locationId\":\"LOC-02\",\"qty\":1,\"movementId\":\"MOV-000062\"}]"
+ },
+ {
+  "issuance_id": "ISS-000008",
+  "line_no": 1,
+  "product_id": "PRD-022",
+  "qty": 4,
+  "allocations": "[{\"locationId\":\"LOC-02\",\"qty\":4,\"movementId\":\"MOV-000063\"}]"
+ },
+ {
+  "issuance_id": "ISS-000042",
+  "line_no": 1,
+  "product_id": "PRD-030",
+  "qty": 5,
+  "allocations": "[{\"locationId\":\"LOC-06\",\"qty\":5,\"movementId\":\"MOV-000064\"}]"
+ },
+ {
+  "issuance_id": "ISS-000024",
+  "line_no": 1,
+  "product_id": "PRD-026",
+  "qty": 7,
+  "allocations": "[{\"locationId\":\"LOC-02\",\"qty\":7,\"movementId\":\"MOV-000065\"}]"
+ },
+ {
+  "issuance_id": "ISS-000037",
+  "line_no": 1,
+  "product_id": "PRD-028",
+  "qty": 4,
+  "allocations": "[{\"locationId\":\"LOC-09\",\"qty\":4,\"movementId\":\"MOV-000066\"}]"
+ },
+ {
+  "issuance_id": "ISS-000049",
+  "line_no": 1,
+  "product_id": "PRD-030",
+  "qty": 4,
+  "allocations": "[{\"locationId\":\"LOC-09\",\"qty\":4,\"movementId\":\"MOV-000067\"}]"
+ },
+ {
+  "issuance_id": "ISS-000040",
+  "line_no": 1,
+  "product_id": "PRD-029",
+  "qty": 1,
+  "allocations": "[{\"locationId\":\"LOC-09\",\"qty\":1,\"movementId\":\"MOV-000068\"}]"
+ },
+ {
+  "issuance_id": "ISS-000012",
+  "line_no": 1,
+  "product_id": "PRD-023",
+  "qty": 2,
+  "allocations": "[{\"locationId\":\"LOC-06\",\"qty\":2,\"movementId\":\"MOV-000069\"}]"
+ },
+ {
+  "issuance_id": "ISS-000041",
+  "line_no": 1,
+  "product_id": "PRD-029",
+  "qty": 1,
+  "allocations": "[{\"locationId\":\"LOC-09\",\"qty\":1,\"movementId\":\"MOV-000070\"}]"
+ },
+ {
+  "issuance_id": "ISS-000014",
+  "line_no": 1,
+  "product_id": "PRD-024",
+  "qty": 1,
+  "allocations": "[{\"locationId\":\"LOC-09\",\"qty\":1,\"movementId\":\"MOV-000071\"}]"
+ },
+ {
+  "issuance_id": "ISS-000026",
+  "line_no": 1,
+  "product_id": "PRD-027",
+  "qty": 7,
+  "allocations": "[{\"locationId\":\"LOC-02\",\"qty\":7,\"movementId\":\"MOV-000072\"}]"
+ },
+ {
+  "issuance_id": "ISS-000030",
+  "line_no": 1,
+  "product_id": "PRD-027",
+  "qty": 4,
+  "allocations": "[{\"locationId\":\"LOC-09\",\"qty\":4,\"movementId\":\"MOV-000073\"}]"
+ },
+ {
+  "issuance_id": "ISS-000020",
+  "line_no": 1,
+  "product_id": "PRD-026",
+  "qty": 5,
+  "allocations": "[{\"locationId\":\"LOC-09\",\"qty\":5,\"movementId\":\"MOV-000074\"}]"
+ },
+ {
+  "issuance_id": "ISS-000043",
+  "line_no": 1,
+  "product_id": "PRD-030",
+  "qty": 2,
+  "allocations": "[{\"locationId\":\"LOC-06\",\"qty\":2,\"movementId\":\"MOV-000075\"}]"
+ },
+ {
+  "issuance_id": "ISS-000044",
+  "line_no": 1,
+  "product_id": "PRD-030",
+  "qty": 2,
+  "allocations": "[{\"locationId\":\"LOC-06\",\"qty\":2,\"movementId\":\"MOV-000076\"}]"
+ },
+ {
+  "issuance_id": "ISS-000027",
+  "line_no": 1,
+  "product_id": "PRD-027",
+  "qty": 8,
+  "allocations": "[{\"locationId\":\"LOC-02\",\"qty\":8,\"movementId\":\"MOV-000077\"}]"
+ },
+ {
+  "issuance_id": "ISS-000045",
+  "line_no": 1,
+  "product_id": "PRD-030",
+  "qty": 4,
+  "allocations": "[{\"locationId\":\"LOC-06\",\"qty\":4,\"movementId\":\"MOV-000078\"}]"
+ },
+ {
+  "issuance_id": "ISS-000053",
+  "line_no": 1,
+  "product_id": "PRD-031",
+  "qty": 4,
+  "allocations": "[{\"locationId\":\"LOC-09\",\"qty\":4,\"movementId\":\"MOV-000079\"}]"
+ },
+ {
+  "issuance_id": "ISS-000031",
+  "line_no": 1,
+  "product_id": "PRD-027",
+  "qty": 1,
+  "allocations": "[{\"locationId\":\"LOC-09\",\"qty\":1,\"movementId\":\"MOV-000080\"}]"
+ },
+ {
+  "issuance_id": "ISS-000063",
+  "line_no": 1,
+  "product_id": "PRD-022",
+  "qty": 2,
+  "allocations": "[]"
+ },
+ {
+  "issuance_id": "ISS-000064",
+  "line_no": 1,
+  "product_id": "PRD-026",
+  "qty": 10,
+  "allocations": "[]"
+ },
+ {
+  "issuance_id": "ISS-000065",
+  "line_no": 1,
+  "product_id": "PRD-030",
+  "qty": 3,
+  "allocations": "[]"
+ },
+ {
+  "issuance_id": "ISS-000066",
+  "line_no": 1,
+  "product_id": "PRD-025",
+  "qty": 2,
+  "allocations": "[]"
+ },
+ {
+  "issuance_id": "ISS-000067",
+  "line_no": 1,
+  "product_id": "PRD-031",
+  "qty": 4,
+  "allocations": "[]"
+ }
+]

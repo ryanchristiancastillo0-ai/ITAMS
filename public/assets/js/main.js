@@ -11,6 +11,13 @@ import { initPwa } from './core/pwa.js';
 import { initAvatarFallbacks } from './core/avatar.js';
 import { initProductImageFallbacks, productImageFor, productImageForAsset } from './core/productImage.js';
 
+// Legacy page-name aliases: server config or cached HTML from an older deployment may still emit the previous
+// module name. The Analytics controller was renamed to asset-reports.js so URL-based tracking filters can never
+// block it; the public page identifier (/analytics) is unchanged.
+const PAGE_ALIASES = {
+    'shared/analytics/analytics': 'shared/analytics/asset-reports',
+};
+
 const ctxEl = document.getElementById('itams-ctx');
 if (ctxEl) {
     const ctx = JSON.parse(ctxEl.textContent);
@@ -47,7 +54,12 @@ if (ctxEl) {
                 // Bring the browser store's reference lists in line with the database before any page reads them. The page script downloads at the same time
                 // (it does not depend on the lists), so the two waits overlap instead of adding up.
                 const reference = api.get('/reference').then(applyReference).catch((e) => console.warn('Could not load reference data from the server.', e));
-                const [mod] = await Promise.all([import('./pages/' + page + '.js'), reference]);
+                // Propagate the entry script's cache version (?v=<filemtime>) to dynamically imported page modules so a
+                // deployment update reaches users without manual cache clearing. Nested imports are revalidated by sw.js.
+                const version = new URL(import.meta.url).searchParams.get('v');
+                const moduleName = PAGE_ALIASES[page] || page;
+                const pageUrl = './pages/' + moduleName + '.js' + (version ? '?v=' + encodeURIComponent(version) : '');
+                const [mod] = await Promise.all([import(pageUrl), reference]);
                 await mod.mount(body, { ctx, args });
             } catch (err) {
                 console.error(err);

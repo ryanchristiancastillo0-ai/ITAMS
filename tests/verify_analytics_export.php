@@ -446,10 +446,10 @@ $layout = (string) file_get_contents(BASE_PATH . '/app/Views/layouts/app.php');
 $check(str_contains($layout, "asset('css/analytics.css')"), 'ui: analytics stylesheet linked in layout');
 
 $jsRoot = BASE_PATH . '/public/assets/js/pages/shared/analytics';
-foreach (['analytics.js', 'analyticsUi.js', 'charts.js', 'panels/overview.js', 'panels/inventory.js', 'panels/demand.js', 'panels/maintenance.js', 'panels/reorder.js', 'panels/insights.js'] as $file) {
+foreach (['asset-reports.js', 'analyticsUi.js', 'charts.js', 'panels/overview.js', 'panels/inventory.js', 'panels/demand.js', 'panels/maintenance.js', 'panels/reorder.js', 'panels/insights.js'] as $file) {
     $check(is_file($jsRoot . '/' . $file), "ui: JS module $file exists");
 }
-$controllerJs = (string) file_get_contents($jsRoot . '/analytics.js');
+$controllerJs = (string) file_get_contents($jsRoot . '/asset-reports.js');
 foreach (['panels/overview.js', 'panels/inventory.js', 'panels/demand.js', 'panels/maintenance.js', 'panels/reorder.js', 'panels/insights.js'] as $panel) {
     $check(str_contains($controllerJs, $panel), "ui: controller imports $panel");
 }

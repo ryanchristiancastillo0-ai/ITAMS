@@ -17,13 +17,13 @@ $web = file_get_contents(BASE_PATH . '/routes/web.php');
 
 $shared = array_column($pages['shared'], 0);
 $check(in_array('/analytics', $shared, true), 'analytics page registered in config/pages.php');
-$check(($pages['views']['shared/analytics/analytics'] ?? null) === 'pages/shared/analytics/index', 'analytics view mapping exists');
+$check(($pages['views']['shared/analytics/asset-reports'] ?? null) === 'pages/shared/analytics/index', 'analytics view mapping exists');
 $hasNav = false;
 foreach ($nav['main'] as $item) { if (($item['href'] ?? '') === '/analytics') { $hasNav = true; } }
 $check($hasNav, 'analytics navigation item exists');
 $check(str_contains($routes, "AnalyticsController::class, 'overview'"), 'analytics API routes registered');
 $check(is_file(BASE_PATH . '/app/Views/pages/shared/analytics/index.php'), 'analytics view exists');
-$check(is_file(BASE_PATH . '/public/assets/js/pages/shared/analytics/analytics.js'), 'analytics JS page exists');
+$check(is_file(BASE_PATH . '/public/assets/js/pages/shared/analytics/asset-reports.js'), 'analytics JS page exists');
 $check(is_file(BASE_PATH . '/public/assets/js/services/analyticsService.js'), 'analytics JS service exists');
 $check(class_exists(\Itams\Services\Analytics\AnalyticsService::class), 'AnalyticsService class loads');
 $check(class_exists(\Itams\Repositories\AnalyticsRepository::class), 'AnalyticsRepository class loads');

@@ -106,8 +106,11 @@ function absoluteManifest(manifest) {
 function manifestLink() {
     let link = document.querySelector('link[rel="manifest"]');
     if (!link) {
-        link = h('link', { rel: 'manifest', href: MANIFEST_PATH, id: 'itams-manifest' });
+        link = h('link', { rel: 'manifest', href: MANIFEST_PATH, id: 'itams-manifest', crossorigin: 'use-credentials' });
         document.head.append(link);
+    } else if (!link.hasAttribute('crossorigin')) {
+        // Same-origin manifest: sending credentials lets shared hosting (InfinityFree) set/read its challenge cookie.
+        link.setAttribute('crossorigin', 'use-credentials');
     }
     return link;
 }
@@ -241,7 +244,10 @@ function initInstallExperience() {
     if (installEventsBound) { return; }
     installEventsBound = true;
     window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault(); // show install only from our own "Install App" menu item
+        // Intentional: browsers show their own banner only if this event is not deferred. ITAMS stores the event and
+        // opens the native prompt from the Settings > Install App button (a real user click), so this console
+        // notice ('Banner not shown: beforeinstallpromptevent.preventDefault() called') is expected behaviour.
+        e.preventDefault();
         deferredPrompt = e;
         updateInstallUi();
     });

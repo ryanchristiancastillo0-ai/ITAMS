@@ -6,7 +6,7 @@
  *      page for failed navigations only. No HTML pages, API responses, auth pages, private data or writes are cached. */
 'use strict';
 
-const VERSION = 'v1.0.0';
+const VERSION = 'v1.0.2';
 const CACHE_PREFIX = 'itams-';
 const STATIC_CACHE = 'itams-static-' + VERSION;
 const RUNTIME_CACHE = 'itams-runtime-' + VERSION;
@@ -144,21 +144,72 @@ function isPrivateRequest(url) {
         || p === '/reset-password' || p.startsWith('/reset-password/');
 }
 
+/**
+ * Meaningful 503 for an uncached asset when the network request fails (offline, blocked or timed out).
+ * Returning a Response keeps the promise chain settled (no unhandled rejection) and never masks the failure
+ * with an empty JavaScript file or the offline HTML page.
+ */
+function offlineAssetResponse(url) {
+    const kind = url && /\.[a-z0-9]+$/i.test(url.pathname) ? url.pathname.split('.').pop().toLowerCase() : 'asset';
+    return new Response('ITAMS: ' + kind + ' resource unavailable offline (' + (url ? url.pathname : 'unknown') + ').', {
+        status: 503,
+        statusText: 'Service Unavailable',
+        headers: {
+            'Content-Type': 'text/plain; charset=utf-8',
+            'Cache-Control': 'no-store',
+            'X-ITAMS-Offline': '1',
+        },
+    });
+}
+
 async function cacheFirst(request) {
-    const cached = await caches.match(request);
+    let cached = null;
+    try { cached = await caches.match(request); } catch (e) { cached = null; }
     if (cached) { return cached; }
-    const response = await fetch(request);
-    if (isCacheableResponse(new URL(request.url), response)) {
-        const copy = response.clone();
-        caches.open(RUNTIME_CACHE).then((cache) => cache.put(request, copy)).catch(() => {});
+    try {
+        const response = await fetch(request);
+        if (isCacheableResponse(new URL(request.url), response)) {
+            const copy = response.clone();
+            caches.open(RUNTIME_CACHE).then((cache) => cache.put(request, copy)).catch(() => {});
+        }
+        return response;
+    } catch (e) {
+        // Network unavailable and nothing cached: settle with a diagnostic 503 instead of rejecting.
+        return offlineAssetResponse(new URL(request.url));
     }
-    return response;
+}
+
+/** Expected content family for a module/stylesheet request, used to reject HTML error pages. */
+function expectedAssetKind(url) {
+    const p = url.pathname.toLowerCase();
+    if (p.endsWith('.js') || p.endsWith('.mjs')) { return 'script'; }
+    if (p.endsWith('.css')) { return 'style'; }
+    return '';
+}
+
+function contentMismatchResponse(url, kind) {
+    return new Response('ITAMS: ' + kind + ' request for ' + url.pathname + ' returned HTML instead of ' + kind + ' (hosting verification page or server error).', {
+        status: 502,
+        statusText: 'Bad Gateway',
+        headers: {
+            'Content-Type': 'text/plain; charset=utf-8',
+            'Cache-Control': 'no-store',
+            'X-ITAMS-Content-Mismatch': '1',
+        },
+    });
 }
 
 async function networkFirstAsset(request) {
     try {
+        // Revalidate so a newly deployed asset is picked up even when the browser HTTP cache is warm.
         const response = await fetch(request, { cache: 'no-cache' });
-        if (isCacheableResponse(new URL(request.url), response)) {
+        const url = new URL(request.url);
+        const responseType = (response.headers.get('content-type') || '').toLowerCase();
+        // Never hand an HTML challenge/error page to a module loader as JavaScript/CSS, and never cache it.
+        if (expectedAssetKind(url) && responseType.includes('text/html')) {
+            return contentMismatchResponse(url, expectedAssetKind(url));
+        }
+        if (isCacheableResponse(url, response)) {
             try {
                 const cache = await caches.open(RUNTIME_CACHE);
                 await cache.put(request, response.clone());
@@ -166,9 +217,11 @@ async function networkFirstAsset(request) {
         }
         return response;
     } catch (e) {
-        const cached = await caches.match(request);
+        let cached = null;
+        try { cached = await caches.match(request); } catch (cacheErr) { cached = null; }
         if (cached) { return cached; }
-        throw e;
+        // No cached copy: return a clear 503 Response instead of throwing an unhandled TypeError.
+        return offlineAssetResponse(new URL(request.url));
     }
 }
 

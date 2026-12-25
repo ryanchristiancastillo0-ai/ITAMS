@@ -1,5 +1,5 @@
 <?php
-/** Analytics & Forecasting: workspace shell. Tabs, summary and charts are rendered by public/assets/js/pages/shared/analytics/analytics.js from real API data. */
+/** Analytics & Forecasting: workspace shell. Tabs, summary and charts are rendered by public/assets/js/pages/shared/analytics/asset-reports.js from real API data. */
 ?>
 <div class="analytics-page" data-analytics-root>
     <section class="panel ana-head" aria-label="Analytics workspace controls">

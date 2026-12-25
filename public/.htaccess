@@ -23,6 +23,10 @@ DirectorySlash Off
     <FilesMatch "(?i)\.webmanifest$">
         Header set Cache-Control "no-cache"
     </FilesMatch>
+    # Always revalidate CSS/JS so a deployment update never gets stuck in the browser HTTP cache.
+    <FilesMatch "(?i)\.(css|js|mjs)$">
+        Header set Cache-Control "public, max-age=0, must-revalidate"
+    </FilesMatch>
 </IfModule>
 
 # Hide dotfiles and the PHP built-in server router script.

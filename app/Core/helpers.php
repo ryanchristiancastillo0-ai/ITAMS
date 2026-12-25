@@ -56,7 +56,19 @@ function mask_record_url(?string $path): ?string
 
 function asset(string $path): string
 {
-    return '/assets/' . ltrim($path, '/');
+    $clean = ltrim($path, '/');
+    $url = '/assets/' . $clean;
+    // Automatic cache versioning for CSS/JS/ES modules: the query string changes only when the file changes,
+    // so updated deployments are fetched immediately while unchanged files stay cacheable.
+    $ext = strtolower(pathinfo((string) (parse_url($clean, PHP_URL_PATH) ?? $clean), PATHINFO_EXTENSION));
+    if (!str_contains($clean, '?') && in_array($ext, ['css', 'js', 'mjs'], true) && defined('BASE_PATH')) {
+        $file = BASE_PATH . '/public/assets/' . $clean;
+        if (is_file($file)) {
+            $mtime = filemtime($file);
+            if ($mtime !== false) { $url .= '?v=' . $mtime; }
+        }
+    }
+    return $url;
 }
 
 /**

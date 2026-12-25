@@ -196,7 +196,21 @@ final class PushSubscriptionService
         if ($created < 1) {
             throw new RuleViolationException('The test notification could not be queued.');
         }
-        return ['queued' => true, 'status' => 'queued', 'subscription_id' => (int) $target['id']];
+        $latest = $this->deliveries?->latestForEmployee($me);
+        $status = is_array($latest) ? (string) ($latest['status'] ?? 'queued') : 'queued';
+        $message = match ($status) {
+            'accepted' => 'Test notification accepted by the push provider. Delivery depends on the device and browser.',
+            'queued', 'retrying', 'processing' => 'Test notification queued.',
+            'skipped' => 'Test notification was skipped: ' . ((string) ($latest['error_message'] ?? 'delivery conditions were not met.')),
+            'failed', 'uncertain' => 'Test notification could not be delivered: ' . ((string) ($latest['error_message'] ?? 'the push provider did not confirm delivery.')),
+            default => 'Test notification queued.',
+        };
+        return [
+            'queued' => in_array($status, ['queued', 'retrying', 'processing'], true),
+            'status' => $status,
+            'subscription_id' => (int) $target['id'],
+            'message' => $message,
+        ];
     }
 
     private function throttle(string $action, int $limit): void

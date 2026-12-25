@@ -112,6 +112,11 @@ try {
     exit(1);
 }
 
+if ($settings->isSync()) {
+    fwrite(STDOUT, "QUEUE_CONNECTION=sync: jobs are processed during web requests after commit. The background worker is not used and no queued jobs were claimed." . PHP_EOL);
+    exit(0);
+}
+
 if (!$mailSettings->enabled && !$container->get(\Itams\Push\PushSettings::class)->isEnabled()) {
     fwrite(STDOUT, 'Both email (MAIL_ENABLED=false) and Web Push (WEB_PUSH_ENABLED=false) are disabled. Jobs remain queued; no jobs were claimed.' . PHP_EOL);
     exit(0);

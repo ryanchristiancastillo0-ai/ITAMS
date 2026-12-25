@@ -54,7 +54,8 @@ return [
             ['label' => 'Employee Directory', 'href' => '/organization/employees', 'cap' => 'employees.directory.view'],
             ['label' => 'Clearance Verification', 'href' => '/organization/clearance', 'cap' => 'clearance.verify'],
         ]],
-        ['label' => 'Reports', 'as' => ['it_staff' => 'Operational Reports'], 'icon' => 'chart', 'href' => '/reports', 'cap' => 'reports.operational'],
+        ['label' => 'Reports', 'as' => ['it_staff' => 'Operational Reports'], 'icon' => 'report', 'href' => '/reports', 'cap' => 'reports.operational'],
+        ['label' => 'Analytics', 'icon' => 'chart', 'href' => '/analytics', 'cap' => 'reports.operational'],
         ['label' => 'Administration', 'icon' => 'users', 'cap' => 'users.manage', 'children' => [
             ['label' => 'User Management', 'href' => '/system/users', 'cap' => 'users.manage'],
             ['label' => 'Audit Logs', 'href' => '/system/audit-logs', 'cap' => 'audit.view'],

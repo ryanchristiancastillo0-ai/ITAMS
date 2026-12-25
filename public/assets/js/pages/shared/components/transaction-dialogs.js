@@ -48,11 +48,15 @@ export async function openAssignForm({ assetId = '', employeeId = '', productId 
 
 export async function openReturnForm({ assignmentId = '' } = {}) {
     const fd = await returnFormData();
+    const locked = Boolean(assignmentId);
+    const assignmentOptions = locked && !fd.assignments.some((a) => a.id === assignmentId)
+        ? [{ value: assignmentId, label: assignmentId + ' (selected assignment)' }, ...opts('Select an assignment', fd.assignments, (a) => a.label).slice(1)]
+        : opts('Select an assignment', fd.assignments, (a) => a.label);
     const f = formModal({
         title: 'Request a return', submitLabel: 'Request return', size: 'md',
         intro: 'Creates a pending return. The asset stays assigned until staff receive and inspect it.',
         fields: [
-            { name: 'assignmentId', label: 'Assignment', type: 'select', required: true, value: assignmentId, options: opts('Select an assignment', fd.assignments, (a) => a.label) },
+            { name: 'assignmentId', label: 'Assignment', type: 'select', required: true, value: assignmentId, options: assignmentOptions, disabled: locked, help: locked ? 'Selected from the current record. To change it, close and open from the correct assignment.' : '' },
             { name: 'reason', label: 'Reason', type: 'select', required: true, options: opts('Select a reason', REASONS.map((r) => ({ id: r, name: r }))) },
             { name: 'notes', label: 'Notes', type: 'textarea', maxlength: 200, rows: 2, help: 'Required when the reason is “Other”.' },
         ],
@@ -64,12 +68,13 @@ export async function openReturnForm({ assignmentId = '' } = {}) {
 
 export async function openTransferForm({ type = '', assetId = '' } = {}) {
     const fd = await transferFormData();
+    const assetLocked = Boolean(assetId);
     const f = formModal({
         title: 'New transfer', submitLabel: 'Request transfer', size: 'lg',
         intro: 'A transfer needs approval from an administrator before the equipment moves.',
         fields: [
             { name: 'type', label: 'Transfer type', type: 'select', required: true, value: type || 'Location', options: [{ value: 'Location', label: 'Move to another location' }, { value: 'Holder', label: 'Hand over to another holder' }], disabled: Boolean(type) },
-            { name: 'assetId', label: 'Asset', type: 'select', required: true, options: [] },
+            { name: 'assetId', label: 'Asset', type: 'select', required: true, options: [], disabled: assetLocked, help: assetLocked ? 'Selected from the current record. To change it, close and open from the correct asset.' : '' },
             { name: 'toLocationId', label: 'Destination', type: 'select', required: true, options: opts('Select a destination', fd.locations) },
             { name: 'toHolderType', label: 'New holder is', type: 'select', value: 'employee', options: [{ value: 'employee', label: 'An employee' }, { value: 'department', label: 'A shared department' }] },
             { name: 'toEmployeeId', label: 'New holder', type: 'select', required: true, options: opts('Select an employee', fd.employees) },
@@ -82,9 +87,15 @@ export async function openTransferForm({ type = '', assetId = '' } = {}) {
     });
     const x = byName(f);
     const fillAssets = () => {
-        const list = x.type.get() === 'Holder' ? fd.held : fd.free, keep = x.assetId.get();
-        x.assetId.input.replaceChildren(...opts('Select an asset', list, (a) => a.label).map((o) => h('option', { value: o.value, text: o.label })));
-        x.assetId.set(list.some((a) => a.id === keep) ? keep : (list.some((a) => a.id === assetId) ? assetId : ''));
+        const list = x.type.get() === 'Holder' ? fd.held : fd.free;
+        const keep = x.assetId.get();
+        let options = opts('Select an asset', list, (a) => a.label);
+        if (assetLocked && assetId && !list.some((a) => a.id === assetId)) {
+            options = [{ value: assetId, label: assetId + ' (selected asset)' }, ...options.slice(1)];
+        }
+        x.assetId.input.replaceChildren(...options.map((o) => h('option', { value: o.value, text: o.label })));
+        const preferred = assetLocked ? assetId : (list.some((a) => a.id === keep) ? keep : (list.some((a) => a.id === assetId) ? assetId : ''));
+        x.assetId.set(preferred);
     };
     const sync = () => {
         const holder = x.type.get() === 'Holder', dept = x.toHolderType.get() === 'department';

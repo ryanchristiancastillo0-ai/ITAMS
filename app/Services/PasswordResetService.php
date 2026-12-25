@@ -48,10 +48,14 @@ final class PasswordResetService
     }
 
     /**
-     * Requests a reset link. Returns true when an eligible account existed and the email was accepted by the provider.
+     * Requests a reset link.
+     * Returns 'not_found' for unknown/ineligible accounts (caller keeps the generic response),
+     * 'sent' when the provider accepted delivery, or 'failed' when the provider rejected it.
      * Configuration problems throw before any account lookup, so errors never reveal whether an email exists.
+     *
+     * @return 'not_found'|'sent'|'failed'
      */
-    public function request(string $email, string $ip = ''): bool
+    public function request(string $email, string $ip = ''): string
     {
         $this->mail->assertReadyToQueue();
         $email = mb_strtolower(trim($email));
@@ -59,7 +63,7 @@ final class PasswordResetService
 
         $user = $this->users->findByEmail($email);
         if ($user === null || $user['status'] !== 'Active' || $user['employeeStatus'] !== 'active' || $user['passwordHash'] === null) {
-            return false; // unknown emails and demo accounts without a password give the same generic response
+            return 'not_found'; // unknown emails and demo accounts without a password keep the same generic response
         }
 
         $now = $this->nowUtc();
@@ -116,7 +120,7 @@ final class PasswordResetService
         } catch (Throwable) {
             // Logging must never leak the token or turn a delivered reset into an error.
         }
-        return $accepted;
+        return $accepted ? 'sent' : 'failed';
     }
 
     /** Validates the token + new password and consumes the token atomically with the password update. */

@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Itams\Queue;
 
+use Itams\Contracts\JobDispatcherInterface;
 use Itams\Repositories\PdoRepository;
 use JsonException;
 use PDO;
@@ -13,7 +14,7 @@ use PDOException;
  * Claiming uses one short transaction with SELECT ... FOR UPDATE SKIP LOCKED on MySQL, and a conditional
  * UPDATE as the final arbiter, so two workers can never own the same job.
  */
-final class DatabaseQueue extends PdoRepository
+final class DatabaseQueue extends PdoRepository implements JobDispatcherInterface
 {
     public function __construct(PDO $pdo, private readonly QueueSettings $settings)
     {

@@ -93,10 +93,8 @@ final class SendPushNotificationJob
             $this->deliveries->markSkipped($deliveryId, 'expired_notification', 'The notification is older than the push relevance window.', $nowUtc);
             return JobResult::ok();
         }
-        if (!$this->deliveries->markProcessing($deliveryId, $nowUtc)) {
-            return JobResult::fail('invalid_state', 'The push delivery changed before sending started.');
-        }
-
+        // Build the payload before marking the delivery as processing so an unexpected error here
+        // cannot leave the delivery stuck in "processing" and block every retry.
         $payload = $this->buildPayload($notification, $context['role_id']);
         $urgency = self::urgency((string) ($notification['priority'] ?? 'normal'));
         $subscriptionData = [
@@ -105,6 +103,9 @@ final class SendPushNotificationJob
             'auth' => (string) $sub['auth'],
             'content_encoding' => (string) $sub['content_encoding'],
         ];
+        if (!$this->deliveries->markProcessing($deliveryId, $nowUtc)) {
+            return JobResult::fail('invalid_state', 'The push delivery changed before sending started.');
+        }
         try {
             $result = $this->transport->send($subscriptionData, $payload, ['ttl' => $this->settings->ttlSeconds, 'urgency' => $urgency]);
         } catch (Throwable) {

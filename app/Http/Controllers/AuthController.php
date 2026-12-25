@@ -101,9 +101,15 @@ final class AuthController
             $error = 'Enter a valid email address.';
         } else {
             try {
-                container()->get(\Itams\Services\PasswordResetService::class)->request($email, (string) ($_SERVER['REMOTE_ADDR'] ?? ''));
-                // Always the same message: it never reveals whether an account exists for this email.
-                $notice = 'If an account exists for that email, a password reset link has been sent. Please check your inbox and spam folder.';
+                $result = container()->get(\Itams\Services\PasswordResetService::class)->request($email, (string) ($_SERVER['REMOTE_ADDR'] ?? ''));
+                if ($result === 'failed') {
+                    error_log('Password reset email was not accepted by the mail provider for a reset request.');
+                    $error = 'We could not send the password reset email right now. Please try again later.';
+                    $status = 503;
+                } else {
+                    // Same message for sent and not-found: it never reveals whether an account exists for this email.
+                    $notice = 'If an account exists, check your inbox or spam folder for a password reset link.';
+                }
             } catch (\Itams\Exceptions\ThrottledException $e) {
                 $error = $e->getMessage();
                 $status = 429;

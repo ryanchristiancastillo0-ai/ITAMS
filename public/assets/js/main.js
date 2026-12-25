@@ -7,6 +7,7 @@ import { initShell } from './core/shell.js';
 import { initConfirm } from './core/confirm.js';
 import { initTheme } from './core/theme.js';
 import { initPush } from './services/pushService.js';
+import { initPwa } from './core/pwa.js';
 import { initAvatarFallbacks } from './core/avatar.js';
 import { initProductImageFallbacks, productImageFor, productImageForAsset } from './core/productImage.js';
 
@@ -27,6 +28,7 @@ if (ctxEl) {
     initShell();
     initConfirm();
     initPush();
+    initPwa();
     initTheme(ctx.user.id);
 
     const root = document.getElementById('page-root');

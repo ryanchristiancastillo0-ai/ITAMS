@@ -59,12 +59,18 @@ final class UserService
     }
 
     /** @return array{employees:list<array{id:string,name:string,email:string}>,roles:list<array{id:string,name:string}>} */
-    public function formData(): array
+    public function formData(?string $roleId = null): array
     {
         $this->auth->authorize('users.manage');
+        $roleId = $roleId !== null && $roleId !== '' ? trim($roleId) : null;
+        if ($roleId !== null && !isset(self::ROLE_LABELS[$roleId])) {
+            $roleId = null;
+        }
         $employees = array_map(static fn (array $e): array => [
-            'id' => $e['id'], 'name' => $e['name'] . ' · ' . $e['email'], 'email' => $e['email'],
-        ], $this->users->availableEmployees());
+            'id' => $e['id'],
+            'name' => $e['name'] . ' · ' . $e['email'],
+            'email' => $e['email'],
+        ], $this->users->availableEmployees($roleId));
         $roles = [];
         foreach (self::ROLE_LABELS as $id => $name) {
             $roles[] = ['id' => $id, 'name' => $name];

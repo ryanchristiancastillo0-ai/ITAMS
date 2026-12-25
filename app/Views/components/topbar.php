@@ -51,14 +51,14 @@ $placeholder = match ($role) {
                 <?= icon('chevron-down', 16, 'acct__chevron') ?>
             </button>
             <ul class="dropdown-menu dropdown-menu-end">
-                <li><a class="dropdown-item" href="<?= e($prefix) ?>/profile">My profile</a></li>
-                <li><a class="dropdown-item" href="<?= e($prefix) ?>/notifications">Notifications</a></li>
-                <li><a class="dropdown-item" href="<?= e($prefix) ?>/settings">Settings</a></li>
+                <li><a class="dropdown-item d-flex align-items-center gap-2" href="<?= e($prefix) ?>/profile"><?= icon('user', 16) ?><span>My profile</span></a></li>
+                <li><a class="dropdown-item d-flex align-items-center gap-2" href="<?= e($prefix) ?>/notifications"><?= icon('bell', 16) ?><span>Notifications</span></a></li>
+                <li><a class="dropdown-item d-flex align-items-center gap-2" href="<?= e($prefix) ?>/settings"><?= icon('settings', 16) ?><span>Settings</span></a></li>
                 <li><hr class="dropdown-divider"></li>
                 <li>
                     <form method="post" action="/logout" class="m-0" data-confirm="Sign out?" data-confirm-message="You will need to sign in again to continue. Any unsaved changes on this page will be lost." data-confirm-label="Sign out" data-confirm-icon="box-arrow-right" data-confirm-tone="danger">
                         <?= csrf_field() ?>
-                        <button class="dropdown-item" type="submit">Sign out</button>
+                        <button class="dropdown-item d-flex align-items-center gap-2" type="submit"><?= icon('logout', 16) ?><span>Sign out</span></button>
                     </form>
                 </li>
             </ul>

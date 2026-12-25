@@ -148,13 +148,21 @@ function initPushSection(form) {
                     if (busy) { return; }
                     busy = true; testBtn.disabled = true;
                     try {
-                        await sendTestNotification();
-                        toast('Test notification queued.');
-                        // Refresh the status a couple of times so the queued -> accepted/failed result becomes visible.
+                        const result = await sendTestNotification();
+                        const status = result?.status || 'queued';
+                        const message = result?.message || (status === 'queued' ? 'Test notification queued.' : 'Test notification processed.');
+                        if (status === 'failed' || status === 'uncertain') {
+                            toast(message, 'danger');
+                        } else if (status === 'skipped') {
+                            toast(message, 'warning');
+                        } else {
+                            toast(message);
+                        }
+                        // Refresh the status so the final delivery result becomes visible (queued -> accepted/failed in DB mode).
                         setTimeout(() => { if (form.isConnected) { refresh(); } }, 1200);
                         setTimeout(() => { if (form.isConnected) { refresh(); } }, 5000);
                     } catch (err) {
-                        toast((err && err.message) || 'Could not queue the test notification.', 'danger');
+                        toast((err && err.message) || 'Could not send the test notification.', 'danger');
                     } finally {
                         busy = false; testBtn.disabled = false;
                     }

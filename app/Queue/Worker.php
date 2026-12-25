@@ -109,7 +109,7 @@ final class Worker
             $result = $handler->handle($job, $nowUtc);
             return $result instanceof JobResult ? $result : JobResult::fail('invalid_handler_result', 'The job handler returned an invalid result.');
         } catch (Throwable $e) {
-            $this->log('job #' . $job['id'] . ' handler error: ' . get_class($e));
+            $this->log('job #' . $job['id'] . ' handler error: ' . get_class($e) . ': ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
             return JobResult::retry('unexpected_error', 'The job handler failed unexpectedly.');
         }
     }

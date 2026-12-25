@@ -14,10 +14,14 @@ const swap = (f, options) => { f.input.replaceChildren(...options.map((o) => h('
 
 export async function openIncidentForm({ assetId = '' } = {}) {
     const fd = await incidentFormData();
+    const assetLocked = Boolean(assetId);
+    const assetOptions = assetLocked && !fd.assets.some((a) => a.id === assetId)
+        ? [{ value: assetId, label: assetId + ' (selected asset)' }, ...opts('Select an asset', fd.assets, (a) => a.label).slice(1)]
+        : opts('Select an asset', fd.assets, (a) => a.label);
     const f = formModal({
         title: 'Report an incident', submitLabel: 'Report incident', size: 'md', intro: 'Log a fault, damage, software problem or loss. IT staff pick it up from the Incidents list.',
         fields: [
-            { name: 'assetId', label: 'Asset', type: 'select', required: true, value: assetId, options: opts('Select an asset', fd.assets, (a) => a.label) },
+            { name: 'assetId', label: 'Asset', type: 'select', required: true, value: assetId, options: assetOptions, disabled: assetLocked, help: assetLocked ? 'Selected from context. To change it, close and open from the correct asset.' : '' },
             { name: 'type', label: 'Problem type', type: 'select', required: true, options: opts('Select a type', INCIDENT_TYPES.map((t) => ({ id: t, name: t }))) },
             { name: 'severity', label: 'Severity', type: 'select', required: true, value: 'Medium', options: SEVERITIES },
             { name: 'reportedBy', label: 'Reported by', type: 'select', required: true, options: opts('Select a person', fd.employees) },
@@ -39,14 +43,19 @@ export function openStartIncident(row, technicians) {
 
 export async function openRepairForm({ assetId = '', incidentId = '', type = '', fault = '' } = {}) {
     const fd = await repairFormData();
+    const assetLocked = Boolean(assetId);
+    const incidentLocked = Boolean(incidentId);
+    const assetOptions = assetLocked && !fd.assets.some((a) => a.id === assetId)
+        ? [{ value: assetId, label: assetId + ' (selected asset)' }, ...opts('Select an asset', fd.assets, (a) => a.label).slice(1)]
+        : opts('Select an asset', fd.assets, (a) => a.label);
     const f = formModal({
         title: type === 'Warranty claim' ? 'File a warranty claim' : 'New repair', submitLabel: type === 'Warranty claim' ? 'File claim' : 'Open repair', size: 'lg',
-        intro: 'The asset becomes “Under Repair”. If it is assigned, its assignment ends.',
+        intro: 'The asset becomes "Under Repair". If it is assigned, its assignment ends.',
         fields: [
-            { name: 'assetId', label: 'Asset', type: 'select', required: true, value: assetId, options: opts('Select an asset', fd.assets, (a) => a.label) },
+            { name: 'assetId', label: 'Asset', type: 'select', required: true, value: assetId, options: assetOptions, disabled: assetLocked, help: assetLocked ? 'Selected from the incident/context. To change it, close and open from the correct asset.' : '' },
             { name: 'type', label: 'Repair type', type: 'select', required: true, value: type || 'Internal', options: REPAIR_TYPES },
             { name: 'vendorId', label: 'Vendor / supplier', type: 'select', required: true, options: opts('Select a vendor', fd.vendors) },
-            { name: 'incidentId', label: 'Related incident', type: 'select', value: incidentId, options: [] },
+            { name: 'incidentId', label: 'Related incident', type: 'select', value: incidentId, options: [], disabled: incidentLocked, help: incidentLocked ? 'Linked to the selected incident.' : '' },
             { name: 'estimate', label: 'Estimated cost (₱)', type: 'number', min: 0, step: '0.01' },
             { name: 'expectedDate', label: 'Expected back', type: 'date', min: fd.today },
             { name: 'fault', label: 'Fault description', type: 'textarea', required: true, maxlength: 300, rows: 3, value: fault },
@@ -58,8 +67,16 @@ export async function openRepairForm({ assetId = '', incidentId = '', type = '',
     const sync = () => {
         x.vendorId.el.hidden = x.type.get() === 'Internal';
         const list = fd.incidents.filter((i) => i.assetId === x.assetId.get());
-        swap(x.incidentId, opts('None', list, (i) => i.label)); x.incidentId.set(list.some((i) => i.id === incidentId) ? incidentId : '');
-        x.incidentId.el.hidden = list.length === 0;
+        if (incidentLocked) {
+            const selected = list.find((i) => i.id === incidentId) || (incidentId ? { id: incidentId, label: incidentId + ' (selected incident)' } : null);
+            swap(x.incidentId, selected ? [{ value: selected.id, label: selected.label || selected.id }] : opts('None', list, (i) => i.label));
+            x.incidentId.set(incidentId);
+            x.incidentId.el.hidden = false;
+        } else {
+            swap(x.incidentId, opts('None', list, (i) => i.label));
+            x.incidentId.set(list.some((i) => i.id === incidentId) ? incidentId : '');
+            x.incidentId.el.hidden = list.length === 0;
+        }
         x.type.input.title = wa() ? 'Warranty ends ' + wa() : '';
     };
     x.assetId.input.addEventListener('change', sync); x.type.input.addEventListener('change', sync);
@@ -104,13 +121,17 @@ export function openCompleteRepair(d) {
 
 export async function openRetirementForm({ assetId = '' } = {}) {
     const fd = await retirementFormData();
+    const assetLocked = Boolean(assetId);
+    const assetOptions = assetLocked && !fd.assets.some((a) => a.id === assetId)
+        ? [{ value: assetId, label: assetId + ' (selected asset)' }, ...opts('Select an asset', fd.assets, (a) => a.label).slice(1)]
+        : opts('Select an asset', fd.assets, (a) => a.label);
     const f = formModal({
         title: 'Propose retirement', submitLabel: 'Propose retirement', size: 'md', intro: 'An administrator must approve it before the equipment is disposed of. Assigned equipment must be returned first.',
         fields: [
-            { name: 'assetId', label: 'Asset', type: 'select', required: true, value: assetId, options: opts('Select an asset', fd.assets, (a) => a.label) },
+            { name: 'assetId', label: 'Asset', type: 'select', required: true, value: assetId, options: assetOptions, disabled: assetLocked, help: assetLocked ? 'Selected from context. To change it, close and open from the correct asset.' : '' },
             { name: 'reason', label: 'Reason', type: 'select', required: true, options: opts('Select a reason', REASONS.map((r) => ({ id: r, name: r }))) },
             { name: 'method', label: 'Disposal method', type: 'select', required: true, options: opts('Select a method', METHODS.map((r) => ({ id: r, name: r }))) },
-            { name: 'notes', label: 'Notes', type: 'textarea', maxlength: 200, rows: 2, help: 'Required when the reason is “Damaged”.' },
+            { name: 'notes', label: 'Notes', type: 'textarea', maxlength: 200, rows: 2, help: 'Required when the reason is "Damaged".' },
         ],
         onSubmit: (v) => proposeRetirement(v),
     });

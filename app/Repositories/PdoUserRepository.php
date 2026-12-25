@@ -80,8 +80,10 @@ final class PdoUserRepository extends PdoRepository implements UserRepositoryInt
         return $r ? $this->shapeAccount($r) : null;
     }
 
-    public function availableEmployees(): array
+    public function availableEmployees(?string $roleId = null): array
     {
+        // Role is accepted for dynamic filtering (role decides portal access, independent of department).
+        // Return only active employees who do not already have a system account.
         $rows = $this->query(
             "SELECT e.id, e.name, e.email
              FROM employees e
@@ -90,7 +92,9 @@ final class PdoUserRepository extends PdoRepository implements UserRepositoryInt
              ORDER BY e.name, e.id"
         );
         return array_map(static fn (array $r): array => [
-            'id' => (string) $r['id'], 'name' => (string) $r['name'], 'email' => (string) $r['email'],
+            'id' => (string) $r['id'],
+            'name' => (string) $r['name'],
+            'email' => (string) $r['email'],
         ], $rows);
     }
 

@@ -28,8 +28,8 @@ interface UserRepositoryInterface
     /** @return array{id:string,employeeId:string,name:string,email:string,roleId:string,status:string,department:string,lastLogin:string,createdAt:string,avatarUrl:?string}|null */
     public function find(string $id): ?array;
 
-    /** Active employees who do not have a system account yet. @return list<array{id:string,name:string,email:string}> */
-    public function availableEmployees(): array;
+    /** Active employees who do not have a system account yet, optionally scoped by role. @return list<array{id:string,name:string,email:string}> */
+    public function availableEmployees(?string $roleId = null): array;
 
     /** @return array{id:string,name:string,email:string,status:string}|null */
     public function employee(string $id): ?array;

@@ -4,16 +4,17 @@ declare(strict_types=1);
 namespace Itams\Services\Push;
 
 use Itams\Contracts\ClockInterface;
+use Itams\Contracts\JobDispatcherInterface;
 use Itams\Contracts\NotificationRepositoryInterface;
 use Itams\Push\PushSettings;
-use Itams\Queue\DatabaseQueue;
 use Itams\Queue\QueueSettings;
 use Itams\Repositories\PushDeliveryRepository;
 use Itams\Repositories\PushSubscriptionRepository;
 
 /**
  * Turns an existing notification into Web Push delivery jobs. Called by NotificationService INSIDE the notification's
- * transaction, so a rolled-back business change leaves no delivery rows and no push jobs. No external call happens here.
+ * transaction, so a rolled-back business change leaves no delivery rows and no push jobs.
+ * In sync mode the actual provider call runs after the outermost transaction commits; in database mode the CLI worker sends it.
  */
 final class PushNotificationService
 {
@@ -24,7 +25,7 @@ final class PushNotificationService
         private readonly PushSubscriptionRepository $subscriptions,
         private readonly PushDeliveryRepository $deliveries,
         private readonly NotificationRepositoryInterface $notifications,
-        private readonly DatabaseQueue $queue,
+        private readonly JobDispatcherInterface $queue,
         private readonly QueueSettings $queueSettings,
         private readonly ClockInterface $clock,
     ) {

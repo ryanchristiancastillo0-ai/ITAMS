@@ -10,6 +10,8 @@ use Throwable;
 final class PdoTransactionManager implements TransactionManagerInterface
 {
     private int $depth = 0;
+    /** @var list<callable():void> */
+    private array $pendingCallbacks = [];
 
     public function __construct(private readonly PDO $pdo)
     {
@@ -22,17 +24,51 @@ final class PdoTransactionManager implements TransactionManagerInterface
         }
         $this->pdo->beginTransaction();
         $this->depth = 1;
+        $this->pendingCallbacks = [];
         try {
             $result = $work();
             $this->pdo->commit();
-            return $result;
         } catch (Throwable $e) {
+            $this->pendingCallbacks = [];
             if ($this->pdo->inTransaction()) {
                 $this->pdo->rollBack();
             }
-            throw $e;
-        } finally {
             $this->depth = 0;
+            throw $e;
+        }
+
+        $callbacks = $this->pendingCallbacks;
+        $this->pendingCallbacks = [];
+        $this->depth = 0;
+        $this->runAfterCommitCallbacks($callbacks);
+        return $result;
+    }
+
+    public function afterCommit(callable $callback): void
+    {
+        if ($this->depth === 0) {
+            $callback();
+            return;
+        }
+        $this->pendingCallbacks[] = $callback;
+    }
+
+    public function inTransaction(): bool
+    {
+        return $this->depth > 0;
+    }
+
+    /** @param list<callable():void> $callbacks */
+    private function runAfterCommitCallbacks(array $callbacks): void
+    {
+        foreach ($callbacks as $callback) {
+            try {
+                $callback();
+            } catch (Throwable $e) {
+                // After-commit callbacks must never break a committed business operation.
+                // Dispatchers are expected to handle their own errors; this is a last-resort guard.
+                error_log('[transaction.after_commit] ' . get_class($e) . ': ' . $e->getMessage());
+            }
         }
     }
 }

@@ -27,16 +27,16 @@ export async function mount(root, { ctx }) {
 
     const columns = [
         { key: 'order', label: 'Order', value: (r) => r.order, hidden: true, csv: false },
-        { key: 'id', label: 'ID', value: (r) => r.id, className: 'nowrap', render: (r) => h('span', { class: 'mono', text: r.id }) },
-        { key: 'name', label: 'Location', value: (r) => r.name, className: 'nowrap', render: (r) => h('span', { class: 'strong', style: 'padding-left:' + r.depth * 18 + 'px', text: (r.depth ? '↳ ' : '') + r.name }) },
-        { key: 'type', label: 'Type', value: (r) => r.type, className: 'nowrap' },
-        { key: 'parent', label: 'Inside', value: (r) => r.parent, className: 'nowrap' },
-        { key: 'departments', label: 'Departments here', value: (r) => r.departments.join(', '), render: (r) => r.departments.join(', ') || '—' },
-        { key: 'assets', label: 'Assets', value: (r) => r.assets, className: 'nowrap num', render: (r) => (r.assets ? h('a', { class: 'row-link', href: '/inventory/assets?q=' + encodeURIComponent(r.name), text: String(r.assets) }) : '—'), csvValue: (r) => r.assets },
-        { key: 'supplyUnits', label: 'Supply units', value: (r) => r.supplyUnits, className: 'nowrap num', render: (r) => (r.supplyUnits ? String(r.supplyUnits) : '—') },
+        { key: 'id', label: 'ID', value: (r) => r.id, className: 'nowrap loc-id', render: (r) => h('span', { class: 'mono', text: r.id }) },
+        { key: 'name', label: 'Location', value: (r) => r.name, className: 'loc-name', render: (r) => h('span', { class: 'strong loc-tree', style: r.depth ? 'margin-left:' + r.depth * 18 + 'px' : null, text: (r.depth ? '↳ ' : '') + r.name }) },
+        { key: 'type', label: 'Type', value: (r) => r.type, className: 'nowrap loc-type' },
+        { key: 'parent', label: 'Inside', value: (r) => r.parent, className: 'loc-parent' },
+        { key: 'departments', label: 'Departments here', value: (r) => r.departments.join(', '), className: 'loc-departments', render: (r) => r.departments.join(', ') || '—' },
+        { key: 'assets', label: 'Assets', value: (r) => r.assets, className: 'nowrap num loc-num', render: (r) => (r.assets ? h('a', { class: 'row-link', href: '/inventory/assets?q=' + encodeURIComponent(r.name), text: String(r.assets) }) : '—'), csvValue: (r) => r.assets },
+        { key: 'supplyUnits', label: 'Supply units', value: (r) => r.supplyUnits, className: 'nowrap num loc-num', render: (r) => (r.supplyUnits ? String(r.supplyUnits) : '—') },
     ];
     if (admin) {
-        columns.push({ key: 'actions', label: 'Actions', sortable: false, csv: false, value: () => '', className: 'nowrap', render: (r) => rowActions([
+        columns.push({ key: 'actions', label: 'Actions', sortable: false, csv: false, value: () => '', className: 'nowrap loc-actions', render: (r) => rowActions([
             { label: 'Edit', title: 'Edit Location', desc: 'Update this location\'s details.', onClick: () => attempt(() => openLocationForm(r), r.name + ' updated.') },
             { label: 'Remove', danger: true, title: 'Remove Location', desc: 'Permanently remove this location. Only possible if nothing has ever used it.', onClick: async () => {
                 if (!(await confirmDialog({ title: 'Remove ' + r.name + '?', message: 'Only locations that nothing has ever used can be removed. This cannot be undone.', confirmLabel: 'Remove', tone: 'danger' }))) { return; }

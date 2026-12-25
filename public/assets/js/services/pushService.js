@@ -35,7 +35,7 @@ export function getPermission() {
 export async function registerServiceWorker() {
     if (!('serviceWorker' in navigator)) { return null; }
     if (!registrationPromise) {
-        registrationPromise = navigator.serviceWorker.register(SW_URL, { scope: '/' }).catch((err) => {
+        registrationPromise = navigator.serviceWorker.register(SW_URL, { scope: '/', updateViaCache: 'none' }).catch((err) => {
             registrationPromise = null;
             throw err;
         });

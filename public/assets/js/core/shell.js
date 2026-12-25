@@ -1,4 +1,4 @@
-/* Behaviour of the shared sidebar/topbar that depends on the demo data: notification bell, live badges, role-aware search. */
+/* Behaviour of the shared sidebar/topbar: notification bell, live badges, role-aware search. */
 import { subscribe, reload } from '../services/store.js';
 import { notificationsFor, unreadCount, markRead, markAllRead, TYPES } from '../services/notificationService.js';
 import { getNotificationAppearance, notificationIcon, notificationLabel, typeIcon, typeLabel } from './notifications/categories.js';
@@ -8,6 +8,7 @@ import { search } from '../services/searchService.js';
 import { can } from '../services/access.js';
 import { getState } from '../services/store.js';
 import { h } from './dom.js';
+import { api } from '../services/api.js';
 
 const STORE_KEY = 'itams.demo.v1';
 
@@ -20,13 +21,27 @@ function ago(iso) {
     return days === 1 ? 'Yesterday' : days < 7 ? days + ' days ago' : d.toLocaleDateString('en-PH', { month: 'short', day: 'numeric', timeZone: 'Asia/Manila' });
 }
 
-function counters() {
+let serverCounters = null;
+
+function localCounters() {
     const s = getState();
     const out = { notifications: unreadCount() };
-    if (can('requests.review')) { out.requests = s.requests.filter((r) => r.status === 'Pending').length; }
-    if (can('returns.process')) { out.returns = s.returns.filter((r) => r.status === 'Pending').length; }
-    if (can('incidents.manage')) { out.incidents = s.incidents.filter((i) => i.status === 'Open').length; }
+    if (can('requests.review')) { out.requests = (s.requests || []).filter((r) => r.status === 'Pending').length; }
+    if (can('returns.process')) { out.returns = (s.returns || []).filter((r) => r.status === 'Pending').length; }
+    if (can('incidents.manage')) { out.incidents = (s.incidents || []).filter((i) => i.status === 'Open').length; }
     return out;
+}
+
+function counters() {
+    return { ...localCounters(), ...(serverCounters || {}) };
+}
+
+async function refreshServerCounters() {
+    try {
+        serverCounters = await api.get('/shell/counters');
+    } catch (e) {
+        // Keep local/mock fallback if API is unavailable.
+    }
 }
 
 function paintBadges() {
@@ -64,16 +79,17 @@ export function paintShell() { try { paintBadges(); paintBell(); } catch (e) { c
 
 export function initShell() {
     paintShell();
+    refreshServerCounters().then(paintBadges).catch(() => {});
     initNotificationSound();
     subscribe(paintShell);
-    subscribeServerNotifications(paintShell);
+    subscribeServerNotifications(() => { paintShell(); refreshServerCounters().then(paintBadges).catch(() => {}); });
     startServerNotificationSync();
     const all = document.querySelector('[data-notif-read-all]');
     if (all) { all.addEventListener('click', () => markAllRead()); }
     // Another browser tab changed the demo data: reload it so badges and the bell stay correct (open pages refresh on navigation).
     window.addEventListener('storage', (e) => { if (e.key === STORE_KEY) { reload(); } });
     // A Web Push arrived (Service Worker message): refresh the existing bell/badges without adding a polling loop.
-    window.addEventListener('itams:push', () => { paintShell(); });
+    window.addEventListener('itams:push', () => { paintShell(); refreshServerCounters().then(paintBadges).catch(() => {}); });
     // The search box (app.js) asks for results through this hook; the data never leaves the browser.
     window.itamsSearch = (q) => search(q);
 }

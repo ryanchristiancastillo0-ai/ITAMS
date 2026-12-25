@@ -16,6 +16,7 @@ final class EmailTemplateService
     private const TEMPLATES = [
         'test' => 'test.php',
         'forgot-password' => 'forgot-password.php',
+        'password-reset-code' => 'password-reset-code.php',
     ];
 
     public function supports(string $template): bool

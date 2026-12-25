@@ -9,7 +9,10 @@ export const STATUSES = ['Active', 'Inactive'];
 
 export const listUsers = () => api.get('/users');
 export const userSummary = () => api.get('/users/summary');
-export const userFormData = () => api.get('/users/form');
+export const userFormData = (role = '') => {
+    const q = role ? '?role=' + encodeURIComponent(role) : '';
+    return api.get('/users/form' + q);
+};
 
 export const createUser = async (v) => (await api.post('/users', {
     employeeId: v.employeeId,

@@ -1,0 +1,134 @@
+/*
+ * Progressive Web App layer: install menu item, update prompt, iOS install steps and standalone/safe-area polish.
+ * Uses the existing design tokens only; does not change the desktop layout or component look.
+ */
+
+/* ---------- Install App entry (profile dropdown) ---------- */
+[data-pwa-install][hidden] { display: none !important; }
+.pwa-install {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    background: none;
+    border: 0;
+    text-align: left;
+    font-family: inherit;
+}
+.pwa-install .icon { flex: none; color: var(--text-muted); }
+.pwa-install:hover .icon { color: var(--text-primary); }
+
+/* ---------- Install instructions modal (iOS / Safari) ---------- */
+.pwa-steps { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.pwa-step { display: flex; align-items: flex-start; gap: 12px; }
+.pwa-step__num {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1;
+}
+.pwa-step__icon {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: var(--surface-secondary);
+    color: var(--text-secondary);
+}
+.pwa-step__body { min-width: 0; }
+.pwa-step__title { margin: 1px 0 2px; color: var(--text-primary); font-size: 0.8125rem; font-weight: 600; line-height: 1.35; }
+.pwa-step__text { margin: 0; color: var(--text-secondary); font-size: 0.8125rem; line-height: 1.45; }
+.pwa-note { margin: 16px 0 0; color: var(--text-muted); font-size: 0.75rem; line-height: 1.45; }
+
+/* ---------- Update / install feedback toast (uses the shared .toasts host + .toast-item styling) ---------- */
+.toast-item.pwa-toast { align-items: flex-start; border-left-color: var(--primary); }
+.toast-item.pwa-toast > .icon { color: var(--primary); margin-top: 1px; }
+.pwa-toast__body { flex: 1; min-width: 0; }
+.pwa-toast__message { display: block; }
+.pwa-toast__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.pwa-toast__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 28px;
+    padding: 0 10px;
+    border: 1px solid var(--border-default);
+    border-radius: 6px;
+    background: var(--surface-primary);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    transition: background-color var(--t-hover) var(--ease), border-color var(--t-hover) var(--ease);
+}
+.pwa-toast__btn:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+.pwa-toast__btn--primary { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
+.pwa-toast__btn--primary:hover { border-color: var(--primary-hover); background: var(--primary-hover); }
+.pwa-toast__btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* ---------- Safe areas (notches, home indicator, standalone window) ---------- */
+@supports (padding: max(0px)) {
+    .topbar {
+        height: calc(var(--topbar-h) + env(safe-area-inset-top, 0px));
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-left: max(var(--content-pad), env(safe-area-inset-left, 0px));
+        padding-right: max(var(--content-pad), env(safe-area-inset-right, 0px));
+    }
+    .sidebar {
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-left: env(safe-area-inset-left, 0px);
+    }
+    .nav-list--bottom { padding-bottom: max(12px, env(safe-area-inset-bottom, 0px)); }
+    .main {
+        padding-left: max(var(--content-pad), env(safe-area-inset-left, 0px));
+        padding-right: max(var(--content-pad), env(safe-area-inset-right, 0px));
+        padding-bottom: max(var(--content-pad), env(safe-area-inset-bottom, 0px));
+    }
+    .toasts {
+        right: max(16px, env(safe-area-inset-right, 0px));
+        bottom: max(16px, env(safe-area-inset-bottom, 0px));
+    }
+    .modal-sheet {
+        max-height: calc(100dvh - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    }
+    .skip-link { top: calc(-48px - env(safe-area-inset-top, 0px)); }
+    .skip-link:focus { top: calc(12px + env(safe-area-inset-top, 0px)); }
+    .auth-body {
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-right: env(safe-area-inset-right, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        padding-left: env(safe-area-inset-left, 0px);
+    }
+}
+
+.workspace { min-height: 100dvh; }
+
+/* The body already consumes the safe-area padding, so the auth page must not add another full viewport height. */
+.auth-page, .auth-container {
+    min-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+}
+
+@media (display-mode: standalone) {
+    body { overscroll-behavior-y: none; }
+}
+
+.pwa-steps { margin-top: 14px; }
+@media (max-width: 575px) {
+    .toasts { width: min(360px, calc(100vw - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px))); }
+    .pwa-toast__actions { gap: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pwa-toast__btn { transition: none; }
+}

@@ -27,7 +27,8 @@ final class UserController
 
     public function form(Request $r): Response
     {
-        return $this->json->ok($this->service->formData());
+        $role = $r->query['role'] ?? null;
+        return $this->json->ok($this->service->formData(is_string($role) ? $role : null));
     }
 
     public function store(Request $r): Response

@@ -15,6 +15,8 @@ use Itams\Contracts\ClockInterface;
 use Itams\Contracts\DepartmentRepositoryInterface;
 use Itams\Contracts\EmployeeRepositoryInterface;
 use Itams\Contracts\IdGeneratorInterface;
+use Itams\Contracts\IncidentRepositoryInterface;
+use Itams\Contracts\JobDispatcherInterface;
 use Itams\Contracts\LocationRepositoryInterface;
 use Itams\Contracts\MailTransportInterface;
 use Itams\Contracts\NotificationRepositoryInterface;
@@ -41,10 +43,13 @@ use Itams\Mail\BrevoMailer;
 use Itams\Mail\MailSettings;
 use Itams\Push\PushSettings;
 use Itams\Push\WebPushTransport;
+use Itams\Queue\DatabaseQueue;
 use Itams\Queue\QueueSettings;
+use Itams\Queue\SyncJobDispatcher;
 use Itams\Repositories\PdoCategoryRepository;
 use Itams\Repositories\PdoDepartmentRepository;
 use Itams\Repositories\PdoEmployeeRepository;
+use Itams\Repositories\PdoIncidentRepository;
 use Itams\Repositories\PdoLocationRepository;
 use Itams\Repositories\PdoNotificationRepository;
 use Itams\Repositories\PdoProductRepository;
@@ -66,6 +71,12 @@ $container->singleton(ClockInterface::class, static fn (Container $c): ClockInte
 // Email and job queue configuration (parsed once from .env; credentials never leave the server).
 $container->singleton(MailSettings::class, static fn (Container $c): MailSettings => MailSettings::fromEnv($c->get(Env::class)));
 $container->singleton(QueueSettings::class, static fn (Container $c): QueueSettings => QueueSettings::fromEnv($c->get(Env::class)));
+$container->singleton(JobDispatcherInterface::class, static function (Container $c): JobDispatcherInterface {
+    $settings = $c->get(QueueSettings::class);
+    return $settings->isSync()
+        ? $c->get(SyncJobDispatcher::class)
+        : $c->get(DatabaseQueue::class);
+});
 $container->bind(MailTransportInterface::class, BrevoMailer::class);
 $container->singleton(PushSettings::class, static fn (Container $c): PushSettings => PushSettings::fromEnv($c->get(Env::class)));
 $container->bind(PushTransportInterface::class, WebPushTransport::class);
@@ -88,6 +99,7 @@ $container->bind(SupplierRepositoryInterface::class, PdoSupplierRepository::clas
 $container->bind(ProductRepositoryInterface::class, PdoProductRepository::class);
 $container->bind(EmployeeRepositoryInterface::class, PdoEmployeeRepository::class);
 $container->bind(NotificationRepositoryInterface::class, PdoNotificationRepository::class);
+$container->bind(IncidentRepositoryInterface::class, PdoIncidentRepository::class);
 $container->bind(\Itams\Contracts\PreferenceRepositoryInterface::class, \Itams\Repositories\PdoPreferenceRepository::class);
 $container->bind(RecipientResolverInterface::class, PdoRecipientResolver::class);
 

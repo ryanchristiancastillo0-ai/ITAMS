@@ -344,3 +344,16 @@
 
 /* Ensure page heading and body have consistent spacing (all portals/pages incl. Report an Issue) */
 #page-root { display: flex; flex-direction: column; gap: var(--grid-gap); min-width: 0; }
+
+/* ---------- Locations table ---------- */
+/* Keep the normal table; give columns more breathing room and let only the long Departments list wrap
+   so the table does not grow under the sticky Actions column. Mobile cards stay as before. */
+@container main (min-width: 720px) {
+    .locations-table .dt-table > :not(caption) > * > * { padding-left: 12px; padding-right: 12px; }
+    .locations-table .dt-table > :not(caption) > * > :first-child { padding-left: 14px; }
+    .locations-table .dt-table > :not(caption) > * > :last-child { padding-right: 14px; }
+    .locations-table .dt-table td { vertical-align: middle; }
+    .locations-table .dt-table .loc-tree { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
+    .locations-table .dt-table td.loc-departments { white-space: normal; max-width: 260px; }
+    .locations-table .dt-table .loc-actions { white-space: nowrap; }
+}

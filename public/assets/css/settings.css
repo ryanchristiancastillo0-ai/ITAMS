@@ -103,3 +103,16 @@
 /* Web Push device controls (Settings > Notifications) */
 .push-device-control { display: flex; align-items: center; justify-content: flex-end; gap: 12px; flex-wrap: wrap; }
 @media (max-width: 575px) { .push-device-control { justify-content: flex-start; } }
+
+/* Install App (Settings > Install App) */
+.install-app { display: flex; align-items: flex-start; gap: 14px; margin-top: 22px; padding: 16px; border: 1px solid var(--border-default); border-radius: 12px; background: var(--surface-secondary); }
+.install-app__icon { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 10px; background: var(--primary-light); color: var(--primary); }
+.install-app__text { flex: 1; min-width: 0; }
+.install-app__status { margin: 0; color: var(--text-primary); font-size: 0.875rem; font-weight: 600; }
+.install-app__hint { margin: 4px 0 0; color: var(--text-secondary); font-size: 0.8125rem; line-height: 1.45; }
+.install-app__btn { flex: none; }
+.install-app__btn[hidden] { display: none !important; }
+@media (max-width: 575px) {
+    .install-app { flex-wrap: wrap; }
+    .install-app__btn { width: 100%; }
+}

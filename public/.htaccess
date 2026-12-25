@@ -4,6 +4,27 @@
 Options -Indexes
 DirectorySlash Off
 
+# PWA/static MIME types (public manifest, service worker, icons and local fonts).
+<IfModule mod_mime.c>
+    AddType application/manifest+json .webmanifest
+    AddCharset UTF-8 .webmanifest
+    AddType text/javascript .js .mjs
+    AddType text/css .css
+    AddType image/png .png
+    AddType image/svg+xml .svg
+    AddType font/woff2 .woff2
+</IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "(?i)^sw\.js$">
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+        Header set Service-Worker-Allowed "/"
+    </FilesMatch>
+    <FilesMatch "(?i)\.webmanifest$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
+
 # Hide dotfiles and the PHP built-in server router script.
 <FilesMatch "(?i)^(\..*|router\.php)$">
     <IfModule mod_authz_core.c>

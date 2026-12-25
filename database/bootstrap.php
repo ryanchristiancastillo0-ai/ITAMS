@@ -7,6 +7,7 @@ declare(strict_types=1);
  */
 define('BASE_PATH', dirname(__DIR__));
 require BASE_PATH . '/app/autoload.php';
+require_once BASE_PATH . '/app/Core/helpers.php';
 
 use Itams\Database\Env;
 use Itams\Database\PdoConnectionFactory;

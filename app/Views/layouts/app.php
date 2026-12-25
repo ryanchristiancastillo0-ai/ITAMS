@@ -4,9 +4,18 @@
 <html lang="en" data-sidebar="expanded">
 <head>
     <meta charset="utf-8">
+    <meta name="theme-color" content="#2563d9" id="itams-theme-color">
     <?= theme_boot() ?>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="Track, assign, maintain, and audit IT assets across the organization.">
+    <meta name="application-name" content="ITAMS">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="ITAMS">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <title><?= e($title) ?> · ITAMS</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon-180.png">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563d9'/%3E%3Cpath d='M16 7l7 4v10l-7 4-7-4V11z M16 16l7-5 M16 16v9 M16 16l-7-5' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
     <link rel="preload" href="<?= asset('fonts/dm-sans/DMSans-latin.woff2') ?>" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="<?= asset('vendor/bootstrap/css/bootstrap.min.css') ?>">
@@ -25,6 +34,8 @@
     <link rel="stylesheet" href="<?= asset('css/transactions.css') ?>">
     <link rel="stylesheet" href="<?= asset('css/portal.css') ?>">
     <link rel="stylesheet" href="<?= asset('css/notifications.css') ?>">
+    <link rel="stylesheet" href="<?= asset('css/pwa.css') ?>">
+    <link rel="stylesheet" href="<?= asset('css/analytics.css') ?>">
     <script>
         // Apply the stored sidebar preference before first paint (avoids layout jump). Default: expanded.
         try { if (localStorage.getItem('itams.sidebar') === 'collapsed') document.documentElement.dataset.sidebar = 'collapsed'; } catch (e) {}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Human.js · Local file check</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fa;color:#172b40;font:16px/1.5 system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px 16px}
+main{width:min(100%,515px);background:white;box-shadow:0 12px 46px #1b41640e;border:1px solid #dce4ed;border-radius:20px;padding:clamp(22px,5vw,38px)}
+header,footer,li{display:flex;align-items:center;gap:10px}
+header{font-size:14px;font-weight:650}
+header small{margin-left:auto;color:#61768a;font-size:13px;font-weight:500}
+svg{width:34px;height:34px;padding:6px;background:#214eda;color:white;border-radius:10px}
+h1{margin:32px 0 10px;letter-spacing:-.035em;font-size:clamp(24px,6vw,32px);line-height:1.18}
+p{color:#50647a;margin:0 0 23px;overflow-wrap:anywhere}
+button{border:0;background:#214eda;color:#fff;min-height:46px;font:600 15px system-ui;padding:0 22px;border-radius:10px;cursor:pointer}
+button:focus-visible{outline:3px solid #649cf8;outline-offset:4px}
+button:disabled{opacity:.55;cursor:progress}button:hover:enabled{background:#143ab3}
+footer{border-top:1px solid #e1e8f0;margin-top:27px;padding-top:18px;font-size:13px;color:#52667a}
+ol{padding:0;margin:0}li{font-size:15px;padding:5px 0}li::before{content:'✓';color:#087960;font-weight:700}
+li span{margin-left:auto;color:#61768a;font:13px ui-monospace,monospace}
+[data-state=ok] svg{background:#087960}
+[data-state=error] h1{color:#ac3540}
+</style>
+<script defer src="./human.php?v=3.3.6" integrity="sha384-vASLsXJSh9FIgw41jM2fwBSF2MoEPlegwV4SO9G3NeyRMcWf7XjSdYvU6MlwOfQl"></script>
+<script defer src="./check.js"></script>
+</head>
+<body>
+<main>
+<header>
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M8.5 9v1m7-1v1M9 15q3 3 6 0"/></svg>
+Human.js <small>v3.3.6</small>
+</header>
+<section aria-live="polite">
+<h1>Check your installation</h1>
+<p id="message">Load five face models from this site to check that the files are in the right place. The first check uses about 11 MB of model data.</p>
+<ol hidden>
+<li>Face detection <span>blazeface</span></li>
+<li>Face landmarks <span>facemesh</span></li>
+<li>Face description <span>faceres</span></li>
+<li>Anti-spoofing <span>antispoof</span></li>
+<li>Liveness <span>liveness</span></li>
+</ol>
+</section>
+<button type="button">Check files</button>
+<noscript>Enable JavaScript to check these files.</noscript>
+<footer>This check uses no camera, employee data or sign-in credentials.</footer>
+</main>
+</body>
+</html>

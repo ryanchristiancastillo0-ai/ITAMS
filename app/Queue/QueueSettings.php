@@ -9,11 +9,13 @@ use Itams\Exceptions\Queue\QueueConfigurationException;
 /** Queue and worker configuration parsed from .env. */
 final class QueueSettings
 {
-    public const CONNECTIONS = ['database'];
+    public const CONNECTION_DATABASE = 'database';
+    public const CONNECTION_SYNC = 'sync';
+    public const CONNECTIONS = [self::CONNECTION_DATABASE, self::CONNECTION_SYNC];
 
     /** @param list<int> $backoffSeconds */
     public function __construct(
-        public readonly string $connection = 'database',
+        public readonly string $connection = self::CONNECTION_DATABASE,
         public readonly string $queue = 'emails',
         public readonly int $maxAttempts = 3,
         public readonly int $sleepSeconds = 2,
@@ -55,11 +57,21 @@ final class QueueSettings
     public function assertValid(): void
     {
         if (!in_array($this->connection, self::CONNECTIONS, true)) {
-            throw new QueueConfigurationException('QUEUE_CONNECTION must be database.');
+            throw new QueueConfigurationException('QUEUE_CONNECTION must be "database" or "sync".');
         }
         if ($this->queue === '' || strlen($this->queue) > 40) {
             throw new QueueConfigurationException('QUEUE_NAME is not valid.');
         }
+    }
+
+    public function isSync(): bool
+    {
+        return $this->connection === self::CONNECTION_SYNC;
+    }
+
+    public function isDatabase(): bool
+    {
+        return $this->connection === self::CONNECTION_DATABASE;
     }
 
     /**

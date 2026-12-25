@@ -97,8 +97,8 @@ final class MailSettings
             $parts = parse_url($this->appUrl);
             $host = is_array($parts) ? strtolower((string) ($parts['host'] ?? '')) : '';
             $scheme = is_array($parts) ? strtolower((string) ($parts['scheme'] ?? '')) : '';
-            if ($scheme !== 'https' || $host === '' || in_array($host, ['localhost', '127.0.0.1', '::1'], true)) {
-                throw new MailConfigurationException('Production mode requires APP_URL to be a public https address.');
+            if (!in_array($scheme, ['http', 'https'], true) || $host === '') {
+                throw new MailConfigurationException('Production mode requires APP_URL to be a valid absolute http/https address.');
             }
         }
     }

@@ -1,0 +1,1376 @@
+/*
+ * Analytics & Forecasting workspace.
+ * Built on the ITAMS tokens (tokens.css) and shared panel/button/table classes (components.css).
+ * Layout responds to the width of the main content container (container queries named "main"), so the
+ * sidebar, zoom and display scaling cannot stretch or overflow charts and cards.
+ */
+
+.analytics-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--grid-gap);
+    min-width: 0;
+}
+.analytics-page [hidden] { display: none !important; }
+
+/* ---------- Compact workspace header ---------- */
+.ana-head {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 16px;
+    min-width: 0;
+}
+.ana-head__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    min-width: 0;
+}
+.ana-head__lead { min-width: 0; flex: 1 1 320px; }
+.ana-eyebrow {
+    margin: 0 0 3px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+.ana-head__title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    color: var(--text-primary);
+}
+.ana-head__context {
+    margin: 3px 0 0;
+    max-width: 74ch;
+    font-size: 0.75rem;
+    line-height: 1.45;
+    color: var(--text-secondary);
+}
+.ana-head__meta {
+    margin: 5px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.6875rem;
+    color: var(--text-muted);
+    line-height: 1.35;
+}
+.ana-head__meta .bi { flex: none; }
+.ana-head__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.ana-head__actions .btn { height: 34px; padding: 0 12px; font-size: 0.75rem; }
+.ana-head__filters {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-subtle);
+    min-width: 0;
+}
+.ana-presets {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    background: var(--surface-secondary);
+    flex-wrap: wrap;
+    max-width: 100%;
+}
+.ana-preset {
+    border: 0;
+    background: transparent;
+    color: var(--text-secondary);
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+    transition: background var(--t-hover) var(--ease), color var(--t-hover) var(--ease), box-shadow var(--t-hover) var(--ease);
+}
+.ana-preset:hover { color: var(--text-primary); }
+.ana-preset.is-active {
+    background: var(--surface-primary);
+    color: var(--primary);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+.ana-dates {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    flex-wrap: wrap;
+    min-width: 0;
+}
+.ana-field {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin: 0;
+    min-width: 0;
+}
+.ana-field__label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    line-height: 1.2;
+}
+.ana-field .form-control,
+.ana-field .form-select {
+    height: 34px;
+    padding-top: 0;
+    padding-bottom: 0;
+    font-size: 0.75rem;
+}
+.ana-field input[type="date"] { width: 142px; max-width: 100%; }
+.ana-filters__end {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-left: auto;
+}
+.ana-more.btn { height: 34px; padding: 0 11px; font-size: 0.75rem; }
+.ana-filter-count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: var(--r-pill);
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1;
+}
+.ana-linkbtn {
+    border: 0;
+    background: transparent;
+    padding: 4px 2px;
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 5px;
+}
+.ana-linkbtn:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ana-filters__advanced {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    background: var(--surface-secondary);
+}
+.ana-filters__advanced .form-select { min-width: 190px; max-width: 100%; }
+.ana-filters__hint {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    color: var(--text-muted);
+}
+
+/* Export dropdown */
+.ana-export-toggle .ana-caret { font-size: 0.6875rem; opacity: 0.85; }
+.ana-export-menu { min-width: 272px; max-width: calc(100vw - 32px); }
+.ana-export-item { align-items: flex-start !important; padding: 9px 10px !important; gap: 10px !important; }
+.ana-export-item__icon { margin-top: 2px; font-size: 1.15rem; color: var(--primary); line-height: 1; flex: none; }
+.ana-export-item__text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.ana-export-item__title { font-size: 0.8125rem; font-weight: 600; color: var(--text-primary); }
+.ana-export-item__sub { font-size: 0.6875rem; font-weight: 400; color: var(--text-muted); line-height: 1.35; }
+.ana-export-note { white-space: normal; line-height: 1.4; padding: 4px 10px 6px !important; font-weight: 500 !important; }
+.ana-export-item[disabled] { opacity: 0.55; }
+
+/* ---------- Compact tab navigation ---------- */
+.ana-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    background: var(--surface-secondary);
+    overflow-x: auto;
+    scrollbar-width: thin;
+    max-width: 100%;
+    min-width: 0;
+    -webkit-overflow-scrolling: touch;
+}
+.ana-tab {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 13px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    transition: background var(--t-hover) var(--ease), color var(--t-hover) var(--ease), box-shadow var(--t-hover) var(--ease);
+}
+.ana-tab .bi { font-size: 0.9rem; line-height: 1; }
+.ana-tab:hover { background: var(--surface-hover); color: var(--text-primary); }
+.ana-tab.is-active {
+    background: var(--surface-primary);
+    color: var(--primary);
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08), 0 0 0 1px var(--border-subtle);
+}
+
+/* ---------- Panel hosts & cards ---------- */
+.ana-tab-panels { display: flex; flex-direction: column; gap: var(--grid-gap); min-width: 0; }
+.ana-panel-host,
+.ana-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--grid-gap);
+    min-width: 0;
+}
+.ana-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px 16px;
+    min-width: 0;
+}
+.ana-card__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px 12px;
+    flex-wrap: wrap;
+    min-width: 0;
+}
+.ana-card__heading { min-width: 0; flex: 1 1 200px; }
+.ana-card__title {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    color: var(--text-primary);
+}
+.ana-card__title .bi { font-size: 0.95rem; color: var(--text-muted); }
+.ana-card__sub {
+    margin: 3px 0 0;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--text-muted);
+}
+.ana-card__tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    min-width: 0;
+}
+.ana-card__meta { font-size: 0.75rem; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.ana-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--grid-gap);
+    align-items: start;
+    min-width: 0;
+}
+.ana-main-col,
+.ana-side-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--grid-gap);
+    min-width: 0;
+}
+.ana-main-col > .panel,
+.ana-side-col > .panel { flex: 0 0 auto; }
+@container main (min-width: 960px) {
+    .ana-layout { grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); }
+}
+.ana-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--grid-gap);
+    align-items: start;
+    min-width: 0;
+}
+@container main (min-width: 760px) {
+    .ana-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- Unified summary ---------- */
+.ana-summary {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    gap: var(--grid-gap);
+    align-items: stretch;
+    padding: 14px;
+    min-width: 0;
+}
+.ana-summary__primary {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding: 15px 16px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--primary-subtle), var(--surface-secondary) 78%);
+}
+.ana-summary__glyph {
+    position: absolute;
+    right: 10px;
+    bottom: -14px;
+    font-size: 5.25rem;
+    line-height: 1;
+    color: var(--primary);
+    opacity: 0.09;
+    pointer-events: none;
+}
+.ana-summary__label {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+.ana-summary__value {
+    margin: 2px 0 0;
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    flex-wrap: wrap;
+    font-size: clamp(1.65rem, 1.15rem + 1.4vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+}
+.ana-summary__unit {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--text-muted);
+    padding: 2px 7px;
+    border-radius: var(--r-pill);
+    background: var(--surface-primary);
+    border: 1px solid var(--border-subtle);
+}
+.ana-summary__note {
+    margin: auto 0 0;
+    padding-top: 6px;
+    font-size: 0.75rem;
+    line-height: 1.45;
+    color: var(--text-muted);
+    max-width: 46ch;
+}
+.ana-summary__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    min-width: 0;
+}
+.ana-mini {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    padding: 9px 11px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    background: var(--surface-secondary);
+}
+.ana-mini__label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+}
+.ana-mini__dot {
+    width: 6px;
+    height: 6px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--border-strong);
+}
+.ana-mini__dot--warning { background: var(--warning); }
+.ana-mini__dot--danger { background: var(--danger); }
+.ana-mini__dot--success { background: var(--success); }
+.ana-mini__value {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    flex-wrap: wrap;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+.ana-mini__unit { font-size: 0.6875rem; font-weight: 500; color: var(--text-muted); }
+.ana-mini__sub {
+    margin: 0;
+    font-size: 0.6875rem;
+    line-height: 1.35;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+}
+@container main (max-width: 939px) {
+    .ana-summary { grid-template-columns: minmax(0, 1fr); }
+    .ana-summary__note { margin-top: 4px; }
+}
+@container main (max-width: 619px) {
+    .ana-summary__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container main (max-width: 339px) {
+    .ana-summary__grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Compact KPI card strip ---------- */
+.ana-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    min-width: 0;
+}
+.ana-kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    padding: 12px 14px;
+}
+.ana-kpi__label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+}
+.ana-kpi__label .bi { font-size: 0.85rem; color: var(--text-muted); flex: none; }
+.ana-kpi__value {
+    margin: 1px 0 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+.ana-kpi__sub {
+    margin: 0;
+    font-size: 0.6875rem;
+    line-height: 1.35;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Horizontal contribution breakdown ---------- */
+.ana-contrib { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ana-contrib__bar {
+    display: flex;
+    gap: 2px;
+    height: 14px;
+    border-radius: var(--r-pill);
+    overflow: hidden;
+    background: var(--surface-secondary);
+}
+.ana-contrib__seg { display: block; height: 100%; min-width: 2px; }
+.ana-contrib__legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 4px 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.ana-contrib__legend li {
+    display: grid;
+    grid-template-columns: 10px minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 7px;
+    padding: 3px 0;
+    font-size: 0.75rem;
+    line-height: 1.35;
+    min-width: 0;
+}
+.ana-contrib__swatch { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.ana-contrib__name { color: var(--text-secondary); overflow-wrap: anywhere; }
+.ana-contrib__count { color: var(--text-primary); font-weight: 700; font-variant-numeric: tabular-nums; }
+.ana-contrib__pct { color: var(--text-muted); font-weight: 600; font-variant-numeric: tabular-nums; min-width: 46px; text-align: right; }
+.ana-details {
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 10px;
+    min-width: 0;
+}
+.ana-swatch-0 { background: var(--chart-primary); }
+.ana-swatch-1 { background: var(--chart-green); }
+.ana-swatch-2 { background: var(--chart-yellow); }
+.ana-swatch-3 { background: var(--chart-red); }
+.ana-swatch-4 { background: var(--chart-secondary); }
+.ana-swatch-5 { background: var(--chart-neutral); }
+.ana-swatch-6 { background: var(--text-muted); }
+
+/* ---------- Charts & fallbacks ---------- */
+.ana-figure { position: relative; min-width: 0; }
+.ana-chart { width: 100%; min-width: 0; }
+.ana-chart--xs { height: 170px; }
+.ana-chart--sm { height: 215px; }
+.ana-chart--md { height: 280px; }
+.ana-chart--lg { height: 330px; }
+@container main (max-width: 639px) {
+    .ana-chart--lg { height: 280px; }
+    .ana-chart--md { height: 245px; }
+    .ana-chart--sm { height: 205px; }
+}
+.ana-chart-fallback {
+    max-height: 330px;
+    overflow: auto;
+    padding: 10px;
+    border: 1px dashed var(--border-default);
+    border-radius: 10px;
+    background: var(--surface-secondary);
+}
+.ana-chart-fallback__msg {
+    margin: 0 0 8px;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--text-muted);
+}
+.ana-chart-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 100%;
+    min-height: 150px;
+    padding: 16px;
+    border: 1px dashed var(--border-default);
+    border-radius: 10px;
+    background: var(--surface-secondary);
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+    text-align: center;
+}
+.ana-chart-empty .bi { font-size: 1.35rem; line-height: 1; }
+.ana-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+.ana-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.ana-legend__mark { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.ana-legend__mark--line { height: 0; border-top: 2px solid var(--chart-primary); border-radius: 0; }
+.ana-legend__mark--dashed { height: 0; border-top: 2px dashed var(--chart-green); border-radius: 0; }
+.ana-legend__mark--band { height: 8px; border-radius: 2px; opacity: 0.28; background: var(--chart-green); }
+
+/* ---------- Chart-specific controls: type switcher, fade, HTML tooltips ---------- */
+.ana-card__toolgroup,
+.ana-chart-typeswitch {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    min-width: 0;
+}
+.ana-seg--icons { gap: 1px; padding: 2px; }
+.ana-seg__btn--icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 26px;
+    padding: 0;
+    font-size: 0.875rem;
+    line-height: 1;
+}
+.ana-seg__btn--icon .bi { font-size: 0.875rem; line-height: 1; }
+.ana-seg__btn--icon:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+}
+
+@keyframes anaChartSwitch {
+    from { opacity: 0.25; }
+    to { opacity: 1; }
+}
+.ana-chart.is-switching { animation: anaChartSwitch 180ms ease-out both; }
+
+/* Theme-aware Google Charts HTML tooltips (surface, radius, border, shadow, typography). */
+.ana-chart .google-visualization-tooltip {
+    background: var(--surface-primary) !important;
+    border: 1px solid var(--border-default) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16) !important;
+    color: var(--text-primary) !important;
+    font-family: var(--font) !important;
+    padding: 7px 10px !important;
+    pointer-events: none !important;
+    max-width: 300px;
+    white-space: normal;
+    overflow: hidden;
+}
+.ana-chart .google-visualization-tooltip table {
+    border-collapse: collapse !important;
+    font-family: var(--font) !important;
+}
+.ana-chart .google-visualization-tooltip th,
+.ana-chart .google-visualization-tooltip td {
+    padding: 1px 4px !important;
+    font-family: var(--font) !important;
+    font-size: 0.75rem !important;
+    line-height: 1.45 !important;
+    color: var(--text-secondary) !important;
+}
+.ana-chart .google-visualization-tooltip td:last-child,
+.ana-chart .google-visualization-tooltip th:last-child {
+    color: var(--text-primary) !important;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ana-chart.is-switching { animation: none; }
+    .ana-seg__btn,
+    .ana-seg__btn--icon { transition: none; }
+}
+.ana-notes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    color: var(--text-muted);
+}
+.ana-chart-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 14px;
+    min-width: 0;
+}
+
+/* ---------- Segmented controls ---------- */
+.ana-seg {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    background: var(--surface-secondary);
+    max-width: 100%;
+    flex-wrap: wrap;
+}
+.ana-seg__btn {
+    border: 0;
+    background: transparent;
+    padding: 4px 9px;
+    border-radius: 6px;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+    transition: background var(--t-hover) var(--ease), color var(--t-hover) var(--ease), box-shadow var(--t-hover) var(--ease);
+}
+.ana-seg__btn:hover { color: var(--text-primary); }
+.ana-seg__btn.is-active {
+    background: var(--surface-primary);
+    color: var(--primary);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+/* ---------- Stats strip ---------- */
+.ana-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
+    gap: 8px;
+    min-width: 0;
+}
+.ana-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    background: var(--surface-secondary);
+}
+.ana-stat__label {
+    margin: 0;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+}
+.ana-stat__value {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+.ana-stat__sub {
+    margin: 0;
+    font-size: 0.6875rem;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+}
+@container main (max-width: 639px) {
+    .ana-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- Ranking list ---------- */
+.ana-rank {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    min-width: 0;
+}
+.ana-rank__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-subtle);
+    min-width: 0;
+}
+.ana-rank__item:last-child { border-bottom: 0; padding-bottom: 0; }
+.ana-rank__item:first-child { padding-top: 2px; }
+.ana-rank__num {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    flex: none;
+    border-radius: 6px;
+    background: var(--surface-secondary);
+    color: var(--text-muted);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+.ana-rank__item:nth-child(-n+3) .ana-rank__num { background: var(--primary-light); color: var(--primary); }
+.ana-rank__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.ana-rank__row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; }
+.ana-rank__name {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+.ana-rank__val {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    flex: none;
+}
+.ana-rank__val small { font-size: 0.625rem; font-weight: 500; color: var(--text-muted); }
+.ana-rank__meta {
+    font-size: 0.6875rem;
+    line-height: 1.35;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+}
+.ana-rank__track {
+    height: 5px;
+    border-radius: var(--r-pill);
+    background: var(--surface-secondary);
+    overflow: hidden;
+}
+.ana-rank__fill { display: block; height: 100%; border-radius: inherit; background: var(--primary); }
+.ana-rank__fill--green { background: var(--success); }
+.ana-rank__fill--yellow { background: var(--warning); }
+
+/* ---------- Expandable rows & inline distribution ---------- */
+.ana-expand { display: flex; flex-direction: column; min-width: 0; }
+.ana-expand__item { border-bottom: 1px solid var(--border-subtle); min-width: 0; }
+.ana-expand__item:last-child { border-bottom: 0; }
+.ana-expand__toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 6px;
+    margin: 0 -6px;
+    width: calc(100% + 12px);
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-primary);
+    text-align: left;
+    transition: background var(--t-hover) var(--ease);
+}
+.ana-expand__toggle:hover { background: var(--surface-hover); }
+.ana-expand__rank {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    flex: none;
+    border-radius: 6px;
+    background: var(--surface-secondary);
+    color: var(--text-muted);
+    font-size: 0.6875rem;
+    font-weight: 700;
+}
+.ana-expand__main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.ana-expand__name {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+}
+.ana-expand__meta {
+    font-size: 0.6875rem;
+    line-height: 1.35;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+}
+.ana-expand__side {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1px;
+    text-align: right;
+    white-space: nowrap;
+}
+.ana-expand__value {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+}
+.ana-expand__sub { font-size: 0.6875rem; color: var(--text-muted); line-height: 1.3; }
+.ana-expand__chevron {
+    flex: none;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    transition: rotate var(--t-hover) var(--ease);
+}
+.ana-expand__toggle[aria-expanded="true"] .ana-expand__chevron { rotate: 180deg; }
+.ana-expand__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 2px 6px 13px;
+    min-width: 0;
+}
+.ana-dist { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.ana-dist__row {
+    display: grid;
+    grid-template-columns: minmax(0, 108px) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    min-width: 0;
+}
+.ana-dist__label { color: var(--text-secondary); overflow-wrap: anywhere; }
+.ana-dist__track {
+    height: 6px;
+    border-radius: var(--r-pill);
+    background: var(--surface-secondary);
+    overflow: hidden;
+    min-width: 24px;
+}
+.ana-dist__fill { display: block; height: 100%; border-radius: inherit; background: var(--chart-primary); }
+.ana-dist__fill--green { background: var(--success); }
+.ana-dist__fill--yellow { background: var(--warning); }
+.ana-dist__fill--red { background: var(--danger); }
+.ana-dist__num { text-align: right; color: var(--text-primary); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ana-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 8px;
+    min-width: 0;
+}
+.ana-detail-cell {
+    padding: 8px 10px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    background: var(--surface-secondary);
+    min-width: 0;
+}
+.ana-detail-cell__label { margin: 0; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
+.ana-detail-cell__value { margin: 2px 0 0; font-size: 0.8125rem; font-weight: 600; color: var(--text-primary); overflow-wrap: anywhere; }
+.ana-detail-trend {
+    padding: 10px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    background: var(--surface-secondary);
+    min-width: 0;
+}
+.ana-detail-trend__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+}
+.ana-detail-trend__title { margin: 0; font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); }
+.ana-detail-trend__meta { margin: 0; font-size: 0.6875rem; color: var(--text-muted); }
+
+/* ---------- Notices, chips, badges, inline empty ---------- */
+.ana-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 10px 12px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    background: var(--surface-secondary);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--text-secondary);
+    min-width: 0;
+}
+.ana-notice .bi { flex: none; margin-top: 2px; line-height: 1; }
+.ana-notice strong { color: var(--text-primary); font-weight: 600; }
+.ana-notice--info { background: var(--info-soft); border-color: transparent; }
+.ana-notice--info .bi { color: var(--info); }
+.ana-notice--warning { background: var(--warning-soft); border-color: transparent; }
+.ana-notice--warning .bi { color: var(--warning); }
+.ana-notice--danger { background: var(--danger-soft); border-color: transparent; }
+.ana-notice--danger .bi { color: var(--danger); }
+.ana-notice--success { background: var(--success-soft); border-color: transparent; }
+.ana-notice--success .bi { color: var(--success); }
+
+.ana-chips { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.ana-chip-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border: 1px solid var(--border-default);
+    border-radius: var(--r-pill);
+    background: var(--surface-primary);
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.35;
+    white-space: nowrap;
+    transition: background var(--t-hover) var(--ease), border-color var(--t-hover) var(--ease), color var(--t-hover) var(--ease);
+}
+.ana-chip-btn:hover { background: var(--surface-hover); color: var(--text-primary); }
+.ana-chip-btn.is-active {
+    background: var(--primary-light);
+    border-color: var(--primary-border);
+    color: var(--primary);
+}
+.ana-chip-btn__count {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.8;
+}
+.ana-inline-empty {
+    padding: 14px;
+    border: 1px dashed var(--border-default);
+    border-radius: 10px;
+    background: var(--surface-secondary);
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    text-align: center;
+}
+.ana-muted { color: var(--text-muted); font-size: 0.75rem; line-height: 1.4; }
+.ana-nowrap { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ana-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---------- Tables ---------- */
+.ana-table-wrap { overflow-x: auto; min-width: 0; margin: 0 -4px; padding: 0 4px; }
+.ana-table { width: 100%; margin: 0; }
+.ana-table.table-itams > :not(caption) > * > * {
+    padding: 7px 10px;
+    height: auto;
+    min-height: 38px;
+    vertical-align: middle;
+}
+.ana-table th { white-space: nowrap; }
+.ana-table td { font-size: 0.75rem; }
+.ana-table .ana-cell-main { color: var(--text-primary); font-weight: 600; }
+.ana-table .ana-cell-sub { display: block; margin-top: 1px; font-size: 0.6875rem; color: var(--text-muted); font-weight: 400; }
+.ana-table-rowbtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 0;
+    background: transparent;
+    padding: 2px 0;
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-align: left;
+}
+.ana-table-rowbtn:hover { color: var(--primary); }
+.ana-table-rowbtn .bi { font-size: 0.7rem; color: var(--text-muted); transition: rotate var(--t-hover) var(--ease); flex: none; }
+.ana-table-rowbtn[aria-expanded="true"] .bi { rotate: 180deg; }
+.ana-rowdetail > td {
+    background: var(--surface-secondary) !important;
+    padding: 10px 12px 12px !important;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+.ana-rowdetail__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px 16px;
+    margin-bottom: 8px;
+}
+.ana-rowdetail__label { display: block; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
+.ana-rowdetail__value { display: block; margin-top: 1px; font-weight: 600; color: var(--text-primary); overflow-wrap: anywhere; }
+.ana-rowdetail__note { margin: 0 0 6px; color: var(--text-secondary); overflow-wrap: anywhere; }
+
+/* ---------- Demand forecasting ---------- */
+.ana-product-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    min-width: 0;
+}
+.ana-product-head__name { margin: 0; font-size: 0.875rem; font-weight: 700; line-height: 1.3; color: var(--text-primary); overflow-wrap: anywhere; }
+.ana-product-head__meta { margin: 0; font-size: 0.75rem; color: var(--text-muted); }
+.ana-forecast-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--grid-gap);
+    align-items: start;
+    min-width: 0;
+}
+@container main (min-width: 960px) {
+    .ana-forecast-layout { grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); }
+}
+.ana-heatmap__scroll { overflow-x: auto; padding-bottom: 4px; min-width: 0; }
+.ana-heatmap__inner { display: flex; flex-direction: column; gap: 4px; width: max-content; }
+.ana-heatmap__months {
+    display: grid;
+    gap: 3px;
+    margin-left: 24px;
+    height: 14px;
+    font-size: 0.625rem;
+    line-height: 14px;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+.ana-heatmap__months span {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: clip;
+    text-align: left;
+}
+.ana-heatmap__body { display: flex; gap: 6px; }
+.ana-heatmap__dow {
+    display: grid;
+    grid-template-rows: repeat(7, 11px);
+    gap: 3px;
+    width: 18px;
+    flex: none;
+    font-size: 0.5625rem;
+    line-height: 11px;
+    color: var(--text-muted);
+}
+.ana-heatmap__weeks {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 12px;
+    gap: 3px;
+}
+.ana-heatmap__week { display: grid; grid-template-rows: repeat(7, 11px); gap: 3px; }
+.ana-heatmap__cell {
+    width: 12px;
+    height: 11px;
+    border-radius: 3px;
+    background: var(--surface-secondary);
+    border: 1px solid var(--border-subtle);
+}
+.ana-heatmap__cell.is-pad { background: transparent; border-color: transparent; }
+.ana-heatmap__cell[data-level="1"] { background: var(--primary-subtle); border-color: var(--primary-subtle); }
+.ana-heatmap__cell[data-level="2"] { background: var(--primary-light); border-color: var(--primary-light); }
+.ana-heatmap__cell[data-level="3"] { background: var(--chart-secondary); border-color: var(--chart-secondary); }
+.ana-heatmap__cell[data-level="4"] { background: var(--primary); border-color: var(--primary); }
+.ana-heatmap__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+    font-size: 0.6875rem;
+    color: var(--text-muted);
+}
+.ana-heatmap__scale { display: inline-flex; align-items: center; gap: 4px; }
+.ana-heatmap__scale i {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-secondary);
+}
+.ana-heatmap__scale i[data-level="1"] { background: var(--primary-subtle); border-color: var(--primary-subtle); }
+.ana-heatmap__scale i[data-level="2"] { background: var(--primary-light); border-color: var(--primary-light); }
+.ana-heatmap__scale i[data-level="3"] { background: var(--chart-secondary); border-color: var(--chart-secondary); }
+.ana-heatmap__scale i[data-level="4"] { background: var(--primary); border-color: var(--primary); }
+.ana-riskbox {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    background: var(--surface-secondary);
+}
+.ana-riskbox__label { margin: 0; font-size: 0.6875rem; font-weight: 600; color: var(--text-muted); }
+.ana-riskbox__value { margin: 2px 0 0; font-size: 1.0625rem; font-weight: 700; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.ana-kv-table.table-itams > :not(caption) > * > * { padding: 7px 10px; height: auto; }
+.ana-kv-table th { width: 44%; font-weight: 600; }
+
+/* ---------- Insights ---------- */
+.ana-insights { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ana-insight {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 12px 14px;
+    border: 1px solid var(--border-default);
+    border-left: 3px solid var(--info);
+    border-radius: 10px;
+    background: var(--surface-primary);
+    min-width: 0;
+}
+.ana-insight--danger { border-left-color: var(--danger); }
+.ana-insight--warning { border-left-color: var(--warning); }
+.ana-insight--info { border-left-color: var(--info); }
+.ana-insight--success { border-left-color: var(--success); }
+.ana-insight__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.ana-insight__title { display: flex; align-items: flex-start; gap: 6px; margin: 0; font-size: 0.875rem; font-weight: 600; line-height: 1.35; color: var(--text-primary); overflow-wrap: anywhere; min-width: 0; }
+.ana-insight__message { margin: 0; font-size: 0.8125rem; line-height: 1.5; color: var(--text-secondary); overflow-wrap: anywhere; }
+.ana-insight__action {
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--surface-secondary);
+    border: 1px solid var(--border-subtle);
+    font-size: 0.75rem;
+    line-height: 1.45;
+}
+.ana-insight__action-label {
+    display: block;
+    margin-bottom: 1px;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+.ana-insight__action-text { margin: 0; color: var(--text-primary); overflow-wrap: anywhere; }
+.ana-insight__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.ana-insight__link.btn { height: 30px; padding: 0 10px; font-size: 0.75rem; }
+
+/* ---------- Loading & errors ---------- */
+.ana-loading { display: grid; gap: var(--grid-gap); min-width: 0; }
+.ana-skel {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r-panel);
+    min-height: 96px;
+    background: linear-gradient(90deg, var(--skeleton-base) 25%, var(--skeleton-highlight) 37%, var(--skeleton-base) 63%);
+    background-size: 400% 100%;
+    animation: ana-shimmer 1.5s ease infinite;
+}
+.ana-skel--summary { min-height: 150px; }
+.ana-skel--row { min-height: 110px; }
+.ana-skel-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--grid-gap);
+}
+@container main (min-width: 960px) {
+    .ana-skel-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); }
+}
+.ana-skel-grid > div { display: grid; gap: var(--grid-gap); }
+@keyframes ana-shimmer {
+    0% { background-position: 100% 0; }
+    100% { background-position: 0 0; }
+}
+.ana-spin { display: inline-block; animation: ana-spin 0.8s linear infinite; }
+@keyframes ana-spin { to { rotate: 360deg; } }
+
+/* ---------- Workspace-specific additions ---------- */
+.ana-summary__context {
+    margin: 0 0 2px;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+.ana-summary__label .bi { font-size: 0.9rem; }
+.ana-summary__delta { margin: 2px 0 0; }
+.ana-delta {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+.ana-delta .bi { font-size: 0.8rem; line-height: 1; }
+.ana-delta--up { color: var(--primary); }
+.ana-delta--down { color: var(--text-secondary); }
+.ana-delta--flat { color: var(--text-muted); font-weight: 500; }
+.ana-delta--good { color: var(--success); }
+.ana-delta--bad { color: var(--danger); }
+.ana-kpi__unit {
+    margin-left: 4px;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+.ana-stat.is-active {
+    border-color: var(--primary-border);
+    background: var(--primary-subtle);
+}
+.ana-chart-host { min-width: 0; }
+.ana-details__summary {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--primary);
+    list-style-position: inside;
+    padding: 3px 0;
+    border-radius: 5px;
+}
+.ana-details__summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ana-details__summary:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.ana-details[open] .ana-details__summary { margin-bottom: 8px; }
+.ana-table-rowbtn .ana-cell-sub { display: block; }
+.ana-insight__title .bi { flex: none; margin-top: 2px; color: var(--text-muted); }
+.ana-insight__link { display: inline-flex; align-items: center; gap: 5px; flex: none; }
+.ana-insight__link .bi { font-size: 0.75rem; }
+.ana-chip-btn .bi { font-size: 0.75rem; line-height: 1; flex: none; }
+.ana-empty-note { margin: 0; }
+
+/* Visible focus on custom controls (keyboard only). */
+.ana-preset:focus-visible,
+.ana-tab:focus-visible,
+.ana-seg__btn:focus-visible,
+.ana-chip-btn:focus-visible,
+.ana-toggle:focus-visible,
+.ana-linkbtn:focus-visible,
+.ana-table-rowbtn:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+}
+.ana-expand__toggle:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+}
+
+/* Small-screen refinements */
+@media (max-width: 575px) {
+    .ana-head { padding: 12px; }
+    .ana-card { padding: 13px 12px; }
+    .ana-summary { padding: 12px; }
+    .ana-tabs { border-radius: 10px; }
+    .ana-tab { padding: 0 11px; font-size: 0.75rem; }
+    .ana-filters__end { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .analytics-page *,
+    .analytics-page *::before,
+    .analytics-page *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    .ana-skel { animation: none; }
+}
+
+/* Financial Analytics (admin-only) */
+.ana-unavailable-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+.ana-unavailable { border:1px dashed var(--border-default, #d9dee5); border-radius:12px; padding:14px 16px; background:var(--surface-secondary, #f8fafc); }
+.ana-unavailable__head { display:flex; align-items:center; gap:8px; margin-bottom:6px; color:var(--text-primary); font-size:.92rem; }
+.ana-unavailable__head .bi { color:var(--text-muted); }
+.ana-unavailable__text { margin:0; color:var(--text-secondary); font-size:.84rem; line-height:1.45; }
+.ana-kpi__delta { margin-top:6px; }

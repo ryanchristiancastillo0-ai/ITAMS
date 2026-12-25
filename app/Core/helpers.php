@@ -372,6 +372,7 @@ function theme_boot(): string
         . 'if(!ok(p))p=ok(c.server)?c.server:"light";'
         . 'var dark=p==="dark"||(p==="system"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);'
         . 'd.setAttribute("data-bs-theme",dark?"dark":"light");d.style.colorScheme=dark?"dark":"light";d.dataset.themePref=p;d.dataset.themeUser=c.uid;'
+        . 'var m=document.getElementById("itams-theme-color");if(m)m.setAttribute("content",dark?"#0f141b":"#2563d9");'
         . 'try{localStorage.setItem("itams.theme._last",p)}catch(e){}})(' . $cfg . ');</script>';
 }
 

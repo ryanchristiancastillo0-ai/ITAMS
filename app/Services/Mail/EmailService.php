@@ -4,27 +4,28 @@ declare(strict_types=1);
 namespace Itams\Services\Mail;
 
 use Itams\Contracts\ClockInterface;
+use Itams\Contracts\JobDispatcherInterface;
 use Itams\Contracts\TransactionManagerInterface;
 use Itams\Exceptions\Mail\MailConfigurationException;
 use Itams\Exceptions\ValidationException;
 use Itams\Mail\EmailTemplateService;
 use Itams\Mail\MailSettings;
-use Itams\Queue\DatabaseQueue;
 use Itams\Queue\QueueSettings;
 use Itams\Repositories\EmailLogRepository;
 use JsonException;
 use PDOException;
 
 /**
- * Queues transactional emails. Callers stay in control of the business transaction: queue() joins the caller's
- * transaction through TransactionManagerInterface, so a rolled-back business change leaves no email log or job.
- * No provider call ever happens here.
+ * Dispatches transactional emails. The configured queue connection decides delivery:
+ * - database: record the email log + enqueue a job inside the caller's transaction (CLI worker sends later).
+ * - sync: record the email log inside the caller's transaction, then send after the transaction commits.
+ * No provider call ever happens before the outermost transaction commits.
  */
 final class EmailService
 {
     public function __construct(
         private readonly EmailLogRepository $logs,
-        private readonly DatabaseQueue $queue,
+        private readonly JobDispatcherInterface $queue,
         private readonly MailSettings $mail,
         private readonly QueueSettings $queueSettings,
         private readonly EmailTemplateService $templates,
@@ -94,7 +95,7 @@ final class EmailService
         $mode = $this->mail->mode;
 
         try {
-            return $this->tx->run(function () use ($emailType, $template, $recipientEmail, $recipientName, $employeeId, $subject, $key, $templateJson, $nowUtc, $mode): array {
+            $result = $this->tx->run(function () use ($emailType, $template, $recipientEmail, $recipientName, $employeeId, $subject, $key, $templateJson, $nowUtc, $mode): array {
                 $existing = $this->logs->findByIdempotencyKey($key);
                 if ($existing !== null) {
                     return ['status' => (string) $existing['status'], 'email_log_id' => (int) $existing['id'], 'duplicate' => true];
@@ -121,6 +122,13 @@ final class EmailService
                 );
                 return ['status' => 'queued', 'email_log_id' => $logId, 'duplicate' => false];
             });
+            if (!($result['duplicate'] ?? false)) {
+                $fresh = $this->logs->find((int) $result['email_log_id']);
+                if ($fresh !== null) {
+                    $result['status'] = (string) $fresh['status'];
+                }
+            }
+            return $result;
         } catch (PDOException $e) {
             // A concurrent call with the same idempotency key won the unique index: return that email instead.
             if (($e->errorInfo[0] ?? $e->getCode()) === '23000') {

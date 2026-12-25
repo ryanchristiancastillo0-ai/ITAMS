@@ -2,8 +2,11 @@
 declare(strict_types=1);
 
 /**
- * Defaults for the database-backed job queue and CLI worker. Real values come from .env through
+ * Defaults for job dispatch and the CLI worker. Real values come from .env through
  * Itams\Queue\QueueSettings.
+ *
+ * QUEUE_CONNECTION=database keeps the existing DB-backed worker flow.
+ * QUEUE_CONNECTION=sync executes newly dispatched jobs during the current request (after commit).
  */
 return [
     'connection' => 'database',

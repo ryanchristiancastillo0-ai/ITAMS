@@ -8,6 +8,7 @@
 $sections = [
     ['account', 'Account Information', 'Manage your personal information and account details.', 'settings.own'],
     ['appearance', 'Appearance', 'Customize how ITAMS looks on your device.', 'settings.own'],
+    ['install', 'Install App', 'Install ITAMS as an app on this device.', 'settings.own'],
     ['notifications', 'Notifications', 'Choose which kinds of notifications you receive.', 'settings.own'],
     ['security', 'Password & Security', 'Keep your account secure.', 'settings.own'],
     ['organization', 'Organization Settings', 'Defaults used across the organization.', 'settings.system'],

@@ -3,10 +3,13 @@
 
 use Itams\Http\ApiRouter;
 use Itams\Http\Controllers\AccountController;
+use Itams\Http\Controllers\AnalyticsController;
 use Itams\Http\Controllers\CategoryController;
 use Itams\Http\Controllers\DepartmentController;
 use Itams\Http\Controllers\EmployeeController;
+use Itams\Http\Controllers\IncidentController;
 use Itams\Http\Controllers\LocationController;
+use Itams\Http\Controllers\ShellController;
 use Itams\Http\Controllers\NotificationController;
 use Itams\Http\Controllers\ProductController;
 use Itams\Http\Controllers\PushSubscriptionController;
@@ -74,6 +77,17 @@ $api->group([RequireAuthentication::class, VerifyCsrfToken::class], function (Ap
     $api->add('PATCH', '/api/users/{id}/role', UserController::class, 'setRole');
     $api->add('PATCH', '/api/users/{id}/active', UserController::class, 'setActive');
 
+    $api->add('GET', '/api/incidents', IncidentController::class, 'index');
+    $api->add('GET', '/api/incidents/facets', IncidentController::class, 'facets');
+    $api->add('GET', '/api/incidents/summary', IncidentController::class, 'summary');
+    $api->add('GET', '/api/incidents/form', IncidentController::class, 'form');
+    $api->add('GET', '/api/incidents/{id}', IncidentController::class, 'show');
+    $api->add('POST', '/api/incidents', IncidentController::class, 'store');
+    $api->add('PATCH', '/api/incidents/{id}/start', IncidentController::class, 'start');
+    $api->add('PATCH', '/api/incidents/{id}/resolve', IncidentController::class, 'resolve');
+    $api->add('PATCH', '/api/incidents/{id}/close', IncidentController::class, 'close');
+    $api->add('PATCH', '/api/incidents/{id}/declare-lost', IncidentController::class, 'declareLost');
+
     $api->add('GET', '/api/notifications', NotificationController::class, 'index');
     $api->add('GET', '/api/notifications/updates', NotificationController::class, 'updates');
     $api->add('POST', '/api/notifications/read-all', NotificationController::class, 'readAll');
@@ -89,4 +103,16 @@ $api->group([RequireAuthentication::class, VerifyCsrfToken::class], function (Ap
     $api->add('POST', '/api/push/subscribe', PushSubscriptionController::class, 'subscribe');
     $api->add('POST', '/api/push/unsubscribe', PushSubscriptionController::class, 'unsubscribe');
     $api->add('POST', '/api/push/test', PushSubscriptionController::class, 'test');
+
+    $api->add('GET', '/api/shell/counters', ShellController::class, 'counters');
+
+    $api->add('GET', '/api/analytics/options', AnalyticsController::class, 'options');
+    $api->add('GET', '/api/analytics/overview', AnalyticsController::class, 'overview');
+    $api->add('GET', '/api/analytics/inventory', AnalyticsController::class, 'inventory');
+    $api->add('GET', '/api/analytics/demand', AnalyticsController::class, 'demand');
+    $api->add('GET', '/api/analytics/maintenance', AnalyticsController::class, 'maintenance');
+    $api->add('GET', '/api/analytics/reorder', AnalyticsController::class, 'reorder');
+    $api->add('GET', '/api/analytics/insights', AnalyticsController::class, 'insights');
+    $api->add('GET', '/api/analytics/financial', AnalyticsController::class, 'financial');
+    $api->add('POST', '/api/analytics/export', AnalyticsController::class, 'export');
 });

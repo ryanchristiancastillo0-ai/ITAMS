@@ -7,8 +7,24 @@ import { createUser, setUserRole, updateUser, userFormData, ROLES } from '../../
 
 const opts = (placeholder, list) => [{ value: '', label: placeholder }, ...list.map((x) => ({ value: x.id, label: x.name }))];
 
+function fillEmployeeOptions(select, employees, selectedId = '') {
+    const current = selectedId || select.value;
+    select.replaceChildren(...opts('Select an employee', employees).map((o) => {
+        const opt = document.createElement('option');
+        opt.value = o.value;
+        opt.textContent = o.label;
+        return opt;
+    }));
+    if (current && employees.some((e) => e.id === current)) {
+        select.value = current;
+    } else {
+        select.value = '';
+    }
+}
+
 export async function openUserForm() {
-    const fd = await userFormData();
+    const defaultRole = 'employee';
+    const fd = await userFormData(defaultRole);
     if (!fd.employees.length) {
         const close = h('button', { type: 'button', class: 'btn btn-primary btn-icon' }, h('i', { class: 'bi bi-check-lg', 'aria-hidden': 'true' }), 'Close');
         const m = openModal({
@@ -19,12 +35,12 @@ export async function openUserForm() {
         close.addEventListener('click', () => m.close(null));
         return m.closed;
     }
-    return formModal({
+    const m = formModal({
         title: 'Add system account', submitLabel: 'Create account', size: 'md',
         intro: 'Links an active employee to a role. The role decides which portal they enter. It is independent of their department.',
         fields: [
+            { name: 'role', label: 'Role', type: 'select', required: true, value: defaultRole, options: opts('Select a role', fd.roles) },
             { name: 'employeeId', label: 'Employee', type: 'select', required: true, options: opts('Select an employee', fd.employees) },
-            { name: 'role', label: 'Role', type: 'select', required: true, value: 'employee', options: opts('Select a role', fd.roles) },
             { name: 'password', label: 'Password', type: 'password', required: true, maxlength: 128, autocomplete: 'new-password', help: 'At least 8 characters, with 1 uppercase letter and 1 number.' },
             { name: 'passwordConfirmation', label: 'Confirm password', type: 'password', required: true, maxlength: 128, autocomplete: 'new-password' },
         ],
@@ -37,7 +53,33 @@ export async function openUserForm() {
             if (password !== confirm) { throw new Error('Passwords do not match.'); }
             return createUser({ employeeId: v.employeeId, role: v.role, password, passwordConfirmation: confirm });
         },
-    }).result;
+    });
+
+    const roleField = m.fields.find((f) => f.name === 'role');
+    const employeeField = m.fields.find((f) => f.name === 'employeeId');
+    if (roleField && employeeField) {
+        let request = 0;
+        const syncEmployees = async () => {
+            const seq = ++request;
+            const role = String(roleField.get() || '');
+            employeeField.input.disabled = true;
+            try {
+                const data = await userFormData(role);
+                if (seq !== request) { return; }
+                fillEmployeeOptions(employeeField.input, data.employees || []);
+                employeeField.error('');
+            } catch (e) {
+                if (seq !== request) { return; }
+                fillEmployeeOptions(employeeField.input, []);
+                employeeField.error('Could not load employees for the selected role.');
+            } finally {
+                if (seq === request) { employeeField.input.disabled = false; }
+            }
+        };
+        roleField.input.addEventListener('change', syncEmployees);
+    }
+
+    return m.result;
 }
 
 /** Read-only account summary. */

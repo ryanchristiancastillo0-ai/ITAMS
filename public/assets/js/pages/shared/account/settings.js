@@ -6,11 +6,12 @@
 import { can } from '../../../core/page.js';
 import * as account from './settings/account.js';
 import * as appearance from './settings/appearance.js';
+import * as install from './settings/install.js';
 import * as notifications from './settings/notifications.js';
 import * as security from './settings/security.js';
 import * as organization from './settings/organization.js';
 
-const MODULES = { account, appearance, notifications, security, organization };
+const MODULES = { account, appearance, install, notifications, security, organization };
 
 export async function mount(root, { ctx }) {
     const nav = [...root.querySelectorAll('[data-nav]')];

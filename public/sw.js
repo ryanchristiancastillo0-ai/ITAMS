@@ -2,11 +2,12 @@
  * Owns two things:
  *   1. Web Push display, notification clicks and subscription rotation (unchanged from the push-only worker).
  *   2. A deliberately narrow PWA cache: cache-first only for immutable/versioned public assets (icons, local fonts,
- *      versioned static images), network-first for CSS/JS/ES modules and other public assets, and an offline fallback
- *      page for failed navigations only. No HTML pages, API responses, auth pages, private data or writes are cached. */
+ *      versioned static images and versioned CSS/JS/ES modules), network-first for unversioned public assets, and an
+ *      offline fallback page for failed navigations only. No HTML pages, API responses, auth pages, private data or
+ *      writes are cached. */
 'use strict';
 
-const VERSION = 'v1.0.2';
+const VERSION = 'v1.1.0';
 const CACHE_PREFIX = 'itams-';
 const STATIC_CACHE = 'itams-static-' + VERSION;
 const RUNTIME_CACHE = 'itams-runtime-' + VERSION;
@@ -120,6 +121,9 @@ function isCacheFirstAsset(url) {
     // image_url() adds ?v=<filemtime>; only versioned images from the known public illustration folders are immutable.
     // Anything else under /assets/images/ (or elsewhere) is not intercepted/cached by the worker.
     if (url.searchParams.has('v') && isPublicStaticImage(p)) { return true; }
+    // Versioned CSS/JS/ES modules are immutable by contract: changing a file changes its ?v= URL, so an exact
+    // cache match (including the query string) can never return an older version for a newer request.
+    if (url.searchParams.has('v') && /\.(css|js|mjs)$/i.test(p)) { return true; }
     return false;
 }
 
@@ -162,13 +166,48 @@ function offlineAssetResponse(url) {
     });
 }
 
+function isHtmlBody(text) {
+    return /^\uFEFF?\s*</.test(text);
+}
+
+/** Reject HTML error/challenge pages even when hosted with a JavaScript or CSS MIME type. */
+async function rejectHtmlForScriptOrStyle(url, response) {
+    const kind = expectedAssetKind(url);
+    if (!kind) { return null; }
+    if (mimeOf(response).includes('text/html')) { return contentMismatchResponse(url, kind); }
+    if (response.ok && response.status === 200 && !response.redirected) {
+        try {
+            const text = await response.clone().text();
+            if (isHtmlBody(text)) { return contentMismatchResponse(url, kind); }
+        } catch (e) { /* body unreadable: normal response validation still applies */ }
+    }
+    return null;
+}
+
+async function deleteCachedRequest(request) {
+    try {
+        const keys = await caches.keys();
+        await Promise.all(keys
+            .filter((key) => key.startsWith(CACHE_PREFIX))
+            .map(async (key) => {
+                const cache = await caches.open(key);
+                await cache.delete(request);
+            }));
+    } catch (e) { /* cache unavailable: ignore */ }
+}
+
 async function cacheFirst(request) {
+    const url = new URL(request.url);
     let cached = null;
     try { cached = await caches.match(request); } catch (e) { cached = null; }
-    if (cached) { return cached; }
+    // Validate the exact cached URL (including ?v=) before returning it; discard invalid legacy entries.
+    if (cached && isCacheableResponse(url, cached)) { return cached; }
+    if (cached) { await deleteCachedRequest(request); }
     try {
         const response = await fetch(request);
-        if (isCacheableResponse(new URL(request.url), response)) {
+        const rejected = await rejectHtmlForScriptOrStyle(url, response);
+        if (rejected) { return rejected; }
+        if (isCacheableResponse(url, response)) {
             const copy = response.clone();
             caches.open(RUNTIME_CACHE).then((cache) => cache.put(request, copy)).catch(() => {});
         }
@@ -209,6 +248,8 @@ async function networkFirstAsset(request) {
         if (expectedAssetKind(url) && responseType.includes('text/html')) {
             return contentMismatchResponse(url, expectedAssetKind(url));
         }
+        const rejected = await rejectHtmlForScriptOrStyle(url, response);
+        if (rejected) { return rejected; }
         if (isCacheableResponse(url, response)) {
             try {
                 const cache = await caches.open(RUNTIME_CACHE);
@@ -217,11 +258,13 @@ async function networkFirstAsset(request) {
         }
         return response;
     } catch (e) {
+        const url = new URL(request.url);
         let cached = null;
         try { cached = await caches.match(request); } catch (cacheErr) { cached = null; }
-        if (cached) { return cached; }
+        if (cached && isCacheableResponse(url, cached)) { return cached; }
+        if (cached) { await deleteCachedRequest(request); }
         // No cached copy: return a clear 503 Response instead of throwing an unhandled TypeError.
-        return offlineAssetResponse(new URL(request.url));
+        return offlineAssetResponse(url);
     }
 }
 

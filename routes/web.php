@@ -13,6 +13,7 @@ $router->get('/forgot-password', AuthController::class, 'forgot');
 $router->post('/forgot-password', AuthController::class, 'forgotSubmit');
 $router->get('/reset-password', AuthController::class, 'reset');
 $router->post('/reset-password', AuthController::class, 'resetSubmit');
+$router->get('/app-version', PageController::class, 'appVersion');
 
 // ---- Portals ---------------------------------------------------------------------------------------
 // Every page is a client-rendered module (public/assets/js/pages/<module>.js). The same module is served under each

@@ -8,6 +8,7 @@
     <?= theme_boot() ?>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="description" content="Track, assign, maintain, and audit IT assets across the organization.">
+    <meta name="itams-build" content="<?= e(asset_build_version()) ?>">
     <meta name="application-name" content="ITAMS">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -36,6 +37,7 @@
     <link rel="stylesheet" href="<?= asset('css/notifications.css') ?>">
     <link rel="stylesheet" href="<?= asset('css/pwa.css') ?>">
     <link rel="stylesheet" href="<?= asset('css/analytics.css') ?>">
+    <?= asset_import_map_tag() ?>
     <script>
         // Apply the stored sidebar preference before first paint (avoids layout jump). Default: expanded.
         try { if (localStorage.getItem('itams.sidebar') === 'collapsed') document.documentElement.dataset.sidebar = 'collapsed'; } catch (e) {}
@@ -62,6 +64,7 @@
         <?php endif; ?>
     </main>
 </div>
+<script src="<?= asset('js/startup-recovery.js') ?>"></script>
 <script src="<?= asset('vendor/bootstrap/js/bootstrap.bundle.min.js') ?>"></script>
 <script src="<?= asset('js/app.js') ?>"></script>
 <script type="application/json" id="itams-ctx"><?= json_encode(['role' => Auth::role(), 'roleLabel' => Auth::roleLabel(), 'prefix' => Auth::prefix(), 'user' => Auth::user(), 'caps' => Auth::caps(), 'csrf' => csrf_token()], JSON_HEX_TAG | JSON_HEX_AMP) ?></script>

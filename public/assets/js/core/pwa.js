@@ -21,6 +21,9 @@ const UPDATE_LATER_KEY = 'itams.pwa.update-later';
 const RELOADED_KEY = 'itams.pwa.reloaded-version';
 const INSTALL_DISMISS_MS = 7 * 24 * 60 * 60 * 1000;
 const SW_UPDATE_CHECK_MS = 30 * 60 * 1000;
+const BUILD_VERSION_PATH = '/app-version';
+const BUILD_CHECK_MS = 5 * 60 * 1000;
+const LOADING_GRACE_MS = 15000;
 const OFFLINE_TEXT = "You're offline. Some features are unavailable.";
 const ONLINE_TEXT = 'Internet connection restored.';
 const THEME_COLORS = { light: '#2563d9', dark: '#0f141b' };
@@ -316,6 +319,10 @@ let promptState = null;
 let promptNode = null;
 let reloading = false;
 let activatedVersionHandled = '';
+let currentBuild = '';
+let knownBuild = '';
+let lastBuildCheck = 0;
+let buildWatcherBound = false;
 
 const dirtyForms = new WeakSet();
 const formSnapshots = new WeakMap();
@@ -402,13 +409,20 @@ function initDirtyTracking() {
     });
 }
 
+/** A normal initial load is protected briefly; a stuck loading indicator must not block updates forever. */
+function isLoadingWithinGrace() {
+    const pageRoot = document.getElementById('page-root');
+    const loading = (pageRoot && pageRoot.getAttribute('aria-busy') === 'true')
+        || Boolean(document.querySelector('.loading-state'));
+    if (!loading) { return false; }
+    try { return performance.now() < LOADING_GRACE_MS; } catch (e) { return false; }
+}
+
 /** True while a save/action is in flight, a modal is open, or any visible form has unsaved edits. */
 function isBusyOrDirty() {
     if (activeMutations.size > 0) { return true; }
     if (document.querySelector('dialog[open], .modal-sheet.is-busy, [data-pending="1"], .btn[aria-busy="true"]')) { return true; }
-    const pageRoot = document.getElementById('page-root');
-    if (pageRoot && pageRoot.getAttribute('aria-busy') === 'true') { return true; }
-    if (document.querySelector('.loading-state')) { return true; }
+    if (isLoadingWithinGrace()) { return true; }
     const forms = document.querySelectorAll('form');
     for (const form of forms) {
         if (!form.isConnected) { continue; }
@@ -505,6 +519,58 @@ async function offerUpdate(worker) {
     renderUpdatePrompt();
 }
 
+function offerBuildUpdate(version) {
+    if (!appUi || !version) { return; }
+    const marker = 'build:' + version;
+    if (sessionGet(UPDATE_LATER_KEY) === marker) { return; }
+    if (promptState && promptState.version === marker) { return; }
+    // Any existing prompt already offers a safe reload (and picks up the new build) or asks to finish current work.
+    if (promptState) { return; }
+    pendingWorker = null;
+    pendingVersion = marker;
+    promptState = { version: marker, activated: false, buildUpdate: true };
+    renderUpdatePrompt();
+}
+
+function currentBuildVersion() {
+    const meta = document.querySelector('meta[name="itams-build"]');
+    return meta ? String(meta.getAttribute('content') || '').trim() : '';
+}
+
+async function checkForDeployment() {
+    if (!appUi || !currentBuild || !navigator.onLine || document.visibilityState !== 'visible') { return; }
+    const now = Date.now();
+    if (now - lastBuildCheck < BUILD_CHECK_MS) { return; }
+    lastBuildCheck = now;
+    try {
+        const res = await fetch(BUILD_VERSION_PATH, {
+            credentials: 'same-origin',
+            cache: 'no-store',
+            headers: { Accept: 'application/json' },
+        });
+        if (!res.ok) { return; }
+        const ct = (res.headers.get('content-type') || '').toLowerCase();
+        if (!ct.includes('application/json')) { return; }
+        const data = await res.json();
+        const remote = data && typeof data.version === 'string' ? data.version.trim() : '';
+        if (!remote || remote === currentBuild || remote === knownBuild) { return; }
+        knownBuild = remote;
+        offerBuildUpdate(remote);
+    } catch (e) { /* offline or hosting challenge: try again on a later check */ }
+}
+
+function initDeploymentWatcher() {
+    currentBuild = currentBuildVersion();
+    if (!currentBuild || buildWatcherBound) { return; }
+    buildWatcherBound = true;
+    lastBuildCheck = Date.now();
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') { void checkForDeployment(); }
+    });
+    window.addEventListener('focus', () => { void checkForDeployment(); });
+    setInterval(() => { void checkForDeployment(); }, BUILD_CHECK_MS);
+}
+
 function handleActivation(version) {
     if (!appUi) { return; }
     // First-ever install claims this page via clients.claim(); it must not reload or show an update prompt.
@@ -531,6 +597,10 @@ function onUpdateAction() {
         return;
     }
     if (activated) {
+        reloadOnce(version);
+        return;
+    }
+    if (promptState.buildUpdate) {
         reloadOnce(version);
         return;
     }
@@ -629,5 +699,6 @@ export function initPwa(options = {}) {
     initDirtyTracking();
     initConnectivity();
     initInstallExperience();
+    initDeploymentWatcher();
     initServiceWorker();
 }

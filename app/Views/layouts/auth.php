@@ -10,6 +10,7 @@ $visualUrl = image_url($visual);
     <?= theme_boot() ?>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="description" content="Track, assign, maintain, and audit IT assets across the organization.">
+    <meta name="itams-build" content="<?= e(asset_build_version()) ?>">
     <meta name="application-name" content="ITAMS">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -27,6 +28,7 @@ $visualUrl = image_url($visual);
     <link rel="stylesheet" href="<?= asset('css/components.css') ?>">
     <link rel="stylesheet" href="<?= asset('css/auth.css') ?>">
     <link rel="stylesheet" href="<?= asset('css/pwa.css') ?>">
+    <?= asset_import_map_tag() ?>
 </head>
 <body class="auth-body">
 <main class="auth-page" id="main">

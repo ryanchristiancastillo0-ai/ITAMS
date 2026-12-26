@@ -72,4 +72,15 @@ final class PageController
     {
         header('Location: ' . (Auth::check() ? Auth::home() : '/login'));
     }
+
+    /** Lightweight deployment fingerprint polled by the PWA client to detect asset-only updates. */
+    public function appVersion(string $path = '', array $params = []): void
+    {
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            session_write_close();
+        }
+        header('Content-Type: application/json; charset=utf-8');
+        header('Cache-Control: no-store');
+        echo json_encode(['version' => asset_build_version()], JSON_UNESCAPED_SLASHES);
+    }
 }

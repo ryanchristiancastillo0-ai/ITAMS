@@ -54,21 +54,179 @@ function mask_record_url(?string $path): ?string
     return $path;
 }
 
+/**
+ * Modification version of one local file under public/assets, cached for the current request.
+ * The value changes when the file changes and stays stable while it is unchanged.
+ */
+function asset_version(string $relativePath): ?string
+{
+    static $versions = [];
+    $relativePath = ltrim(str_replace('\\', '/', $relativePath), '/');
+    if (array_key_exists($relativePath, $versions)) {
+        return $versions[$relativePath];
+    }
+    if (!defined('BASE_PATH')) {
+        return $versions[$relativePath] = null;
+    }
+    $file = BASE_PATH . '/public/assets/' . $relativePath;
+    if (!is_file($file)) {
+        return $versions[$relativePath] = null;
+    }
+    $mtime = @filemtime($file);
+    if ($mtime === false) {
+        return $versions[$relativePath] = null;
+    }
+    return $versions[$relativePath] = (string) $mtime;
+}
+
+/**
+ * Public URL for a local asset, automatically versioned by its modification timestamp.
+ * Existing query parameters are preserved (a caller-supplied v is replaced by the automatic version).
+ * Fonts are intentionally not versioned here because their URLs are also referenced from CSS url() rules.
+ */
 function asset(string $path): string
 {
     $clean = ltrim($path, '/');
+    $fragment = '';
+    $hashPos = strpos($clean, '#');
+    if ($hashPos !== false) {
+        $fragment = substr($clean, $hashPos);
+        $clean = substr($clean, 0, $hashPos);
+    }
+    $query = '';
+    $qPos = strpos($clean, '?');
+    if ($qPos !== false) {
+        $query = substr($clean, $qPos + 1);
+        $clean = substr($clean, 0, $qPos);
+    }
     $url = '/assets/' . $clean;
-    // Automatic cache versioning for CSS/JS/ES modules: the query string changes only when the file changes,
-    // so updated deployments are fetched immediately while unchanged files stay cacheable.
-    $ext = strtolower(pathinfo((string) (parse_url($clean, PHP_URL_PATH) ?? $clean), PATHINFO_EXTENSION));
-    if (!str_contains($clean, '?') && in_array($ext, ['css', 'js', 'mjs'], true) && defined('BASE_PATH')) {
-        $file = BASE_PATH . '/public/assets/' . $clean;
-        if (is_file($file)) {
-            $mtime = filemtime($file);
-            if ($mtime !== false) { $url .= '?v=' . $mtime; }
+    $ext = strtolower(pathinfo($clean, PATHINFO_EXTENSION));
+    $versioned = ['css', 'js', 'mjs', 'png', 'jpg', 'jpeg', 'webp', 'gif', 'svg', 'avif', 'ico'];
+    if (in_array($ext, $versioned, true)) {
+        $version = asset_version($clean);
+        if ($version !== null) {
+            $params = $query === ''
+                ? []
+                : array_values(array_filter(
+                    explode('&', $query),
+                    static fn (string $part): bool => $part !== '' && preg_match('/^v(?:=|$)/', $part) !== 1
+                ));
+            $params[] = 'v=' . rawurlencode($version);
+            $query = implode('&', $params);
         }
     }
-    return $url;
+    if ($query !== '') {
+        $url .= '?' . $query;
+    }
+    return $url . $fragment;
+}
+
+/**
+ * Import map for every local ES module under public/assets/js. Canonical module paths resolve to each
+ * module's own versioned URL, so static imports, re-exports and dynamic imports all share one instance
+ * and a changed nested module gets a new URL without touching its importers.
+ *
+ * @return array<string,string>
+ */
+function asset_import_map(): array
+{
+    static $map = null;
+    if ($map !== null) {
+        return $map;
+    }
+    $map = [];
+    if (!defined('BASE_PATH')) {
+        return $map;
+    }
+    $root = BASE_PATH . '/public/assets/js';
+    if (!is_dir($root)) {
+        return $map;
+    }
+    $rootLength = strlen($root) + 1;
+    $iterator = new RecursiveIteratorIterator(
+        new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS)
+    );
+    foreach ($iterator as $file) {
+        if (!$file->isFile()) {
+            continue;
+        }
+        $ext = strtolower($file->getExtension());
+        if ($ext !== 'js' && $ext !== 'mjs') {
+            continue;
+        }
+        $relative = str_replace('\\', '/', substr($file->getPathname(), $rootLength));
+        $map['/assets/js/' . $relative] = asset('js/' . $relative);
+    }
+    ksort($map);
+    return $map;
+}
+
+/** Inline import map tag for layouts; must appear before the first module script. */
+function asset_import_map_tag(): string
+{
+    $map = asset_import_map();
+    if ($map === []) {
+        return '';
+    }
+    $json = json_encode(
+        ['imports' => $map],
+        JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
+    );
+    return $json === false ? '' : '<script type="importmap">' . $json . '</script>';
+}
+
+/**
+ * Deployment fingerprint of local application assets and layouts. Used by the PWA client to detect
+ * a deployment even when sw.js itself did not change. Stable between deployments.
+ */
+function asset_build_version(): string
+{
+    static $version = null;
+    if ($version !== null) {
+        return $version;
+    }
+    if (!defined('BASE_PATH')) {
+        return $version = '0';
+    }
+    $entries = [];
+    $assetRoot = BASE_PATH . '/public/assets';
+    $scan = static function (string $dir, string $prefix) use (&$entries, $assetRoot): void {
+        if (!is_dir($dir)) {
+            return;
+        }
+        $baseLength = strlen($assetRoot) + 1;
+        $iterator = new RecursiveIteratorIterator(
+            new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS)
+        );
+        foreach ($iterator as $file) {
+            if (!$file->isFile()) {
+                continue;
+            }
+            $ext = strtolower($file->getExtension());
+            if (!in_array($ext, ['css', 'js', 'mjs', 'png', 'jpg', 'jpeg', 'webp', 'gif', 'svg', 'avif', 'ico'], true)) {
+                continue;
+            }
+            $relative = str_replace('\\', '/', substr($file->getPathname(), $baseLength));
+            $entries[] = $prefix . ':' . $relative . ':' . (string) asset_version($relative);
+        }
+    };
+    $scan($assetRoot . '/js', 'asset');
+    $scan($assetRoot . '/css', 'asset');
+    $scan($assetRoot . '/vendor', 'asset');
+    $scan($assetRoot . '/images', 'asset');
+    foreach ([
+        'public/sw.js',
+        'app/Core/helpers.php',
+        'app/Views/layouts/app.php',
+        'app/Views/layouts/auth.php',
+    ] as $rel) {
+        $file = BASE_PATH . '/' . $rel;
+        if (is_file($file)) {
+            $entries[] = 'file:' . $rel . ':' . (string) @filemtime($file) . ':' . (string) @filesize($file);
+        }
+    }
+    sort($entries);
+    return $version = substr(hash('sha256', implode("\n", $entries)), 0, 16);
 }
 
 /**
@@ -332,8 +490,9 @@ function container(): \Itams\Core\Container
  */
 function image_url(string $rel): ?string
 {
-    $file = BASE_PATH . '/public/assets/images/' . ltrim($rel, '/');
-    return is_file($file) ? asset('images/' . ltrim($rel, '/')) . '?v=' . filemtime($file) : null;
+    $rel = ltrim($rel, '/');
+    $file = BASE_PATH . '/public/assets/images/' . $rel;
+    return is_file($file) ? asset('images/' . $rel) : null;
 }
 
 /** <img> with explicit dimensions, or an empty string when the asset is missing. Empty $alt = decorative. */

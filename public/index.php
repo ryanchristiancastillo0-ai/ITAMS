@@ -33,6 +33,10 @@ if ($requestPath === "/api" || str_starts_with($requestPath, "/api/")) {
     return;
 }
 
+// Authenticated web pages are never served from a stale browser or proxy cache.
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Pragma: no-cache');
+
 $router = new Router();
 require BASE_PATH . '/routes/web.php';
 

@@ -49,22 +49,29 @@ if (ctxEl) {
         if (!rendered) { body.className = 'page-body'; }
 
         (async () => {
+            let startupFailed = false;
             try {
                 if (!/^[a-z0-9\-]+(\/[a-z0-9\-]+)*$/.test(page)) { throw new Error('bad page'); }
                 // Bring the browser store's reference lists in line with the database before any page reads them. The page script downloads at the same time
                 // (it does not depend on the lists), so the two waits overlap instead of adding up.
                 const reference = api.get('/reference').then(applyReference).catch((e) => console.warn('Could not load reference data from the server.', e));
-                // Propagate the entry script's cache version (?v=<filemtime>) to dynamically imported page modules so a
-                // deployment update reaches users without manual cache clearing. Nested imports are revalidated by sw.js.
-                const version = new URL(import.meta.url).searchParams.get('v');
+                // Canonical module URL: the PHP-generated import map resolves it to this page module's own versioned
+                // URL, so changing only a nested module (for example modal.js) changes its URL without touching main.js.
                 const moduleName = PAGE_ALIASES[page] || page;
-                const pageUrl = './pages/' + moduleName + '.js' + (version ? '?v=' + encodeURIComponent(version) : '');
+                const pageUrl = '/assets/js/pages/' + moduleName + '.js';
                 const [mod] = await Promise.all([import(pageUrl), reference]);
                 await mod.mount(body, { ctx, args });
             } catch (err) {
                 console.error(err);
-                body.replaceChildren(errorState());
+                // Prefer the standalone recovery panel (existing ITAMS error state + Retry). Keep aria-busy set so
+                // its late-success watcher cannot dismiss the failed state. Fall back to the inline error without it.
+                if (typeof window.itamsStartupFail === 'function' && window.itamsStartupFail(err)) {
+                    startupFailed = true;
+                } else {
+                    body.replaceChildren(errorState());
+                }
             }
+            if (startupFailed) { return; }
             root.removeAttribute('aria-busy');
             if (rendered) { root.querySelector('.loading-state')?.remove(); body.hidden = false; }
             else { root.querySelector('.loading-state')?.replaceWith(body); }
